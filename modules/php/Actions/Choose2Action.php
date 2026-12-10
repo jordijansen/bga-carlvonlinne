@@ -1,13 +1,13 @@
 <?php
 
-namespace Bga\Games\mygamejj\Actions;
+namespace Bga\Games\carlvonlinne\Actions;
 
 
-use Bga\Games\mygamejj\Commands\CompleteActionCommand;
-use Bga\Games\mygamejj\Commands\GainActionsCommand;
-use Bga\Games\mygamejj\Commands\SkipActionCommand;
-use Bga\Games\mygamejj\Game;
-use Bga\Games\mygamejj\Utils\ArrayUtils;
+use Bga\Games\carlvonlinne\Commands\CompleteActionCommand;
+use Bga\Games\carlvonlinne\Commands\GainActionsCommand;
+use Bga\Games\carlvonlinne\Commands\SkipActionCommand;
+use Bga\Games\carlvonlinne\Game;
+use Bga\Games\carlvonlinne\Utils\ArrayUtils;
 use BgaVisibleSystemException;
 use JsonSerializable;
 use stdClass;

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\mygamejj\States\Game;
+namespace Bga\Games\carlvonlinne\States\Game;
 
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
-use Bga\Games\mygamejj\Constants;
-use Bga\Games\mygamejj\Game;
+use Bga\Games\carlvonlinne\Constants;
+use Bga\Games\carlvonlinne\Game;
 
 /** Reached after the active player confirms their turn (STATE_AFTER_PLAYER_ACTIONS): end checks, then the next player. */
 class PlayerTurnNext extends GameState

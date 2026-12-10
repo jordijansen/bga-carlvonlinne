@@ -13,7 +13,7 @@ import {STATE_DIR} from '../../playwright.config';
  *    which fills the seats with test players.
  * The specs need a running table of the game: STUDIO_TABLE=<table id> npm run studio:test
  */
-export const GAME = 'mygamejj';
+export const GAME = 'carlvonlinne';
 
 /** STUDIO_TABLE, or the last table made by `npm run studio:table` (scripts/studio-table.mjs). */
 export function tableId(): number {
@@ -134,7 +134,7 @@ export async function waitForGame(page: Page): Promise<Frame> {
     const game = await gameFrame(page);
     await game.waitForFunction(() => {
         const g = (window as any).gameui;
-        return g?.gamedatas?.gamestate !== undefined && document.getElementById('mg-game') !== null;
+        return g?.gamedatas?.gamestate !== undefined && document.getElementById('cvl-game') !== null;
     }, null, {timeout: 90_000});
     await settle(game);
     return game;

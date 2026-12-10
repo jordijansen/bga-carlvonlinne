@@ -8,10 +8,10 @@ import {Game} from "../Game";
  * status bar, opened by one "Free actions (n)" toggle button; a single free action is shown in the bar itself.
  */
 export class UndoGameState {
-    public bga: Bga<MyGamePlayer, MyGameGamedatas>;
+    public bga: Bga<CarlVonLinnePlayer, CarlVonLinneGamedatas>;
     public game: Game
 
-    constructor(game: Game, bga: Bga<MyGamePlayer, MyGameGamedatas>) {
+    constructor(game: Game, bga: Bga<CarlVonLinnePlayer, CarlVonLinneGamedatas>) {
         this.game = game;
         this.bga = bga;
     }
@@ -43,11 +43,11 @@ export class UndoGameState {
         // placeholder game examples (replace them)
         if (args.canExampleBonus) {
             this.addActionButton(_('Bonus: +1 point'), () => this.bga.actions.performAction('actExampleBonus'),
-                {color: 'secondary', classes: 'jj-free-action', id: 'mg-example-bonus'});
+                {color: 'secondary', classes: 'jj-free-action', id: 'cvl-example-bonus'});
         }
         if (args.canExampleHandOver) {
             this.addActionButton(_('Let the next player score'), () => this.bga.actions.performAction('actExampleHandOver'),
-                {color: 'secondary', classes: 'jj-free-action', id: 'mg-example-hand-over'});
+                {color: 'secondary', classes: 'jj-free-action', id: 'cvl-example-hand-over'});
         }
     }
 
@@ -56,7 +56,7 @@ export class UndoGameState {
         if (!panel) {
             panel = document.createElement('div');
             panel.id = 'jj-free-actions';
-            panel.classList.add('mg-hidden');
+            panel.classList.add('cvl-hidden');
             document.getElementById('generalactions').insertAdjacentElement('afterend', panel);
         }
         return panel;
@@ -66,7 +66,7 @@ export class UndoGameState {
         const panel = document.getElementById('jj-free-actions');
         if (panel) {
             panel.innerHTML = '';
-            panel.classList.add('mg-hidden');
+            panel.classList.add('cvl-hidden');
         }
     }
 
@@ -78,7 +78,7 @@ export class UndoGameState {
         const panel = this.freeActionsPanel;
         const buttons = Array.from(panel.querySelectorAll('button'));
         const count = buttons.length;
-        panel.classList.add('mg-hidden');
+        panel.classList.add('cvl-hidden');
         if (count === 0) {
             return;
         }
@@ -92,7 +92,7 @@ export class UndoGameState {
         const label = () => `<i class="fa6 fa6-bolt"></i> ${_('Free actions')} (${count}) <i class="fa6 fa6-caret-${open ? 'up' : 'down'}"></i>`;
         const toggle = this.addActionButton(label(), () => {
             open = !open;
-            panel.classList.toggle('mg-hidden', !open);
+            panel.classList.toggle('cvl-hidden', !open);
             toggle.innerHTML = label();
         }, {color: 'secondary', classes: 'jj-free-action jj-free-actions-toggle'});
     }

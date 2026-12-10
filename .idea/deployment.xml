@@ -7,7 +7,7 @@
       <paths name="bga">
         <serverdata>
           <mappings>
-            <mapping deploy="/mygamejj/" local="$PROJECT_DIR$" web="/" />
+            <mapping deploy="/carlvonlinne/" local="$PROJECT_DIR$" web="/" />
           </mappings>
           <excludedPaths>
             <excludedPath local="true" path="$PROJECT_DIR$/node_modules" />

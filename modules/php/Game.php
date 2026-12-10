@@ -2,7 +2,7 @@
 /**
  *------
  * BGA framework: Gregory Isabelli & Emmanuel Colin & BoardGameArena
- * mygamejj implementation : © <Your name here> <Your email address here>
+ * carlvonlinne implementation : © <Your name here> <Your email address here>
  *
  * This code has been produced on the BGA studio platform for use on http://boardgamearena.com.
  * See http://en.boardgamearena.com/#!doc/Studio for more information.
@@ -16,15 +16,15 @@
  */
 declare(strict_types=1);
 
-namespace Bga\Games\mygamejj;
+namespace Bga\Games\carlvonlinne;
 
 use Bga\GameFramework\Table;
 
-use Bga\Games\mygamejj\Actions\ActionManager;
-use Bga\Games\mygamejj\Commands\CommandManager;
-use Bga\Games\mygamejj\Traits\DebugTrait;
-use Bga\Games\mygamejj\Traits\SetupTrait;
-use Bga\Games\mygamejj\Traits\UtilsTrait;
+use Bga\Games\carlvonlinne\Actions\ActionManager;
+use Bga\Games\carlvonlinne\Commands\CommandManager;
+use Bga\Games\carlvonlinne\Traits\DebugTrait;
+use Bga\Games\carlvonlinne\Traits\SetupTrait;
+use Bga\Games\carlvonlinne\Traits\UtilsTrait;
 
 class Game extends Table
 {

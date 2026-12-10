@@ -16,12 +16,12 @@ It contains the generic parts only:
 With Claude Code: copy the repository and ask it to initialise the project (skill `bga-init-project`). By hand:
 
 1. Copy this repository into the new BGA Studio project folder (keep the Studio-generated `img/` and metadata).
-2. Replace the placeholders (`mygamejj` = BGA game name, `MyGame` = TS type prefix, `mg-` = CSS prefix, `My Game` = display name); `.claude/` stays generic:
+2. Replace the placeholders (`carlvonlinne` = BGA game name, `CarlVonLinne` = TS type prefix, `cvl-` = CSS prefix, `Carl von Linne` = display name); `.claude/` stays generic:
    ```bash
    NAME=newgame TYPE=NewGame PREFIX=ng DISPLAY="New Game"
-   grep -rlE 'mygamejj|MyGame|mg-|My Game' --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=img --exclude-dir=.claude . \
-     | xargs sed -i '' -e "s/mygamejj/$NAME/g" -e "s/MyGame/$TYPE/g" -e "s/mg-/$PREFIX-/g" -e "s/My Game/$DISPLAY/g"
-   rm -f mygamejj.css
+   grep -rlE 'carlvonlinne|CarlVonLinne|cvl-|Carl von Linne' --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=img --exclude-dir=.claude . \
+     | xargs sed -i '' -e "s/carlvonlinne/$NAME/g" -e "s/CarlVonLinne/$TYPE/g" -e "s/cvl-/$PREFIX-/g" -e "s/Carl von Linne/$DISPLAY/g"
+   rm -f carlvonlinne.css
    ```
 3. Fill in `gameinfos.jsonc` (publisher, BGG ids, players, colours) and the Project section of `CLAUDE.md`.
 4. `npm install --include=dev && composer install && npm run check` (build, type-check, PHPStan, PHP tests)
@@ -39,4 +39,4 @@ With Claude Code: copy the repository and ask it to initialise the project (skil
 
 `.claude/settings.json` allows the routine commands (build, deploy, tests, Studio tables) without prompts and adds hooks (`scripts/claude-hook.mjs`): generated files can't be edited, and every edited TS / SCSS / PHP / JSONC file is checked right away (PHP edits also run PHPStan, `phpstan.neon`, with the BGA framework stubs from `_ide_helper.php`).
 
-bga-base itself is deployed as the Studio project `mygamejj`, so the base can be tested as a (placeholder) game.
+bga-base itself is deployed as the Studio project `carlvonlinne`, so the base can be tested as a (placeholder) game.

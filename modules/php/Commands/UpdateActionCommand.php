@@ -1,10 +1,10 @@
 <?php
 
-namespace Bga\Games\mygamejj\Commands;
+namespace Bga\Games\carlvonlinne\Commands;
 
 
-use Bga\Games\mygamejj\Actions\Action;
-use Bga\Games\mygamejj\Game;
+use Bga\Games\carlvonlinne\Actions\Action;
+use Bga\Games\carlvonlinne\Game;
 
 class UpdateActionCommand extends BaseCommand
 {

@@ -10,7 +10,7 @@ import * as path from 'path';
  *   npm run studio:test    run the specs (STUDIO_TABLE=<table id> overrides the saved table)
  * BGA_AUTH=<file> uses another saved session (e.g. one from another game's project: same Studio account).
  */
-export const STATE_DIR = path.join(os.homedir(), '.bga-mygamejj-playwright');
+export const STATE_DIR = path.join(os.homedir(), '.bga-carlvonlinne-playwright');
 export const AUTH_FILE = process.env.BGA_AUTH ?? path.join(STATE_DIR, 'auth.json');
 
 export default defineConfig({

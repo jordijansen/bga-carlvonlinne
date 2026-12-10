@@ -11,20 +11,20 @@ export class ScoreSheet {
     constructor(private game: Game) {
         // hidden until the game has ended (gamedatas.scores on reload, or the finalScoring notification)
         const ended = !!game.gamedatas.scores;
-        document.getElementById('mg-game').insertAdjacentHTML('afterbegin', `
-            <div id="mg-score-sheet-wrapper" class="${ended ? '' : 'mg-hidden'}">
-                <div id="mg-score-sheet"></div>
+        document.getElementById('cvl-game').insertAdjacentHTML('afterbegin', `
+            <div id="cvl-score-sheet-wrapper" class="${ended ? '' : 'cvl-hidden'}">
+                <div id="cvl-score-sheet"></div>
             </div>
         `);
 
         const players = {};
         Object.values(game.gamedatas.players).forEach(player => players[player.id] = {name: player.name, color: player.color});
 
-        this.sheet = new BgaScoreSheet.ScoreSheet(document.getElementById('mg-score-sheet'), {
+        this.sheet = new BgaScoreSheet.ScoreSheet(document.getElementById('cvl-score-sheet'), {
             players,
             entries: [
                 // add one line per scoring category here, e.g. {property: 'cards', label: _('Cards')},
-                {property: 'Total', label: _('Total'), scoresClasses: 'mg-score-total'},
+                {property: 'Total', label: _('Total'), scoresClasses: 'cvl-score-total'},
             ],
             scores: ended ? game.gamedatas.scores as any : undefined,
             animationsActive: () => game.bga.gameui.bgaAnimationsActive(),
@@ -37,8 +37,8 @@ export class ScoreSheet {
     }
 
     public async setScores(scores: Record<number, ScoreBreakdown>) {
-        const wrapper = document.getElementById('mg-score-sheet-wrapper');
-        wrapper?.classList.remove('mg-hidden');
+        const wrapper = document.getElementById('cvl-score-sheet-wrapper');
+        wrapper?.classList.remove('cvl-hidden');
         wrapper?.scrollIntoView({behavior: 'smooth', block: 'center'});
         await this.sheet.setScores(scores as any, {startBy: this.game.bga.players.getCurrentPlayerId()});
     }

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\mygamejj\States;
+namespace Bga\Games\carlvonlinne\States;
 
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
-use Bga\Games\mygamejj\Constants;
-use Bga\Games\mygamejj\Game;
+use Bga\Games\carlvonlinne\Constants;
+use Bga\Games\carlvonlinne\Game;
 
 /**
  * Part of the Action Framework

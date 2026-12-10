@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\mygamejj\Actions\Game;
+namespace Bga\Games\carlvonlinne\Actions\Game;
 
 use Bga\GameFramework\VisibleSystemException;
-use Bga\Games\mygamejj\Actions\Action;
-use Bga\Games\mygamejj\Commands\Game\GainScoreCommand;
-use Bga\Games\mygamejj\Game;
+use Bga\Games\carlvonlinne\Actions\Action;
+use Bga\Games\carlvonlinne\Commands\Game\GainScoreCommand;
+use Bga\Games\carlvonlinne\Game;
 use stdClass;
 
 /**

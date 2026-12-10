@@ -139,7 +139,7 @@ test('zombie moves play the game to the end, with the final score sheet', async 
     expect(state.id, 'the game ended (state 99)').toBe(99);
 
     const ended = await reload(page);
-    await expect(ended.locator('#mg-score-sheet-wrapper'), 'the score sheet is shown').toBeVisible();
+    await expect(ended.locator('#cvl-score-sheet-wrapper'), 'the score sheet is shown').toBeVisible();
     expect(await ended.evaluate(() => (window as any).gameui.gamedatas.scores), 'gamedatas.scores').not.toBeNull();
     expectNoGameErrors(errors);
 });

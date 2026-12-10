@@ -6,19 +6,19 @@
 */
 {
     // Name of the game in English (will serve as the basis for translation)
-    "game_name": "My Game",
+    "game_name": "Carl von Linne",
 
     // Game publisher (use empty string if there is no publisher)
-    "publisher": "",
+    "publisher": "Pink Troubadour",
 
     // Url of game publisher website
     "publisher_website": "",
 
     // Board Game Geek ID of the publisher
-    "publisher_bgg_id": 0,
+    "publisher_bgg_id": 54356,
 
     // Board game geek ID of the game
-    "bgg_id": 0,
+    "bgg_id": 462012,
 
     // Players configuration that can be played (ex: 2 to 4 players)
     "players": [1, 2, 3, 4],
@@ -32,7 +32,7 @@
     // "not_recommend_player_number": [2, 3],      // <= example: this is not recommended to play this game with 2 or 3 players
 
     // Estimated game duration, in minutes (used only for the launch, afterward the real duration is computed)
-    "estimated_duration": 40,
+    "estimated_duration": 90,
 
     // Time in second add to a player when "giveExtraTime" is called (speed profile = fast)
     "fast_additional_time": 30,
@@ -49,7 +49,7 @@
     // Note: if you are NOT using any tie breaker, leave the empty string.
     //
     // Example: "tie_breaker_description": "Number of remaining cards in hand",
-    "tie_breaker_description": "",
+    "tie_breaker_description": "Remaining coins",
 
     // If in the game, all losers are equal (no score to rank them or explicit in the rules that losers are not ranked between them), set this to true
     // The game end result will display "Winner" for the 1st player and "Loser" for all other players
@@ -67,7 +67,8 @@
     "language_dependency": false,
 
     // Colors attributed to players
-    "player_colors": ["ff0000", "008000", "0000ff", "ffa500"],
+    // yellow, blue, red, purple (BGA palette values, so favorite colours work)
+    "player_colors": ["ffa500", "0000ff", "ff0000", "982fff"],
 
     // Favorite colors support : if set to "true", support attribution of favorite colors based on player's preferences (see reattributeColorsBasedOnPreferences PHP method)
     // NB: this parameter is used only to flag games supporting this feature; you must use (or not use) reattributeColorsBasedOnPreferences PHP method to actually enable or disable the feature.

@@ -4,7 +4,7 @@
 
 require __DIR__ . '/bootstrap.php';
 
-use Bga\Games\mygamejj\Utils\ArrayUtils;
+use Bga\Games\carlvonlinne\Utils\ArrayUtils;
 
 $items = [(object)['id' => 3], (object)['id' => 5]];
 check('array_ids returns the ids', ArrayUtils::array_ids($items), [3, 5]);

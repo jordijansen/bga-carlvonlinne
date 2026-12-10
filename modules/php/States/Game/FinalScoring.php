@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\mygamejj\States\Game;
+namespace Bga\Games\carlvonlinne\States\Game;
 
 use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
-use Bga\Games\mygamejj\Constants;
-use Bga\Games\mygamejj\Game;
+use Bga\Games\carlvonlinne\Constants;
+use Bga\Games\carlvonlinne\Game;
 
 /** Final scores (see Game::getScoreObject), tiebreaker in 'Aux', stats and score sheet. */
 class FinalScoring extends GameState

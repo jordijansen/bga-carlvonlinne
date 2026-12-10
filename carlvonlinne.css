@@ -337,16 +337,16 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   margin: 5px;
 }
 
-.mg-tooltip {
+.cvl-tooltip {
   max-width: 300px;
 }
-.mg-tooltip h3 {
+.cvl-tooltip h3 {
   margin: 0 0 4px 0;
 }
-.mg-tooltip p {
+.cvl-tooltip p {
   margin: 0 0 4px 0;
 }
-.mg-tooltip .mg-tooltip-flavor {
+.cvl-tooltip .cvl-tooltip-flavor {
   font-style: italic;
   opacity: 0.8;
 }
@@ -373,7 +373,7 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   margin-top: 4px;
   border-top: 1px dashed rgba(0, 0, 0, 0.25);
 }
-#jj-free-actions.mg-hidden, #jj-free-actions:empty {
+#jj-free-actions.cvl-hidden, #jj-free-actions:empty {
   display: none;
 }
 #jj-free-actions button.action-button {
@@ -396,21 +396,21 @@ html .whiteblock, .mode_3d #game_play_area_background .whiteblock {
   border-radius: 10px;
 }
 
-.mg-hidden {
+.cvl-hidden {
   display: none !important;
 }
 
-#mg-score-sheet-wrapper {
+#cvl-score-sheet-wrapper {
   display: flex;
   justify-content: center;
   margin-bottom: 10px;
 }
 
-#mg-score-sheet .mg-score-total {
+#cvl-score-sheet .cvl-score-total {
   font-weight: bold;
 }
 
-#mg-game {
+#cvl-game {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;

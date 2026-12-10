@@ -1,6 +1,6 @@
 <?php
 
-namespace Bga\Games\mygamejj\Commands;
+namespace Bga\Games\carlvonlinne\Commands;
 
 class BaseCommand
 {

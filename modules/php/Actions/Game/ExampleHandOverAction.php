@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\mygamejj\Actions\Game;
+namespace Bga\Games\carlvonlinne\Actions\Game;
 
-use Bga\Games\mygamejj\Actions\Action;
-use Bga\Games\mygamejj\Actions\ChangeActivePlayerAction;
-use Bga\Games\mygamejj\Commands\GainActionsCommand;
-use Bga\Games\mygamejj\Game;
+use Bga\Games\carlvonlinne\Actions\Action;
+use Bga\Games\carlvonlinne\Actions\ChangeActivePlayerAction;
+use Bga\Games\carlvonlinne\Commands\GainActionsCommand;
+use Bga\Games\carlvonlinne\Game;
 
 /**
  * Example hand-over (placeholder game, replace it): during your turn the next player takes an ExampleAction, then the

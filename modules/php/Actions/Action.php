@@ -1,10 +1,10 @@
 <?php
-namespace Bga\Games\mygamejj\Actions;
+namespace Bga\Games\carlvonlinne\Actions;
 
-use Bga\Games\mygamejj\Commands\CompleteActionCommand;
-use Bga\Games\mygamejj\Commands\GainActionsCommand;
-use Bga\Games\mygamejj\Constants;
-use Bga\Games\mygamejj\Game;
+use Bga\Games\carlvonlinne\Commands\CompleteActionCommand;
+use Bga\Games\carlvonlinne\Commands\GainActionsCommand;
+use Bga\Games\carlvonlinne\Constants;
+use Bga\Games\carlvonlinne\Game;
 use JsonSerializable;
 use stdClass;
 

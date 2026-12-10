@@ -1,12 +1,12 @@
 <?php
 
-namespace Bga\Games\mygamejj\Actions;
+namespace Bga\Games\carlvonlinne\Actions;
 
 use Bga\GameFramework\VisibleSystemException;
-use Bga\Games\mygamejj\Constants;
-use Bga\Games\mygamejj\Game;
-use Bga\Games\mygamejj\States\PlayerPerformAction;
-use Bga\Games\mygamejj\Utils\ReflectionUtils;
+use Bga\Games\carlvonlinne\Constants;
+use Bga\Games\carlvonlinne\Game;
+use Bga\Games\carlvonlinne\States\PlayerPerformAction;
+use Bga\Games\carlvonlinne\Utils\ReflectionUtils;
 
 class ActionManager
 {

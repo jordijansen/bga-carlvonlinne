@@ -1,11 +1,11 @@
 <?php
 
-namespace Bga\Games\mygamejj\Actions;
+namespace Bga\Games\carlvonlinne\Actions;
 
 
-use Bga\Games\mygamejj\Constants;
-use Bga\Games\mygamejj\Game;
-use Bga\Games\mygamejj\Utils\ArrayUtils;
+use Bga\Games\carlvonlinne\Constants;
+use Bga\Games\carlvonlinne\Game;
+use Bga\Games\carlvonlinne\Utils\ArrayUtils;
 use BgaVisibleSystemException;
 use JsonSerializable;
 use stdClass;

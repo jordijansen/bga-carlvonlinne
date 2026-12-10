@@ -1,9 +1,9 @@
 <?php
 
-namespace Bga\Games\mygamejj\Commands;
+namespace Bga\Games\carlvonlinne\Commands;
 
 
-use Bga\Games\mygamejj\Game;
+use Bga\Games\carlvonlinne\Game;
 
 class GainActionsCommand extends BaseCommand
 {

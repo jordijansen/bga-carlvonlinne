@@ -18,7 +18,7 @@ namespace {
     $phpDir = getenv('MG_PHP_DIR') ?: __DIR__ . '/../modules/php';
     require $phpDir . '/Constants.php';
     spl_autoload_register(function ($class) use ($phpDir) {
-        $path = $phpDir . '/' . str_replace(['Bga\\Games\\mygamejj\\', '\\'], ['', '/'], $class) . '.php';
+        $path = $phpDir . '/' . str_replace(['Bga\\Games\\carlvonlinne\\', '\\'], ['', '/'], $class) . '.php';
         if (file_exists($path)) {
             require $path;
         }

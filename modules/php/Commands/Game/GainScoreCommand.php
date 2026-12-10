@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\mygamejj\Commands\Game;
+namespace Bga\Games\carlvonlinne\Commands\Game;
 
 use Bga\GameFramework\NotificationMessage;
-use Bga\Games\mygamejj\Commands\BaseCommand;
-use Bga\Games\mygamejj\Game;
+use Bga\Games\carlvonlinne\Commands\BaseCommand;
+use Bga\Games\carlvonlinne\Game;
 
 /** Example command (placeholder game): changes a player's score, with undo. The score counter notifies the client itself. */
 class GainScoreCommand extends BaseCommand

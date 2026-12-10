@@ -8,8 +8,8 @@ import {ScoreSheet} from "./UI/ScoreSheet";
 
 export class Game {
 
-    public bga: Bga<MyGamePlayer, MyGameGamedatas>;
-    public gamedatas: MyGameGamedatas;
+    public bga: Bga<CarlVonLinnePlayer, CarlVonLinneGamedatas>;
+    public gamedatas: CarlVonLinneGamedatas;
 
     // MANAGERS
     private notificationManager: NotificationManager;
@@ -19,7 +19,7 @@ export class Game {
     // UI
     public scoreSheet: ScoreSheet;
 
-    constructor(bga: Bga<MyGamePlayer, MyGameGamedatas>) {
+    constructor(bga: Bga<CarlVonLinnePlayer, CarlVonLinneGamedatas>) {
         this.bga = bga;
 
         this.bga.states.register('PlayerPerformActionStart', new PlayerPerformActionStart(this, this.bga));
@@ -27,12 +27,12 @@ export class Game {
         this.bga.states.register('PlayerPerformActionConfirm', new PlayerPerformActionConfirm(this, this.bga));
     }
 
-    public setup(gamedatas: MyGameGamedatas) {
+    public setup(gamedatas: CarlVonLinneGamedatas) {
         this.gamedatas = gamedatas;
         console.log('Received Gamedatas: {}', gamedatas)
 
         this.bga.gameArea.getElement().insertAdjacentHTML('afterbegin', `
-            <div id="mg-game">
+            <div id="cvl-game">
                 <div id="jj-current-action-area" class="whiteblock"></div>
             </div>
         `)
@@ -50,7 +50,7 @@ export class Game {
 
         // jump-to links, in display order
         new BgaJumpTo.Manager({
-            localStorageFoldedKey: 'mg-jump-to-folded',
+            localStorageFoldedKey: 'cvl-jump-to-folded',
             entries: [
                 ...BgaJumpTo.BgaPlayerEntries(this.bga, {}),
             ],
@@ -62,11 +62,11 @@ export class Game {
         this.setupNotifications();
 
         new BgaZoom.Manager({
-            element: document.getElementById('mg-game')!,
+            element: document.getElementById('cvl-game')!,
             zoomControls: {
                 color: 'black',
             },
-            localStorageZoomKey: 'mg-zoom-key',
+            localStorageZoomKey: 'cvl-zoom-key',
             // mobile: zooms out to fit narrow screens. Auto zoom picks the highest level at which expectedWidth fits
             autoZoom: {
                 expectedWidth: 740,

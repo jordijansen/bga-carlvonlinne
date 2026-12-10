@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\mygamejj\States\Game;
+namespace Bga\Games\carlvonlinne\States\Game;
 
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
-use Bga\Games\mygamejj\Actions\Game\ExampleAction;
-use Bga\Games\mygamejj\Constants;
-use Bga\Games\mygamejj\Game;
-use Bga\Games\mygamejj\States\PerformActionsStart;
+use Bga\Games\carlvonlinne\Actions\Game\ExampleAction;
+use Bga\Games\carlvonlinne\Constants;
+use Bga\Games\carlvonlinne\Game;
+use Bga\Games\carlvonlinne\States\PerformActionsStart;
 
 /** Starts the active player's turn: queues the turn's actions on a new stack and hands over to the action engine. */
 class PlayerTurnStart extends GameState

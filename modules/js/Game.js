@@ -34,10 +34,10 @@ class UndoGameState {
     initFreeActions(args) {
         // placeholder game examples (replace them)
         if (args.canExampleBonus) {
-            this.addActionButton(_('Bonus: +1 point'), () => this.bga.actions.performAction('actExampleBonus'), { color: 'secondary', classes: 'jj-free-action', id: 'mg-example-bonus' });
+            this.addActionButton(_('Bonus: +1 point'), () => this.bga.actions.performAction('actExampleBonus'), { color: 'secondary', classes: 'jj-free-action', id: 'cvl-example-bonus' });
         }
         if (args.canExampleHandOver) {
-            this.addActionButton(_('Let the next player score'), () => this.bga.actions.performAction('actExampleHandOver'), { color: 'secondary', classes: 'jj-free-action', id: 'mg-example-hand-over' });
+            this.addActionButton(_('Let the next player score'), () => this.bga.actions.performAction('actExampleHandOver'), { color: 'secondary', classes: 'jj-free-action', id: 'cvl-example-hand-over' });
         }
     }
     get freeActionsPanel() {
@@ -45,7 +45,7 @@ class UndoGameState {
         if (!panel) {
             panel = document.createElement('div');
             panel.id = 'jj-free-actions';
-            panel.classList.add('mg-hidden');
+            panel.classList.add('cvl-hidden');
             document.getElementById('generalactions').insertAdjacentElement('afterend', panel);
         }
         return panel;
@@ -54,7 +54,7 @@ class UndoGameState {
         const panel = document.getElementById('jj-free-actions');
         if (panel) {
             panel.innerHTML = '';
-            panel.classList.add('mg-hidden');
+            panel.classList.add('cvl-hidden');
         }
     }
     /**
@@ -65,7 +65,7 @@ class UndoGameState {
         const panel = this.freeActionsPanel;
         const buttons = Array.from(panel.querySelectorAll('button'));
         const count = buttons.length;
-        panel.classList.add('mg-hidden');
+        panel.classList.add('cvl-hidden');
         if (count === 0) {
             return;
         }
@@ -79,7 +79,7 @@ class UndoGameState {
         const label = () => `<i class="fa6 fa6-bolt"></i> ${_('Free actions')} (${count}) <i class="fa6 fa6-caret-${open ? 'up' : 'down'}"></i>`;
         const toggle = this.addActionButton(label(), () => {
             open = !open;
-            panel.classList.toggle('mg-hidden', !open);
+            panel.classList.toggle('cvl-hidden', !open);
             toggle.innerHTML = label();
         }, { color: 'secondary', classes: 'jj-free-action jj-free-actions-toggle' });
     }
@@ -201,7 +201,7 @@ class PlayerPerformAction extends UndoGameState {
     /** Placeholder game (replace): one button per option. Real actions select things on the table instead. */
     initExampleAction(actionArgs) {
         for (const points of actionArgs.points) {
-            this.addActionButton(this.bga.gameui.format_string_recursive(_('Score ${points}'), { points }), () => this.bga.actions.performAction('actPerformAction', { input: JSON.stringify({ points }) }), { id: `mg-example-${points}` });
+            this.addActionButton(this.bga.gameui.format_string_recursive(_('Score ${points}'), { points }), () => this.bga.actions.performAction('actPerformAction', { input: JSON.stringify({ points }) }), { id: `cvl-example-${points}` });
         }
     }
     initChoose1Action(args) {
@@ -325,18 +325,18 @@ class ScoreSheet {
         this.game = game;
         // hidden until the game has ended (gamedatas.scores on reload, or the finalScoring notification)
         const ended = !!game.gamedatas.scores;
-        document.getElementById('mg-game').insertAdjacentHTML('afterbegin', `
-            <div id="mg-score-sheet-wrapper" class="${ended ? '' : 'mg-hidden'}">
-                <div id="mg-score-sheet"></div>
+        document.getElementById('cvl-game').insertAdjacentHTML('afterbegin', `
+            <div id="cvl-score-sheet-wrapper" class="${ended ? '' : 'cvl-hidden'}">
+                <div id="cvl-score-sheet"></div>
             </div>
         `);
         const players = {};
         Object.values(game.gamedatas.players).forEach(player => players[player.id] = { name: player.name, color: player.color });
-        this.sheet = new BgaScoreSheet.ScoreSheet(document.getElementById('mg-score-sheet'), {
+        this.sheet = new BgaScoreSheet.ScoreSheet(document.getElementById('cvl-score-sheet'), {
             players,
             entries: [
                 // add one line per scoring category here, e.g. {property: 'cards', label: _('Cards')},
-                { property: 'Total', label: _('Total'), scoresClasses: 'mg-score-total' },
+                { property: 'Total', label: _('Total'), scoresClasses: 'cvl-score-total' },
             ],
             scores: ended ? game.gamedatas.scores : undefined,
             animationsActive: () => game.bga.gameui.bgaAnimationsActive(),
@@ -348,8 +348,8 @@ class ScoreSheet {
         });
     }
     async setScores(scores) {
-        const wrapper = document.getElementById('mg-score-sheet-wrapper');
-        wrapper?.classList.remove('mg-hidden');
+        const wrapper = document.getElementById('cvl-score-sheet-wrapper');
+        wrapper?.classList.remove('cvl-hidden');
         wrapper?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         await this.sheet.setScores(scores, { startBy: this.game.bga.players.getCurrentPlayerId() });
     }
@@ -366,7 +366,7 @@ class Game {
         this.gamedatas = gamedatas;
         console.log('Received Gamedatas: {}', gamedatas);
         this.bga.gameArea.getElement().insertAdjacentHTML('afterbegin', `
-            <div id="mg-game">
+            <div id="cvl-game">
                 <div id="jj-current-action-area" class="whiteblock"></div>
             </div>
         `);
@@ -381,7 +381,7 @@ class Game {
         this.scoreSheet = new ScoreSheet(this);
         // jump-to links, in display order
         new BgaJumpTo.Manager({
-            localStorageFoldedKey: 'mg-jump-to-folded',
+            localStorageFoldedKey: 'cvl-jump-to-folded',
             entries: [
                 ...BgaJumpTo.BgaPlayerEntries(this.bga, {}),
             ],
@@ -390,11 +390,11 @@ class Game {
         BgaAutofit.init();
         this.setupNotifications();
         new BgaZoom.Manager({
-            element: document.getElementById('mg-game'),
+            element: document.getElementById('cvl-game'),
             zoomControls: {
                 color: 'black',
             },
-            localStorageZoomKey: 'mg-zoom-key',
+            localStorageZoomKey: 'cvl-zoom-key',
             // mobile: zooms out to fit narrow screens. Auto zoom picks the highest level at which expectedWidth fits
             autoZoom: {
                 expectedWidth: 740,

@@ -1,8 +1,8 @@
 // Game-specific player data from Game::getAllDatas
-interface MyGamePlayer extends Player {
+interface CarlVonLinnePlayer extends Player {
 }
 
-interface MyGameGamedatas extends Gamedatas<MyGamePlayer> {
+interface CarlVonLinneGamedatas extends Gamedatas<CarlVonLinnePlayer> {
     /** Final scores, only set once the game has ended. */
     scores: Record<number, ScoreBreakdown> | null;
 }

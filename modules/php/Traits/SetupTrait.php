@@ -1,8 +1,8 @@
 <?php
 
-namespace Bga\Games\mygamejj\Traits;
+namespace Bga\Games\carlvonlinne\Traits;
 
-use Bga\Games\mygamejj\States\Game\PlayerTurnStart;
+use Bga\Games\carlvonlinne\States\Game\PlayerTurnStart;
 
 trait SetupTrait
 {

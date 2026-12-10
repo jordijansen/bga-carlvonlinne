@@ -1,6 +1,6 @@
 <?php
 
-namespace Bga\Games\mygamejj\Actions;
+namespace Bga\Games\carlvonlinne\Actions;
 
 use BgaVisibleSystemException;
 use JsonSerializable;

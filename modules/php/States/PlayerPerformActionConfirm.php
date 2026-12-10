@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\mygamejj\States;
+namespace Bga\Games\carlvonlinne\States;
 
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
-use Bga\Games\mygamejj\Commands\SkipActionsCommand;
-use Bga\Games\mygamejj\Constants;
-use Bga\Games\mygamejj\Game;
-use Bga\Games\mygamejj\States\Traits\FreeActionsTrait;
-use Bga\Games\mygamejj\States\Traits\UndoGameStateTrait;
-use Bga\Games\mygamejj\Utils\ArrayUtils;
+use Bga\Games\carlvonlinne\Commands\SkipActionsCommand;
+use Bga\Games\carlvonlinne\Constants;
+use Bga\Games\carlvonlinne\Game;
+use Bga\Games\carlvonlinne\States\Traits\FreeActionsTrait;
+use Bga\Games\carlvonlinne\States\Traits\UndoGameStateTrait;
+use Bga\Games\carlvonlinne\Utils\ArrayUtils;
 
 /**
  * Part of the Action Framework

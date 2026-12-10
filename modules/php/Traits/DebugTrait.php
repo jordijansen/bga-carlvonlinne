@@ -1,8 +1,8 @@
 <?php
 
-namespace Bga\Games\mygamejj\Traits;
+namespace Bga\Games\carlvonlinne\Traits;
 
-use Bga\Games\mygamejj\Constants;
+use Bga\Games\carlvonlinne\Constants;
 
 /**
  * Debug helpers, called from the BGA Studio chat or debug panel (and by the Studio specs). Only `debug_*` methods are

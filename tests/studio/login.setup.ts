@@ -4,7 +4,7 @@ import {AUTH_FILE, STATE_DIR} from '../../playwright.config';
 
 /**
  * One-time login (npm run studio:login): opens a visible browser on Studio. Log in by hand, then press "Resume" in the
- * Playwright Inspector window. The session (cookies) is saved to ~/.bga-mygamejj-playwright/auth.json, outside the
+ * Playwright Inspector window. The session (cookies) is saved to ~/.bga-carlvonlinne-playwright/auth.json, outside the
  * project; no password is stored. Run it again when the session expires.
  */
 test('log in to BGA Studio', async ({page}) => {

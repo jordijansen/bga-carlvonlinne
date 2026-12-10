@@ -1,6 +1,6 @@
 <?php
 
-namespace Bga\Games\mygamejj;
+namespace Bga\Games\carlvonlinne;
 
 class Constants
 {

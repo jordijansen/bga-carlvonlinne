@@ -2,7 +2,7 @@ import {Game} from "../Game";
 import {UndoGameState} from "./UndoGameState";
 
 export class PlayerPerformActionStart extends UndoGameState {
-    constructor(game: Game, bga: Bga<MyGamePlayer, MyGameGamedatas>) {
+    constructor(game: Game, bga: Bga<CarlVonLinnePlayer, CarlVonLinneGamedatas>) {
         super(game, bga);
     }
 

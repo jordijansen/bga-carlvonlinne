@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\mygamejj\States\Traits;
+namespace Bga\Games\carlvonlinne\States\Traits;
 
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\VisibleSystemException;
-use Bga\Games\mygamejj\Game;
+use Bga\Games\carlvonlinne\Game;
 
 trait UndoGameStateTrait
 {

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\mygamejj\States\Traits;
+namespace Bga\Games\carlvonlinne\States\Traits;
 
 use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\VisibleSystemException;
-use Bga\Games\mygamejj\Actions\Action;
-use Bga\Games\mygamejj\Actions\Game\ExampleBonusAction;
-use Bga\Games\mygamejj\Actions\Game\ExampleHandOverAction;
-use Bga\Games\mygamejj\Commands\GainActionsCommand;
-use Bga\Games\mygamejj\Constants;
-use Bga\Games\mygamejj\Game;
-use Bga\Games\mygamejj\States\PerformActionsStart;
+use Bga\Games\carlvonlinne\Actions\Action;
+use Bga\Games\carlvonlinne\Actions\Game\ExampleBonusAction;
+use Bga\Games\carlvonlinne\Actions\Game\ExampleHandOverAction;
+use Bga\Games\carlvonlinne\Commands\GainActionsCommand;
+use Bga\Games\carlvonlinne\Constants;
+use Bga\Games\carlvonlinne\Game;
+use Bga\Games\carlvonlinne\States\PerformActionsStart;
 
 /**
  * Part of the Action Framework

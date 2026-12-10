@@ -9,7 +9,7 @@ import {UndoGameState} from "./UndoGameState";
 export class PlayerPerformAction extends UndoGameState {
     private onExit: () => void = null;
 
-    constructor(game: Game, bga: Bga<MyGamePlayer, MyGameGamedatas>) {
+    constructor(game: Game, bga: Bga<CarlVonLinnePlayer, CarlVonLinneGamedatas>) {
         super(game, bga);
     }
 
@@ -51,7 +51,7 @@ export class PlayerPerformAction extends UndoGameState {
         for (const points of actionArgs.points) {
             this.addActionButton(this.bga.gameui.format_string_recursive(_('Score ${points}'), {points}),
                 () => this.bga.actions.performAction('actPerformAction', {input: JSON.stringify({points})}),
-                {id: `mg-example-${points}`});
+                {id: `cvl-example-${points}`});
         }
     }
 

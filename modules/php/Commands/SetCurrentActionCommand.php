@@ -1,10 +1,10 @@
 <?php
 
-namespace Bga\Games\mygamejj\Commands;
+namespace Bga\Games\carlvonlinne\Commands;
 
 
-use Bga\Games\mygamejj\Constants;
-use Bga\Games\mygamejj\Game;
+use Bga\Games\carlvonlinne\Constants;
+use Bga\Games\carlvonlinne\Game;
 
 class SetCurrentActionCommand extends BaseCommand
 {

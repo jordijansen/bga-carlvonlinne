@@ -13,7 +13,7 @@ test.describe('smoke', () => {
         expect(players.length).toBeGreaterThan(0);
         for (const player of players) {
             const opened = await openTable(page, table, player);
-            await expect(opened.game.locator('#mg-game')).toBeVisible();
+            await expect(opened.game.locator('#cvl-game')).toBeVisible();
             expect((await readState(opened.game)).currentPlayer).toBe(player);
             expectNoGameErrors(opened.errors);
         }

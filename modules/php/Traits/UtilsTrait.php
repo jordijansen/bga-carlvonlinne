@@ -1,9 +1,9 @@
 <?php
 
-namespace Bga\Games\mygamejj\Traits;
+namespace Bga\Games\carlvonlinne\Traits;
 
 use Bga\GameFramework\NotificationMessage;
-use Bga\Games\mygamejj\Constants;
+use Bga\Games\carlvonlinne\Constants;
 
 trait UtilsTrait
 {

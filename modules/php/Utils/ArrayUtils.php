@@ -1,6 +1,6 @@
 <?php
 
-namespace Bga\Games\mygamejj\Utils;
+namespace Bga\Games\carlvonlinne\Utils;
 
 class ArrayUtils
 {
