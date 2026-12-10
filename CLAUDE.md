@@ -4,36 +4,101 @@ This file gives Claude Code (claude.ai/code) guidance for working with code in t
 
 ## Project
 
-This is a Board Game Arena (BGA) Studio version of **My Game** (<publisher>, <n> players). The PHP backend runs on BGA's servers under `Bga\GameFramework`. The frontend is TypeScript, bundled into one ES module that BGA loads.
+This is a Board Game Arena (BGA) Studio version of **Carl von Linne** (Pink Troubadour, 1-4 players, including a solo mode). Studio name `carlvonlinne`, CSS / DOM prefix `cvl-`, TypeScript type prefix `CarlVonLinne`. Source assets (rulebook, print PDFs): `/Users/jordijansen/work/bga/assets/Carl von Linne` (outside the repo). The PHP backend runs on BGA's servers under `Bga\GameFramework`. The frontend is TypeScript, bundled into one ES module that BGA loads.
 
-- This project starts from the `bga-base` framework: a generic action / undo engine, placeholder game flow and build setup. Replace the `mygamejj` / `MyGame` / `mg-` placeholders first (see `README.md`), then fill in this file (project, rules, architecture) as the game takes shape. (bga-base itself is the Studio project `mygamejj`, used to run the base as a sample game.)
-- Rules summary: `misc/rulebook.md` (raw extraction: `misc/rulebook-raw.txt`, page previews: `misc/previews/`).
+- Scope: base game, advanced characters (Linné, Baret, Merian, Buffon), start tiles variant and solo mode (4 difficulty levels). The game flow is still bga-base's placeholder (`ExampleAction`) until P2.
+- Rules summary: `misc/rulebook.md` (raw extraction: `misc/rulebook-raw.txt`, upgraded lens overview: `misc/lens-sheet-raw.txt`). The rulebook PDF itself is not copied into the repo: it lives in the assets folder. `misc/previews/` (rulebook page images, sprite contact sheets) is git-ignored; regenerate it locally (rulebook extraction from skill `bga-plan-from-rulebook` with the assets path as `src`; `misc/tools/render.py --preview`).
+- **Special rulings: `misc/SpecialRulings.md`**. Every rule question the rulebook leaves open, with the answer and its source (Developer / Publisher / BGG). The code follows them; they win over `misc/rulebook.md`. Record each new ruling there (next `R<n>`), and reference it in code comments / tests where it matters (`// SpecialRulings R3`).
 - `misc/` is not deployed (rules summaries, sprite indexes, build tools). `img/` is git-ignored (`/img/*` in `.gitignore`), but deployed to Studio like every other project file (see Deploy).
 
 ## Game repo or bga-base?
 
-This game is built on **bga-base** (`/Users/jordijansen/work/bga/bga-base`, the shared framework every new BGA game starts from). Started from bga-base commit: `<commit>`.
+This game is built on **bga-base** (`/Users/jordijansen/work/bga/bga-base`, the shared framework every new BGA game starts from). Started from bga-base commit: `f22fba2 Process skills: rulebook to plan, assets, release checklist, bug reports`.
 
 - **For every change, ask whether it belongs in this game only or also in bga-base.** Candidates for the base are generic: engine fixes (Actions, Commands, the `PlayerPerformAction*` / `PerformActions*` states, `UndoGameState`, `ReflectionUtils`), helpers that any game could use, build / test tooling, `_Base.scss` styles, typings updates, BGA framework workarounds, and improvements to the skills or this file's generic sections. Game rules, components, texts and assets are never base material.
 - **Never change bga-base without asking first.** When a change looks generic, finish it in the game, then ask the user (with `AskQuestion`): "Also add <change> to bga-base?", naming the files and why it's generic. Only port it after a yes; follow skill `bga-port-to-base`.
 - Bug fixes in engine files are the most important to flag: the same bug is in the base and in every other game built on it.
 - When working **in the bga-base repo itself**, this section doesn't apply: change the base directly.
 
+## Rules decisions
+
+Rule rulings (open / ambiguous rules) live in `misc/SpecialRulings.md`. This section only holds BGA implementation choices:
+
+- `gameinfos.jsonc`: colours yellow / blue / red / purple (`ffa500`, `0000ff`, `ff0000`, `982fff`), 90 minutes, tie breaker remaining coins.
+- BGG: game `462012`, publisher `54356`.
+- **Language**: all components are treated as language independent (names, book titles, follower names, locations stay in the art, untranslated). Exception: the **English name on sample tiles** (basic, exotic, starting) is removed from the art and shown by the client as translatable text (`clienttranslate`), positioned with the `names[].box` (% of the tile) from `misc/sprites.json`. Latin names and location names stay in the art.
+- Promos (Humboldt character, promo sample tiles) are out of scope for now.
+- **Icon data per phase**: rewards / costs / routes / board layout are drawn as icons, not text, so they are transcribed only when a phase needs them (into `misc/component-data-manual.json`, merged over the generated `misc/component-data.json`). Each phase's scope lists the icon data it needs; ask the user for it at the start of the phase.
+- Art: die lines are removed before rendering (`misc/tools/strip_cut.py` drops strokes in the `/Separation /CUT` spot colour; die-cut geometry is still read from the original PDFs).
+
+## Plan
+
+Approved by the user on 2025-12-10. Full scope (see Project): base game first (P0-P7), then advanced characters, start tiles and solo (P8). Each phase ends with the `bga-code-reviewer` and `bga-rules-reviewer` subagents.
+
+### P0 Component data and art [x]
+Done (icon data moved to the phases that need it, see Rules decisions; die lines removed from all punchboard art): art pipeline `misc/tools/render.py` (config `misc/tools/sheets.json`, die-cut detection `misc/tools/diecuts.py`) builds 30 WebP sheets in `img/` (4.6 MB, all counts match rulebook.md "Components") and the index `misc/sprites.json` (sprite size, grid, `backOf`, `copies`, sample `names`); `misc/previews/kinds-*.jpg` contact sheets for visual checks (git-ignored, `render.py --preview`). Text data `misc/tools/extract-data.py` → `misc/component-data.json` (sample names / Latin / realm, exotic location conditions, starting sample numbers, book ids + titles, voyage followers + starting flag, solo card locations). Not in the assets: flower tiles (48), Linné sample markers (9), wooden pieces (draw in CSS). Remaining: icon data (`todo` list in `misc/component-data.json`, by hand into `misc/component-data-manual.json`), visual check of the punchboard classification (basic lens rows, spares, `cvl-unknown-56`).
+Scope: transcribe the component PDFs into `misc/*-data.json` (samples with cost / corners, exotic samples with conditions, books, voyages with routes, letters, sketches, upgraded lenses, ponds, garden reward tiles, turn order tiles, scoring tiles, setup cards, board graph: locations, paths + costs, rewards, garden layout + rows, track bonuses / multipliers); sprites in `img/` (skill bga-assets). Define the reward vocabulary (one type list for every reward icon).
+Done when:
+- [ ] every data file's counts match rulebook.md "Components"; any reward icon maps to one reward type
+- [ ] sprite index in `misc/` covers every card / tile
+
+### P1 Components and setup [~]
+Icon data needed (into `misc/component-data-manual.json`): turn order tiles (reward per space, 5 tiles), setup cards (blocked location reward spaces + garden squares with light / dark side, 4 cards × 2 sides), starting sample placement spaces in the library, board slot positions (locations, sketch spaces, garden spaces + bed shapes, tracks, displays) and player board slot positions (instruments, crate, lens slots, library grid, notebook, taxonomy track) for rendering.
+Scope: ItemManagers / counters (skill bga-add-game-items) for every component and resource; setup per player count incl. 2-3 player setup cards, starting book + sample, starting voyage, turn order placement + rewards; gamedatas; client rendering of board, player boards, displays (no interaction).
+Done when:
+- [ ] `tests/SetupRulesTest.php`: counts per player count match rulebook.md "Setup"
+- [ ] a new Studio table shows the full setup for 1-4 players; reload keeps it; hidden decks not sent to the client
+
+### P2 Turn structure, lenses, rewards engine [ ]
+Scope: 5 rounds × 3 turns, turn order from markers; choose lens + instrument (multiplier, instrument bonus, wild lens coin, crate lock); generic reward actions (resources, points, taxonomy + gain lens, lectures + track bonuses, knowledge with 2-per-phylum cap) reused by every later phase; publish / achievement step stubs; end-of-turn refills; income phase steps 1-3 and 5; `takeOneStep` updated.
+Done when:
+- [ ] engine.spec.ts passes (undo / restart / confirm / zombie to the end)
+- [ ] lens sort / discard / crate rules covered by local tests
+
+### P3 Explore and Research [ ]
+Scope: map movement + path costs, one-time location rewards, investigate sample / sketch location, library placement + orientation, researcher moves, globes, corners, fully researched samples, sketches triggering.
+Done when:
+- [ ] rulebook.md "Explore" and "Research" implemented; rules reviewer clean; library / corner logic in local tests; debug helper to fill a library
+
+### P4 Correspond and Grow [ ]
+Scope: write / send letters with columns; plant / cultivate, ponds, completed flower beds with rank points and ties.
+Done when:
+- [ ] rulebook.md "Correspond" and "Grow" implemented; flower bed ranking + tie split in local tests
+
+### P5 Sail, free actions, publish [ ]
+Scope: voyages, rudder dots, exotic samples, destinations; all free actions and display refreshes (bga-add-free-action); publishing books with knowledge / sketches / appendix, book-voyage pairing; income from pairs.
+Done when:
+- [ ] rulebook.md "Sail", "Free actions", "Publish step", "Income phase" implemented; rules reviewer clean
+
+### P6 Upgraded lenses and achievements [ ]
+Scope: the 25 upgraded lens effects; 4 achievements per game.
+Done when:
+- [ ] every lens has a test or debug helper; achievement checks in local tests
+
+### P7 End of game and scoring [ ]
+Done when:
+- [ ] `tests/ScoringTest.php` with the rulebook examples (letter sets 4 + 2 = 6, samples 2/4/6, incomplete beds, university tracks, leftovers); tie breaker on coins; score sheet; stats per category
+
+### P8 Solo mode / advanced characters / start tiles [ ]
+Scope: advanced characters, start tiles variant, solo mode; solo opponent (Automa) is a separate phase per action group.
+
+### P9 Polish and release [ ]  (skill bga-release-checklist)
+
 ## Build
 
 ```bash
 npm run build        # build:ts (rollup) + build:scss (sass)
 npm run build:ts     # src/ts/Game.ts -> modules/js/Game.js
-npm run build:scss   # src/scss/Game.scss -> mygamejj.css
+npm run build:scss   # src/scss/Game.scss -> carlvonlinne.css
 npm run watch:ts     # rollup watch mode
 npm run watch:scss   # sass watch mode
 ```
 
-- `modules/js/Game.js` and `mygamejj.css` are **generated files**. Never edit them by hand. Edit `src/ts` / `src/scss` and rebuild.
+- `modules/js/Game.js` and `carlvonlinne.css` are **generated files**. Never edit them by hand. Edit `src/ts` / `src/scss` and rebuild.
 
 ## Claude Code setup (`.claude/settings.json`)
 
-- **Hooks** (`scripts/claude-hook.mjs`): editing `modules/js/Game.js` or `mygamejj.css` is blocked. After every edit the file is checked: `src/ts` → `build:ts` (TypeScript errors), `src/scss` → `build:scss`, PHP → `php -l` and, for `modules/php`, PHPStan on the whole PHP code (about 2 s, so broken callers of a changed method are caught too), `*.jsonc` → syntax. A failing check is reported back: fix it before continuing.
+- **Hooks** (`scripts/claude-hook.mjs`): editing `modules/js/Game.js` or `carlvonlinne.css` is blocked. After every edit the file is checked: `src/ts` → `build:ts` (TypeScript errors), `src/scss` → `build:scss`, PHP → `php -l` and, for `modules/php`, PHPStan on the whole PHP code (about 2 s, so broken callers of a changed method are caught too), `*.jsonc` → syntax. A failing check is reported back: fix it before continuing.
 - **Permissions**: build, `npm run check` / `phpstan`, `composer install`, deploy (changed files), local tests, type-check, Studio specs / tables, read-only git and the BGA docs run without asking. `deploy --prune` and `git push` always ask. `~/.ssh` and the Studio session file can't be read.
 - Personal overrides go into `.claude/settings.local.json` (not committed).
 
@@ -50,7 +115,7 @@ node scripts/deploy.mjs --prune        # also delete remote files that don't exi
 - `scripts/deploy.mjs` uses the system `sftp` (Studio has no rsync) with the SSH key `~/.ssh/boardgamearena`, to `<user>@1.studio.boardgamearena.com:2022`, folder = `package.json` `name`. Override with `~/.bga-studio.json` (`{"user", "host", "port", "key"}`) or `BGA_SFTP_USER` / `BGA_SFTP_HOST` / `BGA_SFTP_PORT` / `BGA_SFTP_KEY` / `BGA_GAME`.
 - It keeps a sha1 manifest of what it uploaded in `~/.bga-deploy/<game>.json` (outside the project) and deletes remote files it uploaded before that no longer exist locally. Not uploaded: `node_modules`, `vendor`, `.git`, `.idea`, `.claude`, `misc`, `scripts`, `composer.json` / `composer.lock` / `phpstan.neon`, `_ide_helper.php` and `bga-framework.d.ts` (Studio manages those two, read-only).
 - Deploy after every change that should be checked on Studio, before running the Studio specs.
-- IntelliJ alternative: `.idea/deployment.xml` (committed) maps the project to `/mygamejj/` on the IDE-level SFTP server named **`bga`** (Settings → Build, Execution, Deployment → Deployment; set it up once per IDE with the key above) with automatic upload. Use either IntelliJ or the script; both upload the same files.
+- IntelliJ alternative: `.idea/deployment.xml` (committed) maps the project to `/carlvonlinne/` on the IDE-level SFTP server named **`bga`** (Settings → Build, Execution, Deployment → Deployment; set it up once per IDE with the key above) with automatic upload. Use either IntelliJ or the script; both upload the same files.
 - The shell may have `NODE_ENV=production`: install with `npm install --include=dev`. PHP dev tools: `composer install` (PHPStan into `vendor/`, git-ignored).
 - **`npm run check`** runs every local check: build, `tsc --noEmit`, PHPStan, PHP tests. Run it before deploying and before calling something done.
 - **PHPStan** (`npm run phpstan`, config `phpstan.neon`): level 5 on `modules/php`, analysed as PHP 8.4 (BGA's version, so the 8.4 syntax in `Choose1Action` / `Choose2Action` is checked too, whatever the local PHP), with the BGA framework stubs from `_ide_helper.php`. It catches wrong method / property names, argument types, missing `use` imports and undefined variables before Studio does. Fix the code rather than ignoring errors; when a framework member is missing from the stubs (e.g. `bSelectGlobalsForUpdate`), add a narrow `ignoreErrors` entry with a comment.
@@ -60,8 +125,8 @@ node scripts/deploy.mjs --prune        # also delete remote files that don't exi
 - Studio browser tests (Playwright, `tests/studio/`): `npm run studio:login` once (a visible browser: log in by hand, then Resume in the Playwright Inspector), then `npm run deploy` and **`npm run studio:run`**: creates and Express starts a fresh table (lobby defaults for options and player count), runs every spec on it and **always Express STOPs the table afterwards** (in-game menu top right → Express STOP), so no test tables stay open. Extra args go to Playwright (`npm run studio:run -- tests/studio/engine.spec.ts`). For manual work: `npm run studio:table` (create + start, saves the id), `npm run studio:test` (uses the saved table; `STUDIO_TABLE=<table id>` overrides it), `node scripts/studio-table.mjs info|start|stop <table>`; stop every table you create when done.
 - **Studio specs are slow (about 15-45 s each): only write them for critical paths** (the engine spec covers undo / restart / reload / confirm / zombie / end of game; add a spec per game only for its critical turn flows and scoring). Rules go into local PHP tests. To reach a situation quickly, use debug helpers and Studio's debug buttons under the game: **Save 1-3 / Load 1-3** checkpoints (`saveCheckpoint` / `loadCheckpoint` in `studio.ts`) to set up once and return between tests, the express-switch links next to the player names (`&testuser=<id>`, `asActivePlayer`) to act as another player, "Play until the current player is active again".
 - **Server errors**: `studio.ts` reads every action response; a PHP exception (`{"status":"0","exception","error","stack"}`) is reported as `[server] <action>: <exception>: <message>` with the game's own stack frames. `perform` / `performInput` / `debug` throw it (instead of an empty rejection), and `openTable`'s `errors` list includes it, so `expectNoGameErrors` fails on unexpected PHP errors too. Read that message first when a spec fails.
-- `takeOneStep(game)` in `studio.ts` is the **only game-specific part of the engine spec**: one undoable choice in the current action. Add a branch for the game's first turn step(s) when replacing `ExampleAction`. `BGA_AUTH=<auth.json>` reuses the saved session of another game's project (same Studio account), so a new game needs no new login. Creating tables needs no confirmation (they are throwaway test tables), but reload the game information in the Studio control panel after changing `gameinfos` / options / stats (ask the user to do that). The session expires after a while: when specs land on the login page, log in again. The session, results and screenshots live in `~/.bga-mygamejj-playwright/` (outside the project, because every project file is synced to Studio); no password is stored. Type-check the specs with `npx tsc --noEmit --ignoreConfig --module es2022 --moduleResolution bundler --target es2022 --skipLibCheck --types node tests/studio/*.ts playwright.config.ts` (the root tsconfig only covers `src/ts`). How Studio works for the helpers (`tests/studio/studio.ts`):
-  - `/1/mygamejj?table=<id>` redirects to `/tableview`, which shows the game in a frame: `window.gameui` lives in that frame, so the helpers work on the game Frame (`gameFrame`).
+- `takeOneStep(game)` in `studio.ts` is the **only game-specific part of the engine spec**: one undoable choice in the current action. Add a branch for the game's first turn step(s) when replacing `ExampleAction`. `BGA_AUTH=<auth.json>` reuses the saved session of another game's project (same Studio account), so a new game needs no new login. Creating tables needs no confirmation (they are throwaway test tables), but reload the game information in the Studio control panel after changing `gameinfos` / options / stats (ask the user to do that). The session expires after a while: when specs land on the login page, log in again. The session, results and screenshots live in `~/.bga-carlvonlinne-playwright/` (outside the project, because every project file is synced to Studio); no password is stored. Type-check the specs with `npx tsc --noEmit --ignoreConfig --module es2022 --moduleResolution bundler --target es2022 --skipLibCheck --types node tests/studio/*.ts playwright.config.ts` (the root tsconfig only covers `src/ts`). How Studio works for the helpers (`tests/studio/studio.ts`):
+  - `/1/carlvonlinne?table=<id>` redirects to `/tableview`, which shows the game in a frame: `window.gameui` lives in that frame, so the helpers work on the game Frame (`gameFrame`).
   - `&testuser=<player id>` opens the table as that test player; `asActivePlayer` switches to whoever is active.
   - Debug functions run as the debug panel does: `bga.actions.performAction('debug_<name>', args, {checkAction: false, lock: false})` (`debug(game, name, args)`).
   - New table: lobby `/lobby?game=<game id>` → Create, then "Express start" on `/table?table=<id>&nr=true` (the plain `/table?table=<id>` redirects to the new lobby, without that button). Express start only fills the seats set before it starts.
@@ -69,7 +134,7 @@ node scripts/deploy.mjs --prune        # also delete remote files that don't exi
   - Express STOP: on the game frame `#ingame_menu_wheel` → `#ingame_menu_expresstop` (no confirmation dialog; the page goes to `/table?table=<id>`). Save / Load: the `a.bga-button` "Save 1" / "Load 1" links in the table view (Load reloads the game).
   - Specs skip without a table (`STUDIO_TABLE` or a saved `npm run studio:table`); specs that change the table say so in their header. `smoke.spec.ts` is read-only (loads as every player, a reload keeps the state and prompt). `engine.spec.ts` changes the table and plays it to the end: Undo / Restart / reload / Confirm; the free actions panel, a free action + Undo, a hand-over to another player and back (`ChangeActivePlayerAction` / state 79); then zombie moves to the score sheet. When replacing the placeholder examples, keep the free-action / hand-over test working with the game's own free action, or drop that test if the game has none.
 
-## Backend architecture (`modules/php`, namespace `Bga\Games\mygamejj`)
+## Backend architecture (`modules/php`, namespace `Bga\Games\carlvonlinne`)
 
 - **`Game.php`**: the main `Table` class, a singleton reachable everywhere as `Game::$instance`. It holds `commandManager`, `actionManager` and the component managers (ItemManagers / `PlayerCounter`s, created in the constructor). `getAllDatas()` builds the client gamedatas (`scores` is only set once the game has ended). Setup is in `Traits/SetupTrait.php`; scoring (`getScoreObject`, `updateLiveScoring`) and end checks (`isGameEnd`) are in `Traits/UtilsTrait.php`.
 - **Scoring**: `getScoreObject()` returns per player one entry per scoring category plus `Total` and `Aux` (tiebreaker). The same keys are the lines of the client's `ScoreSheet`. `updateLiveScoring()` (called after every action and undo) sets the panel scores when the Live scoring option is on; `FinalScoring` sets the final scores and sends `finalScoring` for the score sheet.
@@ -92,7 +157,7 @@ node scripts/deploy.mjs --prune        # also delete remote files that don't exi
 ## Frontend architecture (`src/ts`)
 
 - `Game.ts` is the entry point. It registers client state handlers by state name (`this.bga.states.register('PlayerPerformAction', ...)`) and creates the managers and UI. `bgaFormatText` turns log args into icons / bold names (`card_name` in bold, translated).
-- `libs.ts` loads BGA ESM libs (`bga-animations`, `bga-cards`, `bga-dice`, `bga-autofit`, `bga-jump-to`, `bga-zoom`, `bga-score-sheet`) with top-level `await importEsmLib`. Their typings are the root `*.d.ts` files. Shared game types (`MyGamePlayer`, `MyGameGamedatas`, `ScoreBreakdown`, `Action`) are in `src/ts/types.d.ts`.
+- `libs.ts` loads BGA ESM libs (`bga-animations`, `bga-cards`, `bga-dice`, `bga-autofit`, `bga-jump-to`, `bga-zoom`, `bga-score-sheet`) with top-level `await importEsmLib`. Their typings are the root `*.d.ts` files. Shared game types (`CarlVonLinnePlayer`, `CarlVonLinneGamedatas`, `ScoreBreakdown`, `Action`) are in `src/ts/types.d.ts`.
 - `Managers/`: `NotificationManager` (one `notif_<name>` async method per backend notification; the method name must match the notification name that PHP sends), `TooltipManager`. Add one bga-cards / bga-dice manager per component kind; never change the ids of bga-cards elements (bga-cards finds a card's sides by `<type>-<id>-front` / `-back`).
 - `UI/`: `ScoreSheet` (bga-score-sheet at game end, one entry per `getScoreObject` category). Add the board, player areas, etc. here.
 - `States/PlayerPerformAction.ts` sets up the UI according to `args.action.type`, which is the PHP short class name of the action. When you add a new PHP action that needs input, add a branch here. Input goes back through `bga.actions.performAction('actPerformAction', {input: JSON.stringify({...})})`. Register cleanup with `addExit`.
@@ -100,11 +165,11 @@ node scripts/deploy.mjs --prune        # also delete remote files that don't exi
 
 ## Conventions
 
-- DOM ids and CSS classes use the `mg-` prefix (generic engine elements use `jj-`). Images are `img/mg-<component>.png` (transparent) or `.jpg`.
+- DOM ids and CSS classes use the `cvl-` prefix (generic engine elements use `jj-`). Images are `img/cvl-<component>.png` (transparent) or `.jpg`.
 - Gameplay areas that need distinction use BGA's `whiteblock` class (10px padding, so inner content is 720px of the 740px game width).
 - Keep comments and variables to a minimum; hardcode values unless a variable makes sense.
-- PHP: always import classes with `use` at the top of the file and refer to them by their short name; never write full (`\Bga\Games\mygamejj\...`) or partly qualified class names inline. Avoid generic class / method names (BGA's security filter blocks some, e.g. a class `Hooks` with `reduce`).
-- Tooltips share the `.mg-tooltip` style in `_Base.scss`.
+- PHP: always import classes with `use` at the top of the file and refer to them by their short name; never write full (`\Bga\Games\carlvonlinne\...`) or partly qualified class names inline. Avoid generic class / method names (BGA's security filter blocks some, e.g. a class `Hooks` with `reduce`).
+- Tooltips share the `.cvl-tooltip` style in `_Base.scss`.
 - Selection styling always uses the `selectable` / `selected` / `unselectable` mixins of `_Base.scss`; bga-cards stocks get them through the `.bga-cards_*` classes, custom selectable elements `@include` them. Game components `@include Base.hover-effect();`.
 - Sprite sheets in SCSS use the `getBackgroundPosition($index, $cols, $rows)` mixin from `_Base.scss` (1-based index; it also sets `background-size`).
 - Components are always shown in bga-cards / bga-dice stocks when possible (also in pickers), and chosen with the stock's `setSelectionMode` instead of buttons. **Pick things where they are**: a component already on the table is selected in its own stock, never as a copy in a separate picker; a picker panel is only for things not visible on the table.
@@ -130,7 +195,7 @@ Step-by-step recipes with templates for the repeating patterns. Use them instead
 | `bga-add-option-stat` | Game options, user preferences, statistics |
 | `bga-debug-and-test` | `debug_*` helpers, local PHP tests, Playwright Studio specs, the done checklist |
 | `bga-port-to-base` | A change in a game looks generic: decide game vs. base, ask the user, port it to bga-base (or pull base updates into a game) |
-| `bga-plan-from-rulebook` | After init (or for an expansion): rulebook PDF → `misc/rulebook-raw.txt` + page images → `misc/rulebook.md` → open questions to the user → phased `## Plan` with acceptance criteria in this file |
+| `bga-plan-from-rulebook` | After init (or for an expansion): rulebook PDF → `misc/rulebook-raw.txt` + page images → `misc/rulebook.md` → open questions to the user → rulings in `misc/SpecialRulings.md` → phased `## Plan` with acceptance criteria in this file |
 | `bga-assets` | Game art: print files → sprite sheets in `img/` (≤ 4 MB each, ≤ 15 MB total), WebP / JPEG / palette PNG, `misc/sprites.json`, SCSS sprite positions |
 | `bga-release-checklist` | Feature complete: BGA's pre-release checklist as `misc/studio-checklist.md`, reviewers, Dry run build, requesting ALPHA / BETA |
 | `bga-bug-report` | A reported bug: triage, reproduce (debug helpers, checkpoints, server error), fix safely for running tables, regression test, bga-base check, reply draft |
@@ -142,7 +207,7 @@ Read-only reviewers that return findings; the main conversation fixes them (or a
 | Agent | When |
 |---|---|
 | `bga-code-reviewer` | After implementing an action, command, state or feature, before calling it done: checks the diff against the engine rules (Commands for every change, undo, zombie, i18n, private data, notification handlers, conventions) and runs `npm run check`; flags bga-base candidates |
-| `bga-rules-reviewer` | After a phase / action / scoring rule, and before a release: compares the code with `misc/rulebook.md` and reports wrong, missing, unclear and untested rules |
+| `bga-rules-reviewer` | After a phase / action / scoring rule, and before a release: compares the code with `misc/rulebook.md` and `misc/SpecialRulings.md` and reports wrong, missing, unclear and untested rules |
 
 Run `bga-code-reviewer` at the end of every feature (step 6 below). Record the user's answers to "unclear" rules under rules decisions in `CLAUDE.md`.
 

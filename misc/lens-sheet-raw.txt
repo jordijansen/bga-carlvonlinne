@@ -1,0 +1,255 @@
+
+===== page 1 =====
+Explore
+Actions
+1.	
+Move one space (Optional). Pay the path‘s cost, if any.
+2.	
+Investigate:
+• 
+SAMPLES: Gain the one-time reward. Then, either purchase the 
+sample OR gain the location reward.
+• 
+SKETCHES: Gain a sketch and place it above your player board.  
+Gain the sketch location reward. 
+•	
+Plant: Place a flower tile on the garden and gain the covered bonus OR 
+•	
+Cultivate: Pay 2 tools to flip one of your flower tiles in the garden.  
+Gain the sketch tile and the pond reward from the same row.
+1.	
+Move a ship one space on its voyage card.
+2.	
+Gain that space‘s reward. If the rim is colored, check the rudder wheel‘s 
+sections to determine how many times you gain that space‘s reward.
+If your ship moves to the card's destination, gain that space‘s reward.
+Grow
+Sail
+1.	
+Move your researcher one space and gain that globe‘s reward.
+2.	
+Gain all uncovered rewards from adjacent corners of sample tiles. 
+Then, place a player marker on those corners.
+Research
+•	
+Write a letter: Take any letter card from the display and the reward in the 
+arch above it OR 
+•	
+Send letters: Send up to two letters, and gain the rewards for all cards in 
+their column(s). Each column is a single color, and can have up to three 
+letters.
+Correspond
+
+===== page 2 =====
+1×1×
+1×1×
+0
+1×1×
+1×1×
+2
+1×1×
+1×1×
+1
+1×1×
+1×1×
+1
+1×1×
+1
+1×1×
+2
+You may move up to 
+two spaces on the 
+map. You must pay 
+all necessary coins.
+You may swap two 
+adjacent sample tiles 
+on the map.
+Ignore the traveling 
+cost of one path.
+You may refresh up 
+to two sample tiles 
+anywhere on the 
+map.
+When you gain 
+a sketch tile from 
+the map, trigger 
+its reward.
+G
+r
+c
+W
+a
+f
+r
+g
+s
+P
+a
+A
+a
+P
+a
+t
+Explore
+1×1×
+1×1×
+1×1×
+1
+1×1×
+1×1×
+2
+Research
+You may move 
+up to two spaces. 
+Do not gain skipped 
+rewards.
+After moving, you 
+may gain the reward 
+of an adjacent globe 
+instead of your 
+researcher‘s current 
+space.
+Gain 1 coin. You 
+may exchange 
+one knowledge. 
+You may rotate one 
+of your samples 
+90°. Gain the corner 
+reward if it is next to 
+your researcher.
+When passing a blank 
+sample corner, gain 
+two taxonomy steps.
+
+===== page 3 =====
+1×1×
+1
+1×1×
+2
+1×1×
+1×1×=
+1×1×
+?
+1
+1×1×
+2
+1×1×
+1×1×
++1+1
+1×1×
+4
+1×1×
+2
+1×1×
+1
+Gain 1 coin. You may 
+refresh any letter 
+cards in the display. 
+When sending 
+a letter, you may 
+forego one letter‘s 
+rewards to instead 
+gain a previously 
+sent letter‘s rewards.
+Pay 1 coin to send an 
+additional letter.
+Advance one space on 
+any university track.
+Pay 2 coins to draw 
+a letter card from 
+the deck.
+Pay 1 coin to trigger 
+any unpublished 
+sketch.
+Pay 2 coins to plant an 
+additional flower.
+When you gain 
+a sketch tile from the 
+pond, immediately 
+trigger its reward.
+You may plant one 
+cultivated flower 
+tile. You don't get 
+the pond reward and 
+sketch.
+Gain 1 coin. When 
+cultivating, gain the 
+reward and sketch 
+from any pond in the 
+garden. 
+You may pay 2 coins 
+to move any of your 
+ships one space.
+When gaining 
+a colored space‘s 
+reward, gain it one 
+additional time.
+Pay 4 coins to gain 
+an exotic sample tile 
+from the display.
+Pay 2 coins to gain 
+any knowledge.
+You may pay 1 coin 
+to move up to two 
+spaces. Do not gain 
+the skipped reward.
+Correspond
+Grow
+Sail
+Upgraded lenses
+
+===== page 4 =====
+1
+1×1×
+2×
+2×
+6
+5
+X
+4
+2
+3×
+3×
+4×
+4×
+4
+3
+2
+:
+:
+1.	
+Place an available lens on an instrument, 
+and gain the covered reward. Perform the 
+action 1×, 2×, or 3×.
+2.	
+You may publish one book.
+3.	
+Place your marker on any fulfilled 
+achievement(s). Gain the covered points.
+1.	
+Move the lens from the microscope to the 
+crate. Move all other lenses to empty slots. 
+Discard excess lenses. Gain 2 points and 
+1 coin per discarded token.
+2.	
+Adjust the player order for the next round 
+according to the turn order tokens. Return 
+the tokens to each player‘s microscope. 
+3.	
+Discard the topmost turn order tile.
+4.	
+Gain income for each completed voyage 
+card associated with a published book.
+5.	
+Move the rudder one segment clockwise.
+Steps in a turn
+Income phase
+End game scoring
+0
+2
+4
+7
+≠
+≠
+≠
+:
