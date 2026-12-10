@@ -768,6 +768,24 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   background-position: 75% 100%;
 }
 
+.cvl-sprite[data-sheet=cvl-flowers] {
+  background-image: url("img/cvl-flowers.webp");
+  background-size: 400% 100%;
+  aspect-ratio: 160/129;
+}
+.cvl-sprite[data-sheet=cvl-flowers][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-flowers][data-index="1"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-flowers][data-index="2"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-flowers][data-index="3"] {
+  background-position: 100% 0%;
+}
+
 .cvl-sprite[data-sheet=cvl-garden-reward-tiles] {
   background-image: url("img/cvl-garden-reward-tiles.webp");
   background-size: 400% 300%;
@@ -1000,6 +1018,132 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
 }
 .cvl-sprite[data-sheet=cvl-metamorphosis][data-index="6"] {
   background-position: 0% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-piece-explorer] {
+  background-image: url("img/cvl-piece-explorer.webp");
+  background-size: 400% 100%;
+  aspect-ratio: 169/208;
+}
+.cvl-sprite[data-sheet=cvl-piece-explorer][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-explorer][data-index="1"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-explorer][data-index="2"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-explorer][data-index="3"] {
+  background-position: 100% 0%;
+}
+
+.cvl-sprite[data-sheet=cvl-piece-marker] {
+  background-image: url("img/cvl-piece-marker.webp");
+  background-size: 400% 100%;
+  aspect-ratio: 96/95;
+}
+.cvl-sprite[data-sheet=cvl-piece-marker][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-marker][data-index="1"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-marker][data-index="2"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-marker][data-index="3"] {
+  background-position: 100% 0%;
+}
+
+.cvl-sprite[data-sheet=cvl-piece-researcher] {
+  background-image: url("img/cvl-piece-researcher.webp");
+  background-size: 400% 100%;
+  aspect-ratio: 105/195;
+}
+.cvl-sprite[data-sheet=cvl-piece-researcher][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-researcher][data-index="1"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-researcher][data-index="2"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-researcher][data-index="3"] {
+  background-position: 100% 0%;
+}
+
+.cvl-sprite[data-sheet=cvl-piece-score] {
+  background-image: url("img/cvl-piece-score.webp");
+  background-size: 400% 100%;
+  aspect-ratio: 138/140;
+}
+.cvl-sprite[data-sheet=cvl-piece-score][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-score][data-index="1"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-score][data-index="2"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-score][data-index="3"] {
+  background-position: 100% 0%;
+}
+
+.cvl-sprite[data-sheet=cvl-piece-ship] {
+  background-image: url("img/cvl-piece-ship.webp");
+  background-size: 400% 100%;
+  aspect-ratio: 154/170;
+}
+.cvl-sprite[data-sheet=cvl-piece-ship][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-ship][data-index="1"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-ship][data-index="2"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-ship][data-index="3"] {
+  background-position: 100% 0%;
+}
+
+.cvl-sprite[data-sheet=cvl-piece-speech] {
+  background-image: url("img/cvl-piece-speech.webp");
+  background-size: 400% 100%;
+  aspect-ratio: 126/114;
+}
+.cvl-sprite[data-sheet=cvl-piece-speech][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-speech][data-index="1"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-speech][data-index="2"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-speech][data-index="3"] {
+  background-position: 100% 0%;
+}
+
+.cvl-sprite[data-sheet=cvl-piece-turn-order] {
+  background-image: url("img/cvl-piece-turn-order.webp");
+  background-size: 400% 100%;
+  aspect-ratio: 271/136;
+}
+.cvl-sprite[data-sheet=cvl-piece-turn-order][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-turn-order][data-index="1"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-turn-order][data-index="2"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-piece-turn-order][data-index="3"] {
+  background-position: 100% 0%;
 }
 
 .cvl-sprite[data-sheet=cvl-player-board-a] {
@@ -1872,13 +2016,43 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   width: 100% !important;
 }
 
-.cvl-marker {
-  width: 70%;
-  aspect-ratio: 1;
-  border-radius: 50% 50% 35% 35%;
-  background: var(--player-color, #9e9e9e);
-  border: 1px solid rgba(0, 0, 0, 0.6);
-  box-shadow: 1px 2px 2px rgba(0, 0, 0, 0.4);
+.cvl-piece {
+  filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.45));
+}
+.cvl-piece.cvl-dummy {
+  filter: grayscale(1) brightness(1.15) drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.45));
+}
+
+.cvl-piece-marker {
+  width: 22px;
+}
+
+.cvl-piece-speech, .cvl-piece-score {
+  width: 26px;
+}
+
+.cvl-piece-ship {
+  width: 30px;
+}
+
+.cvl-piece-explorer {
+  width: 26px;
+}
+
+.cvl-piece-researcher {
+  width: 16px;
+}
+
+.cvl-piece-turn-order {
+  width: 44px;
+}
+
+.cvl-slot > .cvl-piece-marker {
+  width: 80% !important;
+}
+
+.cvl-slot > .cvl-piece-researcher {
+  width: 55% !important;
 }
 
 .cvl-explorers {
@@ -1887,18 +2061,23 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   gap: 2px;
   width: 100%;
 }
-.cvl-explorers .cvl-explorer {
-  width: 40%;
-  border-radius: 50% 50% 20% 20%;
+.cvl-explorers .cvl-piece-explorer {
+  width: 45%;
 }
 
-.cvl-researcher {
-  width: 60%;
-  border-radius: 50%;
+.cvl-card {
+  position: relative;
+}
+
+.cvl-ship-on-card {
+  position: absolute;
+  left: 8%;
+  top: 6%;
+  width: 26% !important;
 }
 
 .cvl-slot-garden .cvl-flower {
-  width: 80% !important;
+  width: 90% !important;
 }
 
 .cvl-row {
@@ -1982,19 +2161,27 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
 }
 
 .cvl-flower {
-  width: 32px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-  background: color-mix(in srgb, var(--player-color, #888) 40%, white);
-  border: 2px solid var(--player-color, #888);
+  width: 40px;
+  border-radius: 4px;
+  outline: 2px solid var(--player-color, #888);
 }
-.cvl-flower[data-side="1"] {
+.cvl-flower.cvl-dummy {
+  outline-color: #9e9e9e;
+  filter: grayscale(0.6);
+}
+.cvl-flower .cvl-flower-blooms {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  min-width: 14px;
+  padding: 0 2px;
+  border-radius: 7px;
   background: var(--player-color, #888);
   color: white;
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 14px;
+  text-align: center;
 }
 
 .cvl-player-area {

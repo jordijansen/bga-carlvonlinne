@@ -533,6 +533,23 @@
   "bytes": 176292,
   "sha1": "fa4ccb5aef6b"
  },
+ "cvl-flowers": {
+  "cols": 4,
+  "rows": 1,
+  "sprite": [
+   160,
+   129
+  ],
+  "count": 4,
+  "file": "img/cvl-flowers.webp",
+  "fronts": 4,
+  "backs": 0,
+  "backOf": [],
+  "note": "4 touching tiles as printed on p.3, one colour only. Guess from brightness: 0 and 2 = light side, 1 and 3 = dark (cultivated) side; the client uses 0 (light) / 1 (dark) with the bloom count as a badge and the player colour as a ring. [VERIFY] which tile is which bloom count / side, and whether flower tiles differ per player colour",
+  "sources": "Carl von Linne  Rulebook v11.pdf#p3",
+  "bytes": 22558,
+  "sha1": "83cf2928c39a"
+ },
  "cvl-garden-reward-tiles": {
   "cols": 4,
   "rows": 3,
@@ -694,6 +711,170 @@
   ],
   "bytes": 7058,
   "sha1": "c71bf10a06af"
+ },
+ "cvl-piece-explorer": {
+  "cols": 4,
+  "rows": 1,
+  "sprite": [
+   169,
+   208
+  ],
+  "count": 4,
+  "file": "img/cvl-piece-explorer.webp",
+  "fronts": 4,
+  "backs": 0,
+  "backOf": [],
+  "colours": [
+   "yellow",
+   "red",
+   "blue",
+   "purple"
+  ],
+  "recoloured": [],
+  "sources": "Carl von Linne  Rulebook v11.pdf#p3",
+  "bytes": 31660,
+  "sha1": "6bb54435aa06"
+ },
+ "cvl-piece-marker": {
+  "cols": 4,
+  "rows": 1,
+  "sprite": [
+   96,
+   95
+  ],
+  "count": 4,
+  "file": "img/cvl-piece-marker.webp",
+  "fronts": 4,
+  "backs": 0,
+  "backOf": [],
+  "colours": [
+   "yellow",
+   "red",
+   "blue",
+   "purple"
+  ],
+  "recoloured": [],
+  "sources": "Carl von Linne  Rulebook v11.pdf#p3",
+  "bytes": 5228,
+  "sha1": "d3c77dbb7a50"
+ },
+ "cvl-piece-researcher": {
+  "cols": 4,
+  "rows": 1,
+  "sprite": [
+   105,
+   195
+  ],
+  "count": 4,
+  "file": "img/cvl-piece-researcher.webp",
+  "fronts": 4,
+  "backs": 0,
+  "backOf": [],
+  "colours": [
+   "yellow",
+   "red",
+   "blue",
+   "purple"
+  ],
+  "recoloured": [],
+  "sources": "Carl von Linne  Rulebook v11.pdf#p3",
+  "bytes": 19774,
+  "sha1": "84af8e07d8b0"
+ },
+ "cvl-piece-score": {
+  "cols": 4,
+  "rows": 1,
+  "sprite": [
+   138,
+   140
+  ],
+  "count": 4,
+  "file": "img/cvl-piece-score.webp",
+  "fronts": 4,
+  "backs": 0,
+  "backOf": [],
+  "colours": [
+   "yellow",
+   "red",
+   "blue",
+   "purple"
+  ],
+  "recoloured": [],
+  "sources": "Carl von Linne  Rulebook v11.pdf#p3",
+  "bytes": 19812,
+  "sha1": "e162e1556ad2"
+ },
+ "cvl-piece-ship": {
+  "cols": 4,
+  "rows": 1,
+  "sprite": [
+   154,
+   170
+  ],
+  "count": 4,
+  "file": "img/cvl-piece-ship.webp",
+  "fronts": 4,
+  "backs": 0,
+  "backOf": [],
+  "colours": [
+   "yellow",
+   "red",
+   "blue",
+   "purple"
+  ],
+  "recoloured": [],
+  "sources": "Carl von Linne  Rulebook v11.pdf#p3",
+  "bytes": 27002,
+  "sha1": "3828d589b8a3"
+ },
+ "cvl-piece-speech": {
+  "cols": 4,
+  "rows": 1,
+  "sprite": [
+   126,
+   114
+  ],
+  "count": 4,
+  "file": "img/cvl-piece-speech.webp",
+  "fronts": 4,
+  "backs": 0,
+  "backOf": [],
+  "colours": [
+   "yellow",
+   "red",
+   "blue",
+   "purple"
+  ],
+  "recoloured": [],
+  "sources": "Carl von Linne  Rulebook v11.pdf#p3",
+  "bytes": 15620,
+  "sha1": "ccf17b306fd0"
+ },
+ "cvl-piece-turn-order": {
+  "cols": 4,
+  "rows": 1,
+  "sprite": [
+   271,
+   136
+  ],
+  "count": 4,
+  "file": "img/cvl-piece-turn-order.webp",
+  "fronts": 4,
+  "backs": 0,
+  "backOf": [],
+  "colours": [
+   "yellow",
+   "red",
+   "blue",
+   "purple"
+  ],
+  "recoloured": [
+   "yellow",
+   "purple"
+  ],
+  "sources": "Carl von Linne  Rulebook v11.pdf#p3",
+  "bytes": 32488,
+  "sha1": "1f35e8a703a7"
  },
  "cvl-player-board-a": {
   "cols": 1,

@@ -76,17 +76,31 @@ export function tileSprite(tile: Tile, playerColourIndex: (playerId: number) => 
     return div;
 }
 
-/** Flower tiles are not in the print assets: drawn in CSS, in the owner's colour, with the number of blooms. */
-function flower(tile: Tile, width?: string): HTMLDivElement {
-    const div = document.createElement('div');
-    div.id = `cvl-tile-${tile.id}`;
-    div.classList.add('cvl-tile', 'cvl-flower');
-    div.dataset.blooms = `${tile.typeArg + (tile.side ? 1 : 0)}`;
-    div.dataset.side = `${tile.side}`;
-    div.innerText = div.dataset.blooms;
-    if (width) {
-        div.style.width = width;
+/** Wooden piece kinds = sheets cvl-piece-<kind> (rulebook p.3), one column per colour in gameinfos order. */
+export type PieceKind = 'speech' | 'turn-order' | 'marker' | 'score' | 'ship' | 'explorer' | 'researcher';
+
+/**
+ * A wooden piece sprite. `colourIndex` = index of the player colour in gameinfos player_colors;
+ * -1 = the setup card's dummy colour (marker drawn greyscale).
+ */
+export function pieceSprite(kind: PieceKind, colourIndex: number, classes = ''): HTMLDivElement {
+    const div = sprite(`cvl-piece-${kind}`, Math.max(0, colourIndex), {classes: `cvl-piece cvl-piece-${kind} ${classes}`});
+    if (colourIndex < 0) {
+        div.classList.add('cvl-dummy');
     }
+    return div;
+}
+
+/**
+ * Flower tiles (rulebook p.3 art, one colour only): sprite 0 = light side, 1 = dark (cultivated) side [VERIFY];
+ * the owner's colour is a ring (--player-color) and the bloom count a badge.
+ */
+function flower(tile: Tile, width?: string): HTMLDivElement {
+    const blooms = tile.typeArg + (tile.side ? 1 : 0);
+    const div = sprite('cvl-flowers', tile.side ? 1 : 0, {id: `cvl-tile-${tile.id}`, classes: 'cvl-tile cvl-flower', width});
+    div.dataset.blooms = `${blooms}`;
+    div.dataset.side = `${tile.side}`;
+    div.insertAdjacentHTML('beforeend', `<span class="cvl-flower-blooms">${blooms}</span>`);
     return div;
 }
 

@@ -77,6 +77,24 @@
       "scale": 1.2
     }
   },
+  "rulebookPieces": {
+    "_doc": "Wooden pieces and flower tiles from the rulebook component overview (p.3), page background removed. One sheet per kind (cvl-piece-<kind>), columns = colours in gameinfos order (yellow, red, blue, purple). Pieces are cut out by their alpha outline and identified by hue. Colours missing in the rulebook picture are recoloured from `recolourFrom`.",
+    "file": "Carl von Linne  Rulebook v11.pdf",
+    "page": 3,
+    "backgroundXref": 1266,
+    "scale": 4,
+    "colours": {"yellow": "eba30d", "red": "e62a28", "blue": "23b5cc", "purple": "6a2381"},
+    "kinds": {
+      "speech": {"clip": [60, 280, 150, 365]},
+      "turn-order": {"clip": [165, 278, 255, 365], "recolourFrom": "red"},
+      "marker": {"clip": [275, 290, 350, 362]},
+      "score": {"clip": [362, 276, 452, 366]},
+      "ship": {"clip": [478, 274, 575, 376]},
+      "explorer": {"clip": [70, 424, 256, 490]},
+      "researcher": {"clip": [280, 425, 408, 487]}
+    },
+    "flowers": {"clip": [428, 438, 585, 476], "splitX": [428, 467, 506, 545, 585], "note": "4 touching tiles as printed on p.3, one colour only. Guess from brightness: 0 and 2 = light side, 1 and 3 = dark (cultivated) side; the client uses 0 (light) / 1 (dark) with the bloom count as a badge and the player colour as a ring. [VERIFY] which tile is which bloom count / side, and whether flower tiles differ per player colour"}
+  },
   "punchboard": {
     "front": "Carl Linne - Punchboard - v5 front.pdf",
     "back": "Carl Linne - Punchboard - v4 back.pdf",

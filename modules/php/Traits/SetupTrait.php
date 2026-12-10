@@ -41,7 +41,7 @@ trait SetupTrait
             )
         );
 
-        $this->reattributeColorsBasedOnPreferences($players, $gameinfos['player_colors']);
+        // no reattributeColorsBasedOnPreferences: the game's colours are the pieces' exact colours, not BGA palette colours
         $this->reloadPlayersBasicInfos();
 
         $playerIds = $this->getPlayerIds();

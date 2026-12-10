@@ -171,6 +171,16 @@
   &[data-index="18"] { background-position: 75.0000% 100.0000%; }
 }
 
+.cvl-sprite[data-sheet="cvl-flowers"] {
+  background-image: url("img/cvl-flowers.webp");
+  background-size: 400% 100%;
+  aspect-ratio: 160 / 129;
+  &[data-index="0"] { background-position: 0.0000% 0.0000%; }
+  &[data-index="1"] { background-position: 33.3333% 0.0000%; }
+  &[data-index="2"] { background-position: 66.6667% 0.0000%; }
+  &[data-index="3"] { background-position: 100.0000% 0.0000%; }
+}
+
 .cvl-sprite[data-sheet="cvl-garden-reward-tiles"] {
   background-image: url("img/cvl-garden-reward-tiles.webp");
   background-size: 400% 300%;
@@ -263,6 +273,76 @@
   &[data-index="4"] { background-position: 50.0000% 50.0000%; }
   &[data-index="5"] { background-position: 100.0000% 50.0000%; }
   &[data-index="6"] { background-position: 0.0000% 100.0000%; }
+}
+
+.cvl-sprite[data-sheet="cvl-piece-explorer"] {
+  background-image: url("img/cvl-piece-explorer.webp");
+  background-size: 400% 100%;
+  aspect-ratio: 169 / 208;
+  &[data-index="0"] { background-position: 0.0000% 0.0000%; }
+  &[data-index="1"] { background-position: 33.3333% 0.0000%; }
+  &[data-index="2"] { background-position: 66.6667% 0.0000%; }
+  &[data-index="3"] { background-position: 100.0000% 0.0000%; }
+}
+
+.cvl-sprite[data-sheet="cvl-piece-marker"] {
+  background-image: url("img/cvl-piece-marker.webp");
+  background-size: 400% 100%;
+  aspect-ratio: 96 / 95;
+  &[data-index="0"] { background-position: 0.0000% 0.0000%; }
+  &[data-index="1"] { background-position: 33.3333% 0.0000%; }
+  &[data-index="2"] { background-position: 66.6667% 0.0000%; }
+  &[data-index="3"] { background-position: 100.0000% 0.0000%; }
+}
+
+.cvl-sprite[data-sheet="cvl-piece-researcher"] {
+  background-image: url("img/cvl-piece-researcher.webp");
+  background-size: 400% 100%;
+  aspect-ratio: 105 / 195;
+  &[data-index="0"] { background-position: 0.0000% 0.0000%; }
+  &[data-index="1"] { background-position: 33.3333% 0.0000%; }
+  &[data-index="2"] { background-position: 66.6667% 0.0000%; }
+  &[data-index="3"] { background-position: 100.0000% 0.0000%; }
+}
+
+.cvl-sprite[data-sheet="cvl-piece-score"] {
+  background-image: url("img/cvl-piece-score.webp");
+  background-size: 400% 100%;
+  aspect-ratio: 138 / 140;
+  &[data-index="0"] { background-position: 0.0000% 0.0000%; }
+  &[data-index="1"] { background-position: 33.3333% 0.0000%; }
+  &[data-index="2"] { background-position: 66.6667% 0.0000%; }
+  &[data-index="3"] { background-position: 100.0000% 0.0000%; }
+}
+
+.cvl-sprite[data-sheet="cvl-piece-ship"] {
+  background-image: url("img/cvl-piece-ship.webp");
+  background-size: 400% 100%;
+  aspect-ratio: 154 / 170;
+  &[data-index="0"] { background-position: 0.0000% 0.0000%; }
+  &[data-index="1"] { background-position: 33.3333% 0.0000%; }
+  &[data-index="2"] { background-position: 66.6667% 0.0000%; }
+  &[data-index="3"] { background-position: 100.0000% 0.0000%; }
+}
+
+.cvl-sprite[data-sheet="cvl-piece-speech"] {
+  background-image: url("img/cvl-piece-speech.webp");
+  background-size: 400% 100%;
+  aspect-ratio: 126 / 114;
+  &[data-index="0"] { background-position: 0.0000% 0.0000%; }
+  &[data-index="1"] { background-position: 33.3333% 0.0000%; }
+  &[data-index="2"] { background-position: 66.6667% 0.0000%; }
+  &[data-index="3"] { background-position: 100.0000% 0.0000%; }
+}
+
+.cvl-sprite[data-sheet="cvl-piece-turn-order"] {
+  background-image: url("img/cvl-piece-turn-order.webp");
+  background-size: 400% 100%;
+  aspect-ratio: 271 / 136;
+  &[data-index="0"] { background-position: 0.0000% 0.0000%; }
+  &[data-index="1"] { background-position: 33.3333% 0.0000%; }
+  &[data-index="2"] { background-position: 66.6667% 0.0000%; }
+  &[data-index="3"] { background-position: 100.0000% 0.0000%; }
 }
 
 .cvl-sprite[data-sheet="cvl-player-board-a"] {

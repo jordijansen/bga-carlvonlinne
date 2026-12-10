@@ -304,6 +304,94 @@ def build_punchboard(index, only):
     return sheets
 
 
+def build_rulebook_pieces(index, only):
+    """Wooden pieces + flower tiles from the rulebook component overview (sheets.json rulebookPieces)."""
+    import colorsys
+    from scipy import ndimage
+    cfg = CFG['rulebookPieces']
+    doc = pymupdf.open(ASSETS / cfg['file'])
+    page = doc[cfg['page'] - 1]
+    page.delete_image(cfg['backgroundXref'])
+    scale = cfg['scale']
+    colours = cfg['colours']
+    target_hues = {n: colorsys.rgb_to_hsv(*(int(c[i:i + 2], 16) / 255 for i in (0, 2, 4))) for n, c in colours.items()}
+
+    def render(clip):
+        pix = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), clip=pymupdf.Rect(*clip), alpha=True)
+        return np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.h, pix.w, 4).copy()
+
+    def colour_of(px):
+        """Nearest player colour by hue of the saturated pixels."""
+        hsv = np.array([colorsys.rgb_to_hsv(*(c / 255)) for c in px[::7]])
+        hsv = hsv[(hsv[:, 1] > 0.4) & (hsv[:, 2] > 0.25)]
+        if not len(hsv):
+            return None
+        h = float(np.median(hsv[:, 0]))
+        dist = lambda t: min(abs(h - t[0]), 1 - abs(h - t[0]))
+        return min(target_hues, key=lambda n: dist(target_hues[n]))
+
+    def recolour(img, src, dst):
+        """Map the hue / saturation of `src` onto `dst`, keeping the wood shading (value ratio)."""
+        a = np.asarray(img).astype(np.float32) / 255
+        sh, ss, sv = target_hues[src]
+        dh, ds, dv = target_hues[dst]
+        out = a.copy()
+        flat = a[..., :3].reshape(-1, 3)
+        res = np.array([colorsys.hsv_to_rgb(dh, min(1, s * ds / max(ss, 1e-3)), min(1, v * dv / max(sv, 1e-3)))
+                        if s > 0.3 else (r, g, b)
+                        for (r, g, b), (h, s, v) in zip(flat, (colorsys.rgb_to_hsv(*c) for c in flat))])
+        out[..., :3] = res.reshape(a.shape[0], a.shape[1], 3)
+        return Image.fromarray((out * 255).astype(np.uint8), 'RGBA')
+
+    sheets = {}
+    for kind, kcfg in cfg['kinds'].items():
+        name = f'cvl-piece-{kind}'
+        if only and name not in only:
+            continue
+        a = render(kcfg['clip'])
+        lab, _ = ndimage.label(a[..., 3] > 40)
+        found = {}
+        for i, sl in enumerate(ndimage.find_objects(lab), 1):
+            mask = lab[sl] == i
+            if mask.sum() < 400:
+                continue
+            crop = a[sl].copy()
+            crop[..., 3] = np.where(mask, crop[..., 3], 0)  # only this piece (neighbours may overlap the box)
+            colour = colour_of(crop[mask][:, :3])
+            if colour and colour not in found:
+                found[colour] = Image.fromarray(crop, 'RGBA')
+        src = kcfg.get('recolourFrom')
+        derived = []
+        for colour in colours:
+            if colour not in found and src in found:
+                found[colour] = recolour(found[src], src, colour)
+                derived.append(colour)
+        missing = [c for c in colours if c not in found]
+        if missing:
+            raise SystemExit(f'{name}: no piece found for {missing}')
+        sheet, meta = build_sheet(name, [found[c] for c in colours], len(colours))
+        meta.update({'file': f'img/{name}.webp', 'fronts': len(colours), 'backs': 0, 'backOf': [],
+                     'colours': list(colours), 'recoloured': derived, 'sources': f"{cfg['file']}#p{cfg['page']}"})
+        index[name] = meta
+        sheets[name] = sheet
+
+    fcfg = cfg['flowers']
+    if not only or 'cvl-flowers' in only:
+        a = render(fcfg['clip'])
+        x0 = fcfg['clip'][0]
+        tiles = []
+        for left, right in zip(fcfg['splitX'], fcfg['splitX'][1:]):
+            crop = a[:, int((left - x0) * scale):int((right - x0) * scale)]
+            ys = np.nonzero(crop[..., 3].max(axis=1) > 40)[0]
+            tiles.append(Image.fromarray(crop[ys.min():ys.max() + 1], 'RGBA'))
+        sheet, meta = build_sheet('cvl-flowers', tiles, len(tiles))
+        meta.update({'file': 'img/cvl-flowers.webp', 'fronts': len(tiles), 'backs': 0, 'backOf': [],
+                     'note': fcfg['note'], 'sources': f"{cfg['file']}#p{cfg['page']}"})
+        index['cvl-flowers'] = meta
+        sheets['cvl-flowers'] = sheet
+    return sheets
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--preview', action='store_true')
@@ -320,6 +408,7 @@ def main():
         if not only or name in only:
             sheets[name] = build_board(name, spec, index)
     sheets.update(build_punchboard(index, only))
+    sheets.update(build_rulebook_pieces(index, only))
     for name, sheet in sheets.items():
         webp = save_webp(name, sheet, CFG.get('quality', {}).get(name, 82))
         index[name]['bytes'] = webp.stat().st_size

@@ -1,5 +1,5 @@
 import {Game} from "../Game";
-import {cardSprite, sprite, tileSprite} from "./Sprite";
+import {cardSprite, pieceSprite, PieceKind, sprite, tileSprite} from "./Sprite";
 import {SLOTS} from "../SlotData";
 
 /**
@@ -9,8 +9,8 @@ import {SLOTS} from "../SlotData";
  */
 type Box = [number, number, number, number];
 
-/** gameinfos.jsonc player_colors, in the punchboard's colour column order. [VERIFY] column order of cvl-basic-lenses. */
-const PLAYER_COLOURS = ['ffa500', '0000ff', 'ff0000', '982fff'];
+/** gameinfos.jsonc player_colors (yellow, red, blue, purple, rulebook p.3 order) = column of the colour in cvl-pieces. [VERIFY] column order of cvl-basic-lenses. */
+export const PLAYER_COLOURS = ['eba30d', 'e62a28', '23b5cc', '6a2381'];
 /** Colour of the setup card's dummy markers / flowers (2-3 players): an unused grey. */
 const DUMMY_COLOUR = '9e9e9e';
 
@@ -33,6 +33,11 @@ export class Table {
     }
 
     private colourIndex = (playerId: number) => Math.max(0, PLAYER_COLOURS.indexOf(this.data.players[playerId]?.color));
+
+    /** Piece colour column; player id 0 = the setup card's dummy colour (-1). */
+    private pieceColour(playerId: number) {
+        return playerId ? this.colourIndex(playerId) : -1;
+    }
 
     private colourOf(playerId: number) {
         return playerId ? `#${this.data.players[playerId]?.color ?? DUMMY_COLOUR}` : `#${DUMMY_COLOUR}`;
@@ -139,6 +144,9 @@ export class Table {
         for (const tile of this.tilesIn('garden')) {
             const div = t(tile);
             div.style.setProperty('--player-color', this.colourOf(tile.owner ?? 0));
+            if (!tile.owner) {
+                div.classList.add('cvl-dummy');
+            }
             garden?.[arg(tile)] && this.place(host, garden[arg(tile)].box, div, 'cvl-slot-garden');
         }
 
@@ -169,6 +177,32 @@ export class Table {
         }
         this.place(host, [36.5, 52, 3, 6], explorers, 'cvl-slot-lund');
 
+        // score tokens on the points track (score 0 at the start)
+        const scoreSlots = this.slots('cvl-board', 'scoreTrack') ?? [];
+        const byScore: Record<number, number[]> = {};
+        for (const playerId of this.data.turnOrder) {
+            const score = Number(this.data.players[playerId]?.score ?? 0) % 100;
+            (byScore[score] ??= []).push(Number(playerId));
+        }
+        for (const [score, players] of Object.entries(byScore)) {
+            const slot = scoreSlots.find(s => s.id === Number(score));
+            slot && this.stack(host, slot.box, players.map(p => this.piece(p, 'score')), 'cvl-slot-score');
+        }
+
+        // speech tokens on the university tracks (lecture_<track> = space index, 0 = leftmost)
+        const trackNames = ['green', 'orange', 'purple'];
+        (this.slots('cvl-board', 'universityTracks') ?? []).forEach((track, t) => {
+            const bySpace: Record<number, number[]> = {};
+            for (const playerId of this.data.turnOrder) {
+                const pos = Number(this.data.players[playerId]?.[`lecture_${trackNames[t]}`] ?? 0);
+                (bySpace[pos] ??= []).push(Number(playerId));
+            }
+            for (const [pos, players] of Object.entries(bySpace)) {
+                const box = track.spaces?.[Number(pos)];
+                box && this.stack(host, box, players.map(p => this.piece(p, 'speech')), 'cvl-slot-speech');
+            }
+        });
+
         // remaining displays (no board slots in the estimates)
         const d = document.getElementById('cvl-displays')!;
         this.row(d, 'cvl-voyage-display', _('Voyage cards'), this.cardsIn('voyageDisplay').map(c), this.data.decks['voyageDeck']);
@@ -176,17 +210,21 @@ export class Table {
         d.insertAdjacentHTML('beforeend', `<div class="cvl-row"><div class="cvl-row-label">${_('Round')} ${this.data.round} / 5</div></div>`);
     }
 
+    /** Player marker (wooden disc); player id 0 = setup card dummy. */
     private marker(playerId: number) {
-        const div = document.createElement('div');
-        div.classList.add('cvl-marker');
-        div.style.setProperty('--player-color', this.colourOf(playerId));
-        return div;
+        return this.piece(playerId, 'marker');
     }
 
-    private piece(playerId: number, kind: string) {
-        const div = this.marker(playerId);
-        div.classList.add(`cvl-${kind}`);
-        return div;
+    private piece(playerId: number, kind: PieceKind) {
+        return pieceSprite(kind, this.pieceColour(playerId));
+    }
+
+    /** Several pieces sharing one slot (e.g. score tokens on the same space), slightly offset. */
+    private stack(host: HTMLElement, box: Box, pieces: HTMLElement[], classes: string) {
+        pieces.forEach((piece, i) => {
+            const slot = this.place(host, [box[0] + i * box[2] * 0.25, box[1] - i * box[3] * 0.2, box[2], box[3]], piece, classes);
+            slot.style.zIndex = `${10 + i}`;
+        });
     }
 
     private renderPlayer(playerId: number) {
@@ -237,9 +275,30 @@ export class Table {
             k.markers.slice(0, count).forEach((box: Box) => this.place(board, box, this.marker(playerId), 'cvl-slot-marker'));
         }
 
+        // turn order token on the microscope (p.5 step 6) while no lens covers it
+        const microscope = slots('instruments').find(s => s.id === 'microscope');
+        if (microscope && !this.tilesIn('workTable', pid).some(t => t.position === 'microscope')) {
+            this.place(board, microscope.box, this.piece(playerId, 'turn-order'), 'cvl-slot-turn-order-token');
+        }
+
         const side = area.querySelector('.cvl-player-side') as HTMLElement;
         this.row(side, `cvl-books-${playerId}`, _('Unwritten books'), this.cardsIn('unwrittenBooks', pid).map(c => cardSprite(c)));
-        this.row(side, `cvl-voyages-${playerId}`, _('Voyage cards'), this.cardsIn('voyages', pid).map(c => cardSprite(c)));
+        // voyage cards with the ship on its harbour (route positions follow in P5)
+        this.row(side, `cvl-voyages-${playerId}`, _('Voyage cards'), this.cardsIn('voyages', pid).map(card => {
+            const div = cardSprite(card);
+            if (this.data.pieces[pid]?.ships?.[`${card.id}`] !== undefined) {
+                const ship = this.piece(playerId, 'ship');
+                ship.classList.add('cvl-ship-on-card');
+                div.appendChild(ship);
+            }
+            return div;
+        }));
+        // pieces not yet on the table: remaining ships, player marker supply
+        const shipsUsed = Object.keys(this.data.pieces[pid]?.ships ?? {}).length;
+        this.row(side, `cvl-supply-${playerId}`, _('Supply'), [
+            ...Array.from({length: Math.max(0, 5 - shipsUsed)}, () => this.piece(playerId, 'ship')),
+            this.piece(playerId, 'marker'),
+        ]);
         this.row(side, `cvl-flowers-${playerId}`, _('Flowers'), this.tilesIn('flowerSupply', pid).map(t));
         const r = (key: keyof CarlVonLinnePlayer, label: string) => `<span class="cvl-res" data-res="${String(key)}">${label}: ${player[key]}</span>`;
         side.insertAdjacentHTML('beforeend', `<div class="cvl-resources">

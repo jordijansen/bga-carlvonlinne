@@ -45,6 +45,7 @@ class Card implements JsonSerializable
     /** Only visible cards are serialized: decks are sent as counts, other players' hands as handCount (Game::getAllDatas). */
     public function jsonSerialize(): array
     {
-        return [...get_object_vars($this), ...$this->getData()];
+        // item fields last: static data must never override id / location / ...
+        return [...$this->getData(), ...get_object_vars($this)];
     }
 }

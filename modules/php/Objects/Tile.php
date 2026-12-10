@@ -61,6 +61,7 @@ class Tile implements JsonSerializable
 
     public function jsonSerialize(): array
     {
-        return [...get_object_vars($this), ...$this->getData()];
+        // item fields last: static data must never override id / location / ...
+        return [...$this->getData(), ...get_object_vars($this)];
     }
 }
