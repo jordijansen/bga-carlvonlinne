@@ -1,0 +1,138 @@
+// P1 static table layout. Slot positions are provisional until the board / player board slots are transcribed.
+
+.cvl-sprite {
+  background-repeat: no-repeat;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#cvl-table {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#cvl-board {
+  width: 100%;
+}
+
+#cvl-map-slots {
+  position: absolute;
+  inset: 0;
+
+  .cvl-map-slot {
+    position: absolute;
+    width: 4.2%; // sample tile 145 pt on a 2665 pt wide board
+    aspect-ratio: 1;
+    transform: translateX(-10%);
+
+    .cvl-tile {
+      width: 100%;
+    }
+  }
+}
+
+.cvl-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+
+  .cvl-row-label {
+    width: 140px;
+    flex-shrink: 0;
+    font-weight: bold;
+  }
+
+  .cvl-row-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .cvl-deck-count {
+    font-weight: normal;
+    opacity: 0.7;
+  }
+}
+
+// default display sizes (sprites keep their aspect ratio)
+.cvl-tile { width: 60px; }
+.cvl-tile-Sample, .cvl-tile-ExoticSample, .cvl-tile-StartingSample { width: 90px; }
+.cvl-tile-Sketch, .cvl-tile-Pond { width: 45px; }
+.cvl-tile-BasicLens, .cvl-tile-UpgradedLens, .cvl-tile-Scoring { width: 50px; }
+.cvl-tile-TurnOrder { width: 120px; }
+.cvl-tile-GardenReward { width: 70px; }
+.cvl-card { width: 90px; }
+.cvl-card-Voyage { width: 80px; }
+.cvl-card-Letter { width: 100px; }
+.cvl-turn-order-stack { width: 120px; }
+
+.cvl-in-crate {
+  outline: 2px dashed #888;
+  opacity: 0.6;
+}
+
+// English sample names, removed from the art (misc/sprites.json names) and shown translated in their box
+.cvl-sample-name {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Alegreya', Georgia, serif;
+  font-weight: bold;
+  line-height: 1;
+  color: #2b1d14;
+  overflow: hidden;
+}
+
+// flower tiles are not in the print assets: drawn in CSS (light side / cultivated dark side)
+.cvl-flower {
+  width: 32px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  background: color-mix(in srgb, var(--player-color, #888) 40%, white);
+  border: 2px solid var(--player-color, #888);
+
+  &[data-side="1"] {
+    background: var(--player-color, #888);
+    color: white;
+  }
+}
+
+.cvl-player-area {
+  border: 3px solid var(--player-color);
+  border-radius: 8px;
+  padding: 8px;
+
+  .cvl-player-name {
+    font-weight: bold;
+    color: var(--player-color);
+    margin-bottom: 4px;
+  }
+
+  .cvl-player-columns {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .cvl-character-board { width: 110px; }
+  .cvl-player-board { width: 420px; }
+
+  .cvl-player-side {
+    flex: 1;
+    min-width: 300px;
+  }
+
+  .cvl-resources {
+    margin-top: 6px;
+  }
+}

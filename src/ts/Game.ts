@@ -5,6 +5,7 @@ import {BgaAnimations, BgaAutofit, BgaJumpTo, BgaZoom} from "./libs";
 import {NotificationManager} from "./Managers/NotificationManager";
 import {TooltipManager} from "./Managers/TooltipManager";
 import {ScoreSheet} from "./UI/ScoreSheet";
+import {Table} from "./UI/Table";
 
 export class Game {
 
@@ -18,6 +19,7 @@ export class Game {
 
     // UI
     public scoreSheet: ScoreSheet;
+    public table: Table;
 
     constructor(bga: Bga<CarlVonLinnePlayer, CarlVonLinneGamedatas>) {
         this.bga = bga;
@@ -46,6 +48,7 @@ export class Game {
         this.tooltipManager = new TooltipManager();
 
         // UI
+        this.table = new Table(this);
         this.scoreSheet = new ScoreSheet(this);
 
         // jump-to links, in display order

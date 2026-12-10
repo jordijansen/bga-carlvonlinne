@@ -351,6 +351,1653 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   opacity: 0.8;
 }
 
+.cvl-sprite[data-sheet=cvl-baret-destinations] {
+  background-image: url("img/cvl-baret-destinations.webp");
+  background-size: 400% 400%;
+  aspect-ratio: 72/72;
+}
+.cvl-sprite[data-sheet=cvl-baret-destinations][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-baret-destinations][data-index="1"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-baret-destinations][data-index="2"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-baret-destinations][data-index="3"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-baret-destinations][data-index="4"] {
+  background-position: 0% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-baret-destinations][data-index="5"] {
+  background-position: 33.3333% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-baret-destinations][data-index="6"] {
+  background-position: 66.6667% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-baret-destinations][data-index="7"] {
+  background-position: 100% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-baret-destinations][data-index="8"] {
+  background-position: 0% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-baret-destinations][data-index="9"] {
+  background-position: 33.3333% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-baret-destinations][data-index="10"] {
+  background-position: 66.6667% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-baret-destinations][data-index="11"] {
+  background-position: 100% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-baret-destinations][data-index="12"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-baret-destinations][data-index="13"] {
+  background-position: 33.3333% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-basic-lenses] {
+  background-image: url("img/cvl-basic-lenses.webp");
+  background-size: 600% 500%;
+  aspect-ratio: 108/108;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="1"] {
+  background-position: 20% 0%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="2"] {
+  background-position: 40% 0%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="3"] {
+  background-position: 60% 0%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="4"] {
+  background-position: 80% 0%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="5"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="6"] {
+  background-position: 0% 25%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="7"] {
+  background-position: 20% 25%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="8"] {
+  background-position: 40% 25%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="9"] {
+  background-position: 60% 25%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="10"] {
+  background-position: 80% 25%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="11"] {
+  background-position: 100% 25%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="12"] {
+  background-position: 0% 50%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="13"] {
+  background-position: 20% 50%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="14"] {
+  background-position: 40% 50%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="15"] {
+  background-position: 60% 50%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="16"] {
+  background-position: 80% 50%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="17"] {
+  background-position: 100% 50%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="18"] {
+  background-position: 0% 75%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="19"] {
+  background-position: 20% 75%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="20"] {
+  background-position: 40% 75%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="21"] {
+  background-position: 60% 75%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="22"] {
+  background-position: 80% 75%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="23"] {
+  background-position: 100% 75%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="24"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="25"] {
+  background-position: 20% 100%;
+}
+.cvl-sprite[data-sheet=cvl-basic-lenses][data-index="26"] {
+  background-position: 40% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-board] {
+  background-image: url("img/cvl-board.webp");
+  background-size: 100% 100%;
+  aspect-ratio: 3732/1113;
+}
+.cvl-sprite[data-sheet=cvl-board][data-index="0"] {
+  background-position: 0% 0%;
+}
+
+.cvl-sprite[data-sheet=cvl-books] {
+  background-image: url("img/cvl-books.webp");
+  background-size: 800% 500%;
+  aspect-ratio: 298/298;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="1"] {
+  background-position: 14.2857% 0%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="2"] {
+  background-position: 28.5714% 0%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="3"] {
+  background-position: 42.8571% 0%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="4"] {
+  background-position: 57.1429% 0%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="5"] {
+  background-position: 71.4286% 0%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="6"] {
+  background-position: 85.7143% 0%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="7"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="8"] {
+  background-position: 0% 25%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="9"] {
+  background-position: 14.2857% 25%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="10"] {
+  background-position: 28.5714% 25%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="11"] {
+  background-position: 42.8571% 25%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="12"] {
+  background-position: 57.1429% 25%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="13"] {
+  background-position: 71.4286% 25%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="14"] {
+  background-position: 85.7143% 25%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="15"] {
+  background-position: 100% 25%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="16"] {
+  background-position: 0% 50%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="17"] {
+  background-position: 14.2857% 50%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="18"] {
+  background-position: 28.5714% 50%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="19"] {
+  background-position: 42.8571% 50%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="20"] {
+  background-position: 57.1429% 50%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="21"] {
+  background-position: 71.4286% 50%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="22"] {
+  background-position: 85.7143% 50%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="23"] {
+  background-position: 100% 50%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="24"] {
+  background-position: 0% 75%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="25"] {
+  background-position: 14.2857% 75%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="26"] {
+  background-position: 28.5714% 75%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="27"] {
+  background-position: 42.8571% 75%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="28"] {
+  background-position: 57.1429% 75%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="29"] {
+  background-position: 71.4286% 75%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="30"] {
+  background-position: 85.7143% 75%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="31"] {
+  background-position: 100% 75%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="32"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="33"] {
+  background-position: 14.2857% 100%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="34"] {
+  background-position: 28.5714% 100%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="35"] {
+  background-position: 42.8571% 100%;
+}
+.cvl-sprite[data-sheet=cvl-books][data-index="36"] {
+  background-position: 57.1429% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-canvas] {
+  background-image: url("img/cvl-canvas.webp");
+  background-size: 400% 400%;
+  aspect-ratio: 72/72;
+}
+.cvl-sprite[data-sheet=cvl-canvas][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-canvas][data-index="1"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-canvas][data-index="2"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-canvas][data-index="3"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-canvas][data-index="4"] {
+  background-position: 0% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-canvas][data-index="5"] {
+  background-position: 33.3333% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-canvas][data-index="6"] {
+  background-position: 66.6667% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-canvas][data-index="7"] {
+  background-position: 100% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-canvas][data-index="8"] {
+  background-position: 0% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-canvas][data-index="9"] {
+  background-position: 33.3333% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-canvas][data-index="10"] {
+  background-position: 66.6667% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-canvas][data-index="11"] {
+  background-position: 100% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-canvas][data-index="12"] {
+  background-position: 0% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-character-boards] {
+  background-image: url("img/cvl-character-boards.webp");
+  background-size: 600% 200%;
+  aspect-ratio: 320/852;
+}
+.cvl-sprite[data-sheet=cvl-character-boards][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-character-boards][data-index="1"] {
+  background-position: 20% 0%;
+}
+.cvl-sprite[data-sheet=cvl-character-boards][data-index="2"] {
+  background-position: 40% 0%;
+}
+.cvl-sprite[data-sheet=cvl-character-boards][data-index="3"] {
+  background-position: 60% 0%;
+}
+.cvl-sprite[data-sheet=cvl-character-boards][data-index="4"] {
+  background-position: 80% 0%;
+}
+.cvl-sprite[data-sheet=cvl-character-boards][data-index="5"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-character-boards][data-index="6"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-character-boards][data-index="7"] {
+  background-position: 20% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-coins] {
+  background-image: url("img/cvl-coins.webp");
+  background-size: 200% 200%;
+  aspect-ratio: 105/104;
+}
+.cvl-sprite[data-sheet=cvl-coins][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-coins][data-index="1"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-coins][data-index="2"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-coins][data-index="3"] {
+  background-position: 100% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-exotic-samples] {
+  background-image: url("img/cvl-exotic-samples.webp");
+  background-size: 500% 400%;
+  aspect-ratio: 218/218;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="1"] {
+  background-position: 25% 0%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="2"] {
+  background-position: 50% 0%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="3"] {
+  background-position: 75% 0%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="4"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="5"] {
+  background-position: 0% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="6"] {
+  background-position: 25% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="7"] {
+  background-position: 50% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="8"] {
+  background-position: 75% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="9"] {
+  background-position: 100% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="10"] {
+  background-position: 0% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="11"] {
+  background-position: 25% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="12"] {
+  background-position: 50% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="13"] {
+  background-position: 75% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="14"] {
+  background-position: 100% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="15"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="16"] {
+  background-position: 25% 100%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="17"] {
+  background-position: 50% 100%;
+}
+.cvl-sprite[data-sheet=cvl-exotic-samples][data-index="18"] {
+  background-position: 75% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-garden-reward-tiles] {
+  background-image: url("img/cvl-garden-reward-tiles.webp");
+  background-size: 400% 300%;
+  aspect-ratio: 195/195;
+}
+.cvl-sprite[data-sheet=cvl-garden-reward-tiles][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-garden-reward-tiles][data-index="1"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-garden-reward-tiles][data-index="2"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-garden-reward-tiles][data-index="3"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-garden-reward-tiles][data-index="4"] {
+  background-position: 0% 50%;
+}
+.cvl-sprite[data-sheet=cvl-garden-reward-tiles][data-index="5"] {
+  background-position: 33.3333% 50%;
+}
+.cvl-sprite[data-sheet=cvl-garden-reward-tiles][data-index="6"] {
+  background-position: 66.6667% 50%;
+}
+.cvl-sprite[data-sheet=cvl-garden-reward-tiles][data-index="7"] {
+  background-position: 100% 50%;
+}
+.cvl-sprite[data-sheet=cvl-garden-reward-tiles][data-index="8"] {
+  background-position: 0% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-histoire-naturelle] {
+  background-image: url("img/cvl-histoire-naturelle.webp");
+  background-size: 200% 700%;
+  aspect-ratio: 256/57;
+}
+.cvl-sprite[data-sheet=cvl-histoire-naturelle][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-histoire-naturelle][data-index="1"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-histoire-naturelle][data-index="2"] {
+  background-position: 0% 16.6667%;
+}
+.cvl-sprite[data-sheet=cvl-histoire-naturelle][data-index="3"] {
+  background-position: 100% 16.6667%;
+}
+.cvl-sprite[data-sheet=cvl-histoire-naturelle][data-index="4"] {
+  background-position: 0% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-histoire-naturelle][data-index="5"] {
+  background-position: 100% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-histoire-naturelle][data-index="6"] {
+  background-position: 0% 50%;
+}
+.cvl-sprite[data-sheet=cvl-histoire-naturelle][data-index="7"] {
+  background-position: 100% 50%;
+}
+.cvl-sprite[data-sheet=cvl-histoire-naturelle][data-index="8"] {
+  background-position: 0% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-histoire-naturelle][data-index="9"] {
+  background-position: 100% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-histoire-naturelle][data-index="10"] {
+  background-position: 0% 83.3333%;
+}
+.cvl-sprite[data-sheet=cvl-histoire-naturelle][data-index="11"] {
+  background-position: 100% 83.3333%;
+}
+.cvl-sprite[data-sheet=cvl-histoire-naturelle][data-index="12"] {
+  background-position: 0% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-letters] {
+  background-image: url("img/cvl-letters.webp");
+  background-size: 800% 600%;
+  aspect-ratio: 269/175;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="1"] {
+  background-position: 14.2857% 0%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="2"] {
+  background-position: 28.5714% 0%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="3"] {
+  background-position: 42.8571% 0%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="4"] {
+  background-position: 57.1429% 0%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="5"] {
+  background-position: 71.4286% 0%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="6"] {
+  background-position: 85.7143% 0%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="7"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="8"] {
+  background-position: 0% 20%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="9"] {
+  background-position: 14.2857% 20%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="10"] {
+  background-position: 28.5714% 20%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="11"] {
+  background-position: 42.8571% 20%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="12"] {
+  background-position: 57.1429% 20%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="13"] {
+  background-position: 71.4286% 20%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="14"] {
+  background-position: 85.7143% 20%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="15"] {
+  background-position: 100% 20%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="16"] {
+  background-position: 0% 40%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="17"] {
+  background-position: 14.2857% 40%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="18"] {
+  background-position: 28.5714% 40%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="19"] {
+  background-position: 42.8571% 40%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="20"] {
+  background-position: 57.1429% 40%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="21"] {
+  background-position: 71.4286% 40%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="22"] {
+  background-position: 85.7143% 40%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="23"] {
+  background-position: 100% 40%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="24"] {
+  background-position: 0% 60%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="25"] {
+  background-position: 14.2857% 60%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="26"] {
+  background-position: 28.5714% 60%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="27"] {
+  background-position: 42.8571% 60%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="28"] {
+  background-position: 57.1429% 60%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="29"] {
+  background-position: 71.4286% 60%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="30"] {
+  background-position: 85.7143% 60%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="31"] {
+  background-position: 100% 60%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="32"] {
+  background-position: 0% 80%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="33"] {
+  background-position: 14.2857% 80%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="34"] {
+  background-position: 28.5714% 80%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="35"] {
+  background-position: 42.8571% 80%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="36"] {
+  background-position: 57.1429% 80%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="37"] {
+  background-position: 71.4286% 80%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="38"] {
+  background-position: 85.7143% 80%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="39"] {
+  background-position: 100% 80%;
+}
+.cvl-sprite[data-sheet=cvl-letters][data-index="40"] {
+  background-position: 0% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-metamorphosis] {
+  background-image: url("img/cvl-metamorphosis.webp");
+  background-size: 300% 300%;
+  aspect-ratio: 86/86;
+}
+.cvl-sprite[data-sheet=cvl-metamorphosis][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-metamorphosis][data-index="1"] {
+  background-position: 50% 0%;
+}
+.cvl-sprite[data-sheet=cvl-metamorphosis][data-index="2"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-metamorphosis][data-index="3"] {
+  background-position: 0% 50%;
+}
+.cvl-sprite[data-sheet=cvl-metamorphosis][data-index="4"] {
+  background-position: 50% 50%;
+}
+.cvl-sprite[data-sheet=cvl-metamorphosis][data-index="5"] {
+  background-position: 100% 50%;
+}
+.cvl-sprite[data-sheet=cvl-metamorphosis][data-index="6"] {
+  background-position: 0% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-player-board-a] {
+  background-image: url("img/cvl-player-board-a.webp");
+  background-size: 100% 100%;
+  aspect-ratio: 1089/681;
+}
+.cvl-sprite[data-sheet=cvl-player-board-a][data-index="0"] {
+  background-position: 0% 0%;
+}
+
+.cvl-sprite[data-sheet=cvl-player-board-b] {
+  background-image: url("img/cvl-player-board-b.webp");
+  background-size: 100% 100%;
+  aspect-ratio: 1089/681;
+}
+.cvl-sprite[data-sheet=cvl-player-board-b][data-index="0"] {
+  background-position: 0% 0%;
+}
+
+.cvl-sprite[data-sheet=cvl-player-board-c] {
+  background-image: url("img/cvl-player-board-c.webp");
+  background-size: 100% 100%;
+  aspect-ratio: 1089/681;
+}
+.cvl-sprite[data-sheet=cvl-player-board-c][data-index="0"] {
+  background-position: 0% 0%;
+}
+
+.cvl-sprite[data-sheet=cvl-pond-tiles] {
+  background-image: url("img/cvl-pond-tiles.webp");
+  background-size: 400% 300%;
+  aspect-ratio: 85/85;
+}
+.cvl-sprite[data-sheet=cvl-pond-tiles][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-pond-tiles][data-index="1"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-pond-tiles][data-index="2"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-pond-tiles][data-index="3"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-pond-tiles][data-index="4"] {
+  background-position: 0% 50%;
+}
+.cvl-sprite[data-sheet=cvl-pond-tiles][data-index="5"] {
+  background-position: 33.3333% 50%;
+}
+.cvl-sprite[data-sheet=cvl-pond-tiles][data-index="6"] {
+  background-position: 66.6667% 50%;
+}
+.cvl-sprite[data-sheet=cvl-pond-tiles][data-index="7"] {
+  background-position: 100% 50%;
+}
+.cvl-sprite[data-sheet=cvl-pond-tiles][data-index="8"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-pond-tiles][data-index="9"] {
+  background-position: 33.3333% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-resources] {
+  background-image: url("img/cvl-resources.webp");
+  background-size: 200% 200%;
+  aspect-ratio: 85/85;
+}
+.cvl-sprite[data-sheet=cvl-resources][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-resources][data-index="1"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-resources][data-index="2"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-resources][data-index="3"] {
+  background-position: 100% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-samples] {
+  background-image: url("img/cvl-samples.webp");
+  background-size: 800% 600%;
+  aspect-ratio: 218/218;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="1"] {
+  background-position: 14.2857% 0%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="2"] {
+  background-position: 28.5714% 0%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="3"] {
+  background-position: 42.8571% 0%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="4"] {
+  background-position: 57.1429% 0%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="5"] {
+  background-position: 71.4286% 0%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="6"] {
+  background-position: 85.7143% 0%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="7"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="8"] {
+  background-position: 0% 20%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="9"] {
+  background-position: 14.2857% 20%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="10"] {
+  background-position: 28.5714% 20%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="11"] {
+  background-position: 42.8571% 20%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="12"] {
+  background-position: 57.1429% 20%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="13"] {
+  background-position: 71.4286% 20%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="14"] {
+  background-position: 85.7143% 20%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="15"] {
+  background-position: 100% 20%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="16"] {
+  background-position: 0% 40%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="17"] {
+  background-position: 14.2857% 40%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="18"] {
+  background-position: 28.5714% 40%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="19"] {
+  background-position: 42.8571% 40%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="20"] {
+  background-position: 57.1429% 40%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="21"] {
+  background-position: 71.4286% 40%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="22"] {
+  background-position: 85.7143% 40%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="23"] {
+  background-position: 100% 40%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="24"] {
+  background-position: 0% 60%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="25"] {
+  background-position: 14.2857% 60%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="26"] {
+  background-position: 28.5714% 60%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="27"] {
+  background-position: 42.8571% 60%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="28"] {
+  background-position: 57.1429% 60%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="29"] {
+  background-position: 71.4286% 60%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="30"] {
+  background-position: 85.7143% 60%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="31"] {
+  background-position: 100% 60%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="32"] {
+  background-position: 0% 80%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="33"] {
+  background-position: 14.2857% 80%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="34"] {
+  background-position: 28.5714% 80%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="35"] {
+  background-position: 42.8571% 80%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="36"] {
+  background-position: 57.1429% 80%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="37"] {
+  background-position: 71.4286% 80%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="38"] {
+  background-position: 85.7143% 80%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="39"] {
+  background-position: 100% 80%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="40"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="41"] {
+  background-position: 14.2857% 100%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="42"] {
+  background-position: 28.5714% 100%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="43"] {
+  background-position: 42.8571% 100%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="44"] {
+  background-position: 57.1429% 100%;
+}
+.cvl-sprite[data-sheet=cvl-samples][data-index="45"] {
+  background-position: 71.4286% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-scoring-tiles] {
+  background-image: url("img/cvl-scoring-tiles.webp");
+  background-size: 400% 400%;
+  aspect-ratio: 108/108;
+}
+.cvl-sprite[data-sheet=cvl-scoring-tiles][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-scoring-tiles][data-index="1"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-scoring-tiles][data-index="2"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-scoring-tiles][data-index="3"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-scoring-tiles][data-index="4"] {
+  background-position: 0% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-scoring-tiles][data-index="5"] {
+  background-position: 33.3333% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-scoring-tiles][data-index="6"] {
+  background-position: 66.6667% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-scoring-tiles][data-index="7"] {
+  background-position: 100% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-scoring-tiles][data-index="8"] {
+  background-position: 0% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-scoring-tiles][data-index="9"] {
+  background-position: 33.3333% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-scoring-tiles][data-index="10"] {
+  background-position: 66.6667% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-scoring-tiles][data-index="11"] {
+  background-position: 100% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-scoring-tiles][data-index="12"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-scoring-tiles][data-index="13"] {
+  background-position: 33.3333% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-setup-cards] {
+  background-image: url("img/cvl-setup-cards.webp");
+  background-size: 400% 200%;
+  aspect-ratio: 409/239;
+}
+.cvl-sprite[data-sheet=cvl-setup-cards][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-setup-cards][data-index="1"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-setup-cards][data-index="2"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-setup-cards][data-index="3"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-setup-cards][data-index="4"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-setup-cards][data-index="5"] {
+  background-position: 33.3333% 100%;
+}
+.cvl-sprite[data-sheet=cvl-setup-cards][data-index="6"] {
+  background-position: 66.6667% 100%;
+}
+.cvl-sprite[data-sheet=cvl-setup-cards][data-index="7"] {
+  background-position: 100% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-sketches] {
+  background-image: url("img/cvl-sketches.webp");
+  background-size: 700% 600%;
+  aspect-ratio: 94/93;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="1"] {
+  background-position: 16.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="2"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="3"] {
+  background-position: 50% 0%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="4"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="5"] {
+  background-position: 83.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="6"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="7"] {
+  background-position: 0% 20%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="8"] {
+  background-position: 16.6667% 20%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="9"] {
+  background-position: 33.3333% 20%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="10"] {
+  background-position: 50% 20%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="11"] {
+  background-position: 66.6667% 20%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="12"] {
+  background-position: 83.3333% 20%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="13"] {
+  background-position: 100% 20%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="14"] {
+  background-position: 0% 40%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="15"] {
+  background-position: 16.6667% 40%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="16"] {
+  background-position: 33.3333% 40%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="17"] {
+  background-position: 50% 40%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="18"] {
+  background-position: 66.6667% 40%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="19"] {
+  background-position: 83.3333% 40%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="20"] {
+  background-position: 100% 40%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="21"] {
+  background-position: 0% 60%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="22"] {
+  background-position: 16.6667% 60%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="23"] {
+  background-position: 33.3333% 60%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="24"] {
+  background-position: 50% 60%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="25"] {
+  background-position: 66.6667% 60%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="26"] {
+  background-position: 83.3333% 60%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="27"] {
+  background-position: 100% 60%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="28"] {
+  background-position: 0% 80%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="29"] {
+  background-position: 16.6667% 80%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="30"] {
+  background-position: 33.3333% 80%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="31"] {
+  background-position: 50% 80%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="32"] {
+  background-position: 66.6667% 80%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="33"] {
+  background-position: 83.3333% 80%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="34"] {
+  background-position: 100% 80%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="35"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-sketches][data-index="36"] {
+  background-position: 16.6667% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-solo-cards] {
+  background-image: url("img/cvl-solo-cards.webp");
+  background-size: 1000% 300%;
+  aspect-ratio: 245/381;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="1"] {
+  background-position: 11.1111% 0%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="2"] {
+  background-position: 22.2222% 0%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="3"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="4"] {
+  background-position: 44.4444% 0%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="5"] {
+  background-position: 55.5556% 0%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="6"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="7"] {
+  background-position: 77.7778% 0%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="8"] {
+  background-position: 88.8889% 0%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="9"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="10"] {
+  background-position: 0% 50%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="11"] {
+  background-position: 11.1111% 50%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="12"] {
+  background-position: 22.2222% 50%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="13"] {
+  background-position: 33.3333% 50%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="14"] {
+  background-position: 44.4444% 50%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="15"] {
+  background-position: 55.5556% 50%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="16"] {
+  background-position: 66.6667% 50%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="17"] {
+  background-position: 77.7778% 50%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="18"] {
+  background-position: 88.8889% 50%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="19"] {
+  background-position: 100% 50%;
+}
+.cvl-sprite[data-sheet=cvl-solo-cards][data-index="20"] {
+  background-position: 0% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-solo-lenses] {
+  background-image: url("img/cvl-solo-lenses.webp");
+  background-size: 400% 300%;
+  aspect-ratio: 108/108;
+}
+.cvl-sprite[data-sheet=cvl-solo-lenses][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-solo-lenses][data-index="1"] {
+  background-position: 33.3333% 0%;
+}
+.cvl-sprite[data-sheet=cvl-solo-lenses][data-index="2"] {
+  background-position: 66.6667% 0%;
+}
+.cvl-sprite[data-sheet=cvl-solo-lenses][data-index="3"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-solo-lenses][data-index="4"] {
+  background-position: 0% 50%;
+}
+.cvl-sprite[data-sheet=cvl-solo-lenses][data-index="5"] {
+  background-position: 33.3333% 50%;
+}
+.cvl-sprite[data-sheet=cvl-solo-lenses][data-index="6"] {
+  background-position: 66.6667% 50%;
+}
+.cvl-sprite[data-sheet=cvl-solo-lenses][data-index="7"] {
+  background-position: 100% 50%;
+}
+.cvl-sprite[data-sheet=cvl-solo-lenses][data-index="8"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-solo-lenses][data-index="9"] {
+  background-position: 33.3333% 100%;
+}
+.cvl-sprite[data-sheet=cvl-solo-lenses][data-index="10"] {
+  background-position: 66.6667% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-solo-supply] {
+  background-image: url("img/cvl-solo-supply.webp");
+  background-size: 200% 100%;
+  aspect-ratio: 153/153;
+}
+.cvl-sprite[data-sheet=cvl-solo-supply][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-solo-supply][data-index="1"] {
+  background-position: 100% 0%;
+}
+
+.cvl-sprite[data-sheet=cvl-start-tiles] {
+  background-image: url("img/cvl-start-tiles.webp");
+  background-size: 500% 400%;
+  aspect-ratio: 108/108;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="1"] {
+  background-position: 25% 0%;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="2"] {
+  background-position: 50% 0%;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="3"] {
+  background-position: 75% 0%;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="4"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="5"] {
+  background-position: 0% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="6"] {
+  background-position: 25% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="7"] {
+  background-position: 50% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="8"] {
+  background-position: 75% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="9"] {
+  background-position: 100% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="10"] {
+  background-position: 0% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="11"] {
+  background-position: 25% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="12"] {
+  background-position: 50% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="13"] {
+  background-position: 75% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="14"] {
+  background-position: 100% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="15"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-start-tiles][data-index="16"] {
+  background-position: 25% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-starting-samples] {
+  background-image: url("img/cvl-starting-samples.webp");
+  background-size: 300% 300%;
+  aspect-ratio: 218/218;
+}
+.cvl-sprite[data-sheet=cvl-starting-samples][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-starting-samples][data-index="1"] {
+  background-position: 50% 0%;
+}
+.cvl-sprite[data-sheet=cvl-starting-samples][data-index="2"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-starting-samples][data-index="3"] {
+  background-position: 0% 50%;
+}
+.cvl-sprite[data-sheet=cvl-starting-samples][data-index="4"] {
+  background-position: 50% 50%;
+}
+.cvl-sprite[data-sheet=cvl-starting-samples][data-index="5"] {
+  background-position: 100% 50%;
+}
+.cvl-sprite[data-sheet=cvl-starting-samples][data-index="6"] {
+  background-position: 0% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-turn-order-tiles] {
+  background-image: url("img/cvl-turn-order-tiles.webp");
+  background-size: 200% 300%;
+  aspect-ratio: 247/78;
+}
+.cvl-sprite[data-sheet=cvl-turn-order-tiles][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-turn-order-tiles][data-index="1"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-turn-order-tiles][data-index="2"] {
+  background-position: 0% 50%;
+}
+.cvl-sprite[data-sheet=cvl-turn-order-tiles][data-index="3"] {
+  background-position: 100% 50%;
+}
+.cvl-sprite[data-sheet=cvl-turn-order-tiles][data-index="4"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-turn-order-tiles][data-index="5"] {
+  background-position: 100% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-unknown-56] {
+  background-image: url("img/cvl-unknown-56.webp");
+  background-size: 200% 200%;
+  aspect-ratio: 85/85;
+}
+.cvl-sprite[data-sheet=cvl-unknown-56][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-unknown-56][data-index="1"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-unknown-56][data-index="2"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-unknown-56][data-index="3"] {
+  background-position: 100% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-upgraded-lenses] {
+  background-image: url("img/cvl-upgraded-lenses.webp");
+  background-size: 600% 500%;
+  aspect-ratio: 108/108;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="1"] {
+  background-position: 20% 0%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="2"] {
+  background-position: 40% 0%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="3"] {
+  background-position: 60% 0%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="4"] {
+  background-position: 80% 0%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="5"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="6"] {
+  background-position: 0% 25%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="7"] {
+  background-position: 20% 25%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="8"] {
+  background-position: 40% 25%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="9"] {
+  background-position: 60% 25%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="10"] {
+  background-position: 80% 25%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="11"] {
+  background-position: 100% 25%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="12"] {
+  background-position: 0% 50%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="13"] {
+  background-position: 20% 50%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="14"] {
+  background-position: 40% 50%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="15"] {
+  background-position: 60% 50%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="16"] {
+  background-position: 80% 50%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="17"] {
+  background-position: 100% 50%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="18"] {
+  background-position: 0% 75%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="19"] {
+  background-position: 20% 75%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="20"] {
+  background-position: 40% 75%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="21"] {
+  background-position: 60% 75%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="22"] {
+  background-position: 80% 75%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="23"] {
+  background-position: 100% 75%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="24"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="25"] {
+  background-position: 20% 100%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="26"] {
+  background-position: 40% 100%;
+}
+.cvl-sprite[data-sheet=cvl-upgraded-lenses][data-index="27"] {
+  background-position: 60% 100%;
+}
+
+.cvl-sprite[data-sheet=cvl-voyages] {
+  background-image: url("img/cvl-voyages.webp");
+  background-size: 800% 400%;
+  aspect-ratio: 298/511;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="0"] {
+  background-position: 0% 0%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="1"] {
+  background-position: 14.2857% 0%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="2"] {
+  background-position: 28.5714% 0%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="3"] {
+  background-position: 42.8571% 0%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="4"] {
+  background-position: 57.1429% 0%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="5"] {
+  background-position: 71.4286% 0%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="6"] {
+  background-position: 85.7143% 0%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="7"] {
+  background-position: 100% 0%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="8"] {
+  background-position: 0% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="9"] {
+  background-position: 14.2857% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="10"] {
+  background-position: 28.5714% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="11"] {
+  background-position: 42.8571% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="12"] {
+  background-position: 57.1429% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="13"] {
+  background-position: 71.4286% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="14"] {
+  background-position: 85.7143% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="15"] {
+  background-position: 100% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="16"] {
+  background-position: 0% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="17"] {
+  background-position: 14.2857% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="18"] {
+  background-position: 28.5714% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="19"] {
+  background-position: 42.8571% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="20"] {
+  background-position: 57.1429% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="21"] {
+  background-position: 71.4286% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="22"] {
+  background-position: 85.7143% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="23"] {
+  background-position: 100% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="24"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-voyages][data-index="25"] {
+  background-position: 14.2857% 100%;
+}
+
+.cvl-sprite {
+  background-repeat: no-repeat;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#cvl-table {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#cvl-board {
+  width: 100%;
+}
+
+#cvl-map-slots {
+  position: absolute;
+  inset: 0;
+}
+#cvl-map-slots .cvl-map-slot {
+  position: absolute;
+  width: 4.2%;
+  aspect-ratio: 1;
+  transform: translateX(-10%);
+}
+#cvl-map-slots .cvl-map-slot .cvl-tile {
+  width: 100%;
+}
+
+.cvl-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+.cvl-row .cvl-row-label {
+  width: 140px;
+  flex-shrink: 0;
+  font-weight: bold;
+}
+.cvl-row .cvl-row-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.cvl-row .cvl-deck-count {
+  font-weight: normal;
+  opacity: 0.7;
+}
+
+.cvl-tile {
+  width: 60px;
+}
+
+.cvl-tile-Sample, .cvl-tile-ExoticSample, .cvl-tile-StartingSample {
+  width: 90px;
+}
+
+.cvl-tile-Sketch, .cvl-tile-Pond {
+  width: 45px;
+}
+
+.cvl-tile-BasicLens, .cvl-tile-UpgradedLens, .cvl-tile-Scoring {
+  width: 50px;
+}
+
+.cvl-tile-TurnOrder {
+  width: 120px;
+}
+
+.cvl-tile-GardenReward {
+  width: 70px;
+}
+
+.cvl-card {
+  width: 90px;
+}
+
+.cvl-card-Voyage {
+  width: 80px;
+}
+
+.cvl-card-Letter {
+  width: 100px;
+}
+
+.cvl-turn-order-stack {
+  width: 120px;
+}
+
+.cvl-in-crate {
+  outline: 2px dashed #888;
+  opacity: 0.6;
+}
+
+.cvl-sample-name {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: "Alegreya", Georgia, serif;
+  font-weight: bold;
+  line-height: 1;
+  color: #2b1d14;
+  overflow: hidden;
+}
+
+.cvl-flower {
+  width: 32px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  background: color-mix(in srgb, var(--player-color, #888) 40%, white);
+  border: 2px solid var(--player-color, #888);
+}
+.cvl-flower[data-side="1"] {
+  background: var(--player-color, #888);
+  color: white;
+}
+
+.cvl-player-area {
+  border: 3px solid var(--player-color);
+  border-radius: 8px;
+  padding: 8px;
+}
+.cvl-player-area .cvl-player-name {
+  font-weight: bold;
+  color: var(--player-color);
+  margin-bottom: 4px;
+}
+.cvl-player-area .cvl-player-columns {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.cvl-player-area .cvl-character-board {
+  width: 110px;
+}
+.cvl-player-area .cvl-player-board {
+  width: 420px;
+}
+.cvl-player-area .cvl-player-side {
+  flex: 1;
+  min-width: 300px;
+}
+.cvl-player-area .cvl-resources {
+  margin-top: 6px;
+}
+
 :root {
   --icon-scale: 1;
   --display-scale: 1;
