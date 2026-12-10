@@ -1,0 +1,2015 @@
+{
+ "cvl-baret-destinations": {
+  "cols": 4,
+  "rows": 4,
+  "sprite": [
+   72,
+   72
+  ],
+  "count": 14,
+  "file": "img/cvl-baret-destinations.webp",
+  "fronts": 8,
+  "backs": 6,
+  "backOf": [
+   0,
+   1,
+   0,
+   0,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sources": [
+   "front#6/24",
+   "front#6/28",
+   "front#6/25",
+   "front#6/26",
+   "front#6/27",
+   "front#6/29",
+   "front#6/30",
+   "front#6/31"
+  ],
+  "bytes": 18920,
+  "sha1": "3a9ad5f88e51"
+ },
+ "cvl-basic-lenses": {
+  "cols": 6,
+  "rows": 5,
+  "sprite": [
+   108,
+   108
+  ],
+  "count": 27,
+  "file": "img/cvl-basic-lenses.webp",
+  "fronts": 24,
+  "backs": 3,
+  "backOf": [
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   2,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   2,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0
+  ],
+  "sources": [
+   "front#4/39",
+   "front#4/40",
+   "front#4/41",
+   "front#4/42",
+   "front#4/47",
+   "front#4/48",
+   "front#4/49",
+   "front#4/50",
+   "front#4/56",
+   "front#4/57",
+   "front#4/58",
+   "front#4/59",
+   "front#4/64",
+   "front#4/65",
+   "front#4/66",
+   "front#4/67",
+   "front#4/73",
+   "front#4/74",
+   "front#4/75",
+   "front#4/76",
+   "front#4/81",
+   "front#4/82",
+   "front#4/83",
+   "front#4/84"
+  ],
+  "bytes": 64520,
+  "sha1": "71cb45dfe824"
+ },
+ "cvl-board": {
+  "cols": 1,
+  "rows": 1,
+  "sprite": [
+   3732,
+   1113
+  ],
+  "count": 1,
+  "file": "img/cvl-board.webp",
+  "sources": [
+   "Linne - Board V34.pdf#1"
+  ],
+  "bytes": 687184,
+  "sha1": "0b18f9d2eb3e"
+ },
+ "cvl-books": {
+  "cols": 8,
+  "rows": 5,
+  "sprite": [
+   298,
+   298
+  ],
+  "count": 37,
+  "file": "img/cvl-books.webp",
+  "fronts": 36,
+  "backs": 1,
+  "backOf": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sources": {
+   "front": "Carl Linne - Book cards - front.pdf",
+   "back": "Books 70×70 10 Back.pdf"
+  },
+  "bytes": 609016,
+  "sha1": "a49224347133"
+ },
+ "cvl-canvas": {
+  "cols": 4,
+  "rows": 4,
+  "sprite": [
+   72,
+   72
+  ],
+  "count": 13,
+  "file": "img/cvl-canvas.webp",
+  "fronts": 12,
+  "backs": 1,
+  "backOf": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sources": [
+   "front#7/102",
+   "front#7/103",
+   "front#7/104",
+   "front#7/105",
+   "front#7/106",
+   "front#7/107",
+   "front#7/108",
+   "front#7/109",
+   "front#7/110",
+   "front#7/111",
+   "front#7/112",
+   "front#7/113"
+  ],
+  "bytes": 13084,
+  "sha1": "100755b55627"
+ },
+ "cvl-character-boards": {
+  "cols": 6,
+  "rows": 2,
+  "sprite": [
+   320,
+   852
+  ],
+  "count": 8,
+  "file": "img/cvl-character-boards.webp",
+  "fronts": 4,
+  "backs": 4,
+  "backOf": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "sources": [
+   "front#5/21",
+   "front#6/0",
+   "front#6/1",
+   "front#6/2"
+  ],
+  "bytes": 288978,
+  "sha1": "bd5c09830860"
+ },
+ "cvl-coins": {
+  "cols": 2,
+  "rows": 2,
+  "sprite": [
+   105,
+   104
+  ],
+  "count": 4,
+  "file": "img/cvl-coins.webp",
+  "fronts": 2,
+  "backs": 2,
+  "backOf": [
+   0,
+   1
+  ],
+  "sources": "deduplicated",
+  "copies": [
+   45,
+   39
+  ],
+  "bytes": 15004,
+  "sha1": "9e7fb5ce7cbc"
+ },
+ "cvl-exotic-samples": {
+  "cols": 5,
+  "rows": 4,
+  "sprite": [
+   218,
+   218
+  ],
+  "count": 19,
+  "file": "img/cvl-exotic-samples.webp",
+  "fronts": 18,
+  "backs": 1,
+  "backOf": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sources": [
+   "front#2/20",
+   "front#2/21",
+   "front#2/22",
+   "front#2/23",
+   "front#2/24",
+   "front#3/0",
+   "front#3/1",
+   "front#3/2",
+   "front#3/3",
+   "front#3/4",
+   "front#3/5",
+   "front#3/6",
+   "front#3/7",
+   "front#3/8",
+   "front#3/9",
+   "front#3/10",
+   "front#3/11",
+   "front#3/12"
+  ],
+  "names": [
+   [
+    {
+     "text": "French Plantain",
+     "box": [
+      39.5,
+      5.6,
+      40.9,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Dwarf Water Clower",
+     "box": [
+      33.5,
+      5.6,
+      52.9,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Carrion Flower",
+     "box": [
+      40.3,
+      5.6,
+      39.2,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "African Baobab",
+     "box": [
+      40.1,
+      5.6,
+      39.7,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Japanese Camellia",
+     "box": [
+      36.5,
+      5.6,
+      46.7,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Branching Vase Sponge",
+     "box": [
+      29.9,
+      5.5,
+      60.3,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Indian Rhinoceros",
+     "box": [
+      34.6,
+      5.5,
+      47.6,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Ring-tailed Lemur",
+     "box": [
+      34.6,
+      5.5,
+      47.4,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Common Flying Dragon",
+     "box": [
+      27.5,
+      5.5,
+      61.7,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "African Sacred Ibis",
+     "box": [
+      33.9,
+      5.5,
+      48.8,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Indian Peafowl",
+     "box": [
+      39.0,
+      5.6,
+      38.8,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Red Firefish",
+     "box": [
+      42.9,
+      5.6,
+      30.9,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Crusty Nautilus",
+     "box": [
+      38.3,
+      5.6,
+      40.2,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Blue Mountain Swallowtail Butterfly",
+     "box": [
+      26.3,
+      5.6,
+      65.5,
+      6.4
+     ],
+     "size": 4.55
+    }
+   ],
+   [
+    {
+     "text": "Amazonian Giant Centipede",
+     "box": [
+      26.3,
+      5.6,
+      64.1,
+      7.3
+     ],
+     "size": 5.48
+    }
+   ],
+   [
+    {
+     "text": "Atlantic Horseshoe Crab",
+     "box": [
+      27.2,
+      5.7,
+      62.4,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Atlas Moth",
+     "box": [
+      44.5,
+      5.7,
+      27.7,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Large-clawed Scorpion",
+     "box": [
+      28.9,
+      5.7,
+      59.0,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ]
+  ],
+  "bytes": 176292,
+  "sha1": "fa4ccb5aef6b"
+ },
+ "cvl-garden-reward-tiles": {
+  "cols": 4,
+  "rows": 3,
+  "sprite": [
+   195,
+   195
+  ],
+  "count": 9,
+  "file": "img/cvl-garden-reward-tiles.webp",
+  "fronts": 6,
+  "backs": 3,
+  "backOf": [
+   0,
+   0,
+   1,
+   1,
+   2,
+   2
+  ],
+  "sources": [
+   "front#6/3",
+   "front#6/4",
+   "front#6/5",
+   "front#6/6",
+   "front#6/7",
+   "front#6/22"
+  ],
+  "bytes": 60492,
+  "sha1": "44ccdf9cadb7"
+ },
+ "cvl-histoire-naturelle": {
+  "cols": 2,
+  "rows": 7,
+  "sprite": [
+   256,
+   57
+  ],
+  "count": 13,
+  "file": "img/cvl-histoire-naturelle.webp",
+  "fronts": 12,
+  "backs": 1,
+  "backOf": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sources": [
+   "front#5/17",
+   "front#5/20",
+   "front#5/23",
+   "front#5/27",
+   "front#5/32",
+   "front#5/33",
+   "front#5/38",
+   "front#5/39",
+   "front#5/44",
+   "front#5/49",
+   "front#5/50",
+   "front#5/55"
+  ],
+  "bytes": 34934,
+  "sha1": "d8ef89d41bb9"
+ },
+ "cvl-letters": {
+  "cols": 8,
+  "rows": 6,
+  "sprite": [
+   269,
+   175
+  ],
+  "count": 41,
+  "file": "img/cvl-letters.webp",
+  "fronts": 40,
+  "backs": 1,
+  "backOf": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sources": {
+   "front": "Letter cards 14.pdf",
+   "back": "Letter cards 13 back.pdf"
+  },
+  "bytes": 231458,
+  "sha1": "1cad287f5fab"
+ },
+ "cvl-metamorphosis": {
+  "cols": 3,
+  "rows": 3,
+  "sprite": [
+   86,
+   86
+  ],
+  "count": 7,
+  "file": "img/cvl-metamorphosis.webp",
+  "fronts": 6,
+  "backs": 1,
+  "backOf": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sources": [
+   "front#5/4",
+   "front#5/5",
+   "front#5/6",
+   "front#5/8",
+   "front#5/9",
+   "front#5/10"
+  ],
+  "bytes": 7058,
+  "sha1": "c71bf10a06af"
+ },
+ "cvl-player-board-a": {
+  "cols": 1,
+  "rows": 1,
+  "sprite": [
+   1089,
+   681
+  ],
+  "count": 1,
+  "file": "img/cvl-player-board-a.webp",
+  "sources": [
+   "Linne - Player board V23 - A.pdf#1"
+  ],
+  "bytes": 121378,
+  "sha1": "2604e4917249"
+ },
+ "cvl-player-board-b": {
+  "cols": 1,
+  "rows": 1,
+  "sprite": [
+   1089,
+   681
+  ],
+  "count": 1,
+  "file": "img/cvl-player-board-b.webp",
+  "sources": [
+   "Linne - Player board V23 - B.pdf#1"
+  ],
+  "bytes": 109146,
+  "sha1": "8e47c57eb0c6"
+ },
+ "cvl-player-board-c": {
+  "cols": 1,
+  "rows": 1,
+  "sprite": [
+   1089,
+   681
+  ],
+  "count": 1,
+  "file": "img/cvl-player-board-c.webp",
+  "sources": [
+   "Linne - Player board V23 - C.pdf#1"
+  ],
+  "bytes": 95428,
+  "sha1": "3950a09d3687"
+ },
+ "cvl-pond-tiles": {
+  "cols": 4,
+  "rows": 3,
+  "sprite": [
+   85,
+   85
+  ],
+  "count": 10,
+  "file": "img/cvl-pond-tiles.webp",
+  "fronts": 9,
+  "backs": 1,
+  "backOf": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sources": [
+   "front#6/8",
+   "front#6/9",
+   "front#6/10",
+   "front#6/11",
+   "front#6/12",
+   "front#6/16",
+   "front#6/17",
+   "front#6/18",
+   "front#6/19"
+  ],
+  "bytes": 14122,
+  "sha1": "0b45733479d4"
+ },
+ "cvl-resources": {
+  "cols": 2,
+  "rows": 2,
+  "sprite": [
+   85,
+   85
+  ],
+  "count": 4,
+  "file": "img/cvl-resources.webp",
+  "fronts": 2,
+  "backs": 2,
+  "backOf": [
+   0,
+   1
+  ],
+  "sources": "deduplicated",
+  "copies": [
+   24,
+   24
+  ],
+  "bytes": 5848,
+  "sha1": "de1fca40c17f"
+ },
+ "cvl-samples": {
+  "cols": 8,
+  "rows": 6,
+  "sprite": [
+   218,
+   218
+  ],
+  "count": 46,
+  "file": "img/cvl-samples.webp",
+  "fronts": 45,
+  "backs": 1,
+  "backOf": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sources": [
+   "front#1/0",
+   "front#1/1",
+   "front#1/2",
+   "front#1/3",
+   "front#1/4",
+   "front#1/5",
+   "front#1/6",
+   "front#1/7",
+   "front#1/8",
+   "front#1/9",
+   "front#1/10",
+   "front#1/11",
+   "front#1/12",
+   "front#1/13",
+   "front#1/14",
+   "front#1/15",
+   "front#1/16",
+   "front#1/17",
+   "front#1/18",
+   "front#1/19",
+   "front#1/20",
+   "front#1/21",
+   "front#1/22",
+   "front#1/23",
+   "front#1/24",
+   "front#2/0",
+   "front#2/1",
+   "front#2/2",
+   "front#2/3",
+   "front#2/4",
+   "front#2/5",
+   "front#2/6",
+   "front#2/7",
+   "front#2/8",
+   "front#2/9",
+   "front#2/10",
+   "front#2/11",
+   "front#2/12",
+   "front#2/13",
+   "front#2/14",
+   "front#2/15",
+   "front#2/16",
+   "front#2/17",
+   "front#2/18",
+   "front#2/19"
+  ],
+  "names": [
+   [
+    {
+     "text": "Harbour Seal",
+     "box": [
+      33.0,
+      5.5,
+      34.0,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Wolverine",
+     "box": [
+      36.7,
+      5.5,
+      26.6,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Eurasian Lynx",
+     "box": [
+      31.7,
+      5.5,
+      36.8,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Bluethroat",
+     "box": [
+      36.2,
+      5.5,
+      27.8,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Eurasian Golden Oriole",
+     "box": [
+      22.3,
+      5.5,
+      55.3,
+      7.8
+     ],
+     "size": 5.76
+    }
+   ],
+   [
+    {
+     "text": "Reindeer",
+     "box": [
+      38.3,
+      5.5,
+      23.4,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "European Eel",
+     "box": [
+      32.9,
+      5.5,
+      34.3,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Common Crane",
+     "box": [
+      29.9,
+      5.5,
+      40.4,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "European Tree Frog",
+     "box": [
+      24.7,
+      5.5,
+      50.9,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Eurasian Bullfinch",
+     "box": [
+      25.9,
+      5.5,
+      47.9,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "European Sturgeon",
+     "box": [
+      24.9,
+      5.6,
+      50.1,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Norway Lemming",
+     "box": [
+      26.9,
+      5.6,
+      46.3,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Northern Hawk Owl",
+     "box": [
+      25.5,
+      5.6,
+      49.1,
+      7.8
+     ],
+     "size": 5.82
+    }
+   ],
+   [
+    {
+     "text": "Short Snouted Seahorse",
+     "box": [
+      23.1,
+      5.6,
+      54.0,
+      7.8
+     ],
+     "size": 5.61
+    }
+   ],
+   [
+    {
+     "text": "Alpine Newt",
+     "box": [
+      34.9,
+      5.6,
+      30.0,
+      7.8
+     ],
+     "size": 5.82
+    }
+   ],
+   [
+    {
+     "text": "Dwarf Birch",
+     "box": [
+      34.2,
+      5.6,
+      31.6,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Lapland Lousewort",
+     "box": [
+      25.3,
+      5.6,
+      49.4,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Cloudberry",
+     "box": [
+      35.3,
+      5.6,
+      29.3,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Mountain Avens",
+     "box": [
+      30.3,
+      5.6,
+      39.3,
+      8.2
+     ],
+     "size": 5.98
+    }
+   ],
+   [
+    {
+     "text": "Snow Saxifrage",
+     "box": [
+      29.9,
+      5.6,
+      40.0,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Scots Pine",
+     "box": [
+      36.9,
+      5.6,
+      26.3,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Lake Quillwort",
+     "box": [
+      30.9,
+      5.6,
+      38.1,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Madame‘s Cup Lichen",
+     "box": [
+      22.8,
+      5.6,
+      54.3,
+      8.2
+     ],
+     "size": 6.07
+    }
+   ],
+   [
+    {
+     "text": "Holly",
+     "box": [
+      43.3,
+      5.6,
+      13.3,
+      8.0
+     ],
+     "size": 5.96
+    }
+   ],
+   [
+    {
+     "text": "Mountain Everlasting",
+     "box": [
+      22.1,
+      5.6,
+      55.7,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Rowan",
+     "box": [
+      41.6,
+      5.5,
+      16.9,
+      8.2
+     ],
+     "size": 6.01
+    }
+   ],
+   [
+    {
+     "text": "Common Moonwort",
+     "box": [
+      24.0,
+      5.5,
+      52.0,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Flaming Scalycap",
+     "box": [
+      27.6,
+      5.4,
+      44.7,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Round-leaved Sundew",
+     "box": [
+      23.0,
+      5.5,
+      53.9,
+      8.0
+     ],
+     "size": 5.87
+    }
+   ],
+   [
+    {
+     "text": "Alpine Azalea",
+     "box": [
+      32.4,
+      5.5,
+      35.0,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Common Sea Urchin",
+     "box": [
+      24.2,
+      5.6,
+      51.7,
+      8.2
+     ],
+     "size": 6.1
+    }
+   ],
+   [
+    {
+     "text": "European Rhinoceros Beetle",
+     "box": [
+      22.0,
+      5.6,
+      56.0,
+      6.4
+     ],
+     "size": 4.77
+    }
+   ],
+   [
+    {
+     "text": "Stag Beetle",
+     "box": [
+      35.7,
+      5.6,
+      28.6,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Old World Swallowtail",
+     "box": [
+      23.0,
+      5.6,
+      54.1,
+      7.8
+     ],
+     "size": 5.82
+    }
+   ],
+   [
+    {
+     "text": "Red Wood Ant",
+     "box": [
+      31.8,
+      5.6,
+      36.5,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "European Crayfish",
+     "box": [
+      26.1,
+      5.7,
+      47.9,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Virginea Longhorn Beetle",
+     "box": [
+      22.1,
+      5.7,
+      55.8,
+      7.1
+     ],
+     "size": 5.25
+    }
+   ],
+   [
+    {
+     "text": "Elephant Hawk-moth",
+     "box": [
+      23.3,
+      5.7,
+      53.4,
+      8.0
+     ],
+     "size": 5.96
+    }
+   ],
+   [
+    {
+     "text": "Banded Darter Dragonfly",
+     "box": [
+      21.9,
+      5.7,
+      56.2,
+      7.3
+     ],
+     "size": 5.4
+    }
+   ],
+   [
+    {
+     "text": "Purple Emperor",
+     "box": [
+      29.6,
+      5.7,
+      40.9,
+      8.2
+     ],
+     "size": 6.13
+    }
+   ],
+   [
+    {
+     "text": "Common Sunstar",
+     "box": [
+      27.4,
+      5.5,
+      45.2,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Hairy Helicellid",
+     "box": [
+      29.9,
+      5.5,
+      40.3,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Marbled Orb Weaver",
+     "box": [
+      23.6,
+      5.5,
+      52.8,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Seven-spotted Lady Beetle",
+     "box": [
+      21.9,
+      5.5,
+      56.2,
+      7.3
+     ],
+     "size": 5.31
+    }
+   ],
+   [
+    {
+     "text": "European Honey Bee",
+     "box": [
+      23.2,
+      5.5,
+      53.7,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ]
+  ],
+  "bytes": 432066,
+  "sha1": "2c9908db31a2"
+ },
+ "cvl-scoring-tiles": {
+  "cols": 4,
+  "rows": 4,
+  "sprite": [
+   108,
+   108
+  ],
+  "count": 14,
+  "file": "img/cvl-scoring-tiles.webp",
+  "fronts": 7,
+  "backs": 7,
+  "backOf": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sources": [
+   "front#3/23",
+   "front#3/24",
+   "front#3/25",
+   "front#3/26",
+   "front#3/27",
+   "front#3/28",
+   "front#3/29"
+  ],
+  "bytes": 32276,
+  "sha1": "7806c1509c72"
+ },
+ "cvl-setup-cards": {
+  "cols": 4,
+  "rows": 2,
+  "sprite": [
+   409,
+   239
+  ],
+  "count": 8,
+  "file": "img/cvl-setup-cards.webp",
+  "fronts": 4,
+  "backs": 4,
+  "backOf": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "sources": {
+   "front": "Setup cards 120×70 2 Front.pdf",
+   "back": "Setup cards 120×70 2 Back.pdf"
+  },
+  "bytes": 228402,
+  "sha1": "3c914e2e2568"
+ },
+ "cvl-sketches": {
+  "cols": 7,
+  "rows": 6,
+  "sprite": [
+   94,
+   93
+  ],
+  "count": 37,
+  "file": "img/cvl-sketches.webp",
+  "fronts": 36,
+  "backs": 1,
+  "backOf": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sources": [
+   "front#4/0",
+   "front#4/1",
+   "front#4/2",
+   "front#4/3",
+   "front#4/4",
+   "front#4/5",
+   "front#4/6",
+   "front#4/7",
+   "front#4/8",
+   "front#4/9",
+   "front#4/10",
+   "front#4/11",
+   "front#4/12",
+   "front#4/13",
+   "front#4/14",
+   "front#4/15",
+   "front#4/16",
+   "front#4/17",
+   "front#4/18",
+   "front#4/19",
+   "front#4/20",
+   "front#4/21",
+   "front#4/22",
+   "front#4/23",
+   "front#4/24",
+   "front#4/25",
+   "front#4/26",
+   "front#4/27",
+   "front#4/28",
+   "front#4/29",
+   "front#4/30",
+   "front#4/31",
+   "front#4/32",
+   "front#4/33",
+   "front#4/34",
+   "front#4/35"
+  ],
+  "bytes": 62490,
+  "sha1": "8f5654cd1a50"
+ },
+ "cvl-solo-cards": {
+  "cols": 10,
+  "rows": 3,
+  "sprite": [
+   245,
+   381
+  ],
+  "count": 21,
+  "file": "img/cvl-solo-cards.webp",
+  "fronts": 20,
+  "backs": 1,
+  "backOf": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sources": {
+   "front": "Linne - solo cards v6.pdf",
+   "back": "Linne - solo cards - back.pdf"
+  },
+  "bytes": 270986,
+  "sha1": "526f748f6c65"
+ },
+ "cvl-solo-lenses": {
+  "cols": 4,
+  "rows": 3,
+  "sprite": [
+   108,
+   108
+  ],
+  "count": 11,
+  "file": "img/cvl-solo-lenses.webp",
+  "fronts": 9,
+  "backs": 2,
+  "backOf": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "sources": [
+   "front#5/0",
+   "front#5/12",
+   "front#5/18",
+   "front#5/24",
+   "front#5/28",
+   "front#5/34",
+   "front#5/40",
+   "front#5/45",
+   "front#5/51"
+  ],
+  "bytes": 22872,
+  "sha1": "615eebca054d"
+ },
+ "cvl-solo-supply": {
+  "cols": 2,
+  "rows": 1,
+  "sprite": [
+   153,
+   153
+  ],
+  "count": 2,
+  "file": "img/cvl-solo-supply.webp",
+  "fronts": 1,
+  "backs": 1,
+  "backOf": [
+   0
+  ],
+  "sources": [
+   "front#6/23"
+  ],
+  "bytes": 7330,
+  "sha1": "44ac2c22f120"
+ },
+ "cvl-start-tiles": {
+  "cols": 5,
+  "rows": 4,
+  "sprite": [
+   108,
+   108
+  ],
+  "count": 17,
+  "file": "img/cvl-start-tiles.webp",
+  "fronts": 15,
+  "backs": 2,
+  "backOf": [
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sources": [
+   "front#5/29",
+   "front#5/30",
+   "front#5/31",
+   "front#5/35",
+   "front#5/36",
+   "front#5/37",
+   "front#5/41",
+   "front#5/42",
+   "front#5/43",
+   "front#5/46",
+   "front#5/47",
+   "front#5/48",
+   "front#5/52",
+   "front#5/53",
+   "front#5/54"
+  ],
+  "bytes": 30774,
+  "sha1": "406dad9c5081"
+ },
+ "cvl-starting-samples": {
+  "cols": 3,
+  "rows": 3,
+  "sprite": [
+   218,
+   218
+  ],
+  "count": 7,
+  "file": "img/cvl-starting-samples.webp",
+  "fronts": 6,
+  "backs": 1,
+  "backOf": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sources": [
+   "front#3/13",
+   "front#3/14",
+   "front#3/15",
+   "front#3/16",
+   "front#3/17",
+   "front#3/18"
+  ],
+  "names": [
+   [
+    {
+     "text": "Gray Wolf",
+     "box": [
+      37.1,
+      5.5,
+      25.6,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Red Squirrel",
+     "box": [
+      33.9,
+      5.5,
+      32.0,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Twinflower",
+     "box": [
+      35.2,
+      5.5,
+      29.9,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Fairy Slipper",
+     "box": [
+      33.5,
+      5.5,
+      33.0,
+      8.2
+     ],
+     "size": 6.16
+    }
+   ],
+   [
+    {
+     "text": "Common Purple & Gold",
+     "box": [
+      22.0,
+      5.5,
+      55.8,
+      7.8
+     ],
+     "size": 5.73,
+     "lines": 2
+    }
+   ],
+   [
+    {
+     "text": "Great green Bush-cricket",
+     "box": [
+      22.6,
+      5.5,
+      55.6,
+      7.3
+     ],
+     "size": 5.37
+    }
+   ]
+  ],
+  "bytes": 61108,
+  "sha1": "56ac47e1454e"
+ },
+ "cvl-turn-order-tiles": {
+  "cols": 2,
+  "rows": 3,
+  "sprite": [
+   247,
+   78
+  ],
+  "count": 6,
+  "file": "img/cvl-turn-order-tiles.webp",
+  "fronts": 5,
+  "backs": 1,
+  "backOf": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sources": [
+   "front#5/7",
+   "front#5/11",
+   "front#5/16",
+   "front#5/22",
+   "front#5/26"
+  ],
+  "bytes": 22020,
+  "sha1": "088ba32c0426"
+ },
+ "cvl-unknown-56": {
+  "cols": 2,
+  "rows": 2,
+  "sprite": [
+   85,
+   85
+  ],
+  "count": 4,
+  "file": "img/cvl-unknown-56.webp",
+  "fronts": 3,
+  "backs": 1,
+  "backOf": [
+   0,
+   0,
+   0
+  ],
+  "sources": [
+   "front#4/36",
+   "front#4/37",
+   "front#4/38"
+  ],
+  "bytes": 1802,
+  "sha1": "b8b4994b8461"
+ },
+ "cvl-upgraded-lenses": {
+  "cols": 6,
+  "rows": 5,
+  "sprite": [
+   108,
+   108
+  ],
+  "count": 28,
+  "file": "img/cvl-upgraded-lenses.webp",
+  "fronts": 27,
+  "backs": 1,
+  "backOf": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sources": [
+   "front#4/43",
+   "front#4/44",
+   "front#4/45",
+   "front#4/46",
+   "front#4/51",
+   "front#4/52",
+   "front#4/53",
+   "front#4/54",
+   "front#4/55",
+   "front#4/60",
+   "front#4/61",
+   "front#4/62",
+   "front#4/63",
+   "front#4/68",
+   "front#4/69",
+   "front#4/70",
+   "front#4/71",
+   "front#4/72",
+   "front#4/77",
+   "front#4/78",
+   "front#4/79",
+   "front#4/80",
+   "front#4/85",
+   "front#4/86",
+   "front#4/87",
+   "front#4/88",
+   "front#4/89"
+  ],
+  "bytes": 74940,
+  "sha1": "62d06b11de0f"
+ },
+ "cvl-voyages": {
+  "cols": 8,
+  "rows": 4,
+  "sprite": [
+   298,
+   511
+  ],
+  "count": 26,
+  "file": "img/cvl-voyages.webp",
+  "fronts": 24,
+  "backs": 2,
+  "backOf": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "sources": {
+   "front": "Linne - Students - 16 Front.pdf",
+   "back": "Linne - Students - 15 Back.pdf"
+  },
+  "bytes": 742896,
+  "sha1": "36c42e7a636e"
+ }
+}

@@ -1,0 +1,368 @@
+{
+  "_doc": "Sprite build config for misc/tools/render.py. Sources in assetsDir. Card PDFs: one page per card, cut to the trim box. Punchboard: die-cut shapes (magenta strokes) classified by the rules in 'punchboard.kinds' (page, size in pt, optional index range / colour / column). Mapping derived from counts in rulebook.md Components; items marked verify need a visual check (misc/previews/kinds-*.jpg).",
+  "assetsDir": "/Users/jordijansen/work/bga/assets/Carl von Linne",
+  "out": "img",
+  "cards": {
+    "cvl-books": {
+      "front": "Carl Linne - Book cards - front.pdf",
+      "back": "Books 70×70 10 Back.pdf",
+      "backPages": [
+        1
+      ],
+      "scale": 1.5,
+      "cols": 8
+    },
+    "cvl-letters": {
+      "front": "Letter cards 14.pdf",
+      "back": "Letter cards 13 back.pdf",
+      "backPages": "unique",
+      "scale": 1.5,
+      "cols": 8
+    },
+    "cvl-voyages": {
+      "front": "Linne - Students - 16 Front.pdf",
+      "back": "Linne - Students - 15 Back.pdf",
+      "backPages": "unique",
+      "scale": 1.5,
+      "cols": 8
+    },
+    "cvl-solo-cards": {
+      "front": "Linne - solo cards v6.pdf",
+      "back": "Linne - solo cards - back.pdf",
+      "backPages": "unique",
+      "scale": 2,
+      "cols": 10
+    },
+    "cvl-setup-cards": {
+      "front": "Setup cards 120×70 2 Front.pdf",
+      "back": "Setup cards 120×70 2 Back.pdf",
+      "backPages": "all",
+      "scale": 1.2,
+      "cols": 4
+    }
+  },
+  "boards": {
+    "cvl-board": {
+      "file": "Linne - Board V34.pdf",
+      "pages": [
+        1
+      ],
+      "scale": 1.4
+    },
+    "cvl-player-board-a": {
+      "file": "Linne - Player board V23 - A.pdf",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "scale": 1.2
+    },
+    "cvl-player-board-b": {
+      "file": "Linne - Player board V23 - B.pdf",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "scale": 1.2
+    },
+    "cvl-player-board-c": {
+      "file": "Linne - Player board V23 - C.pdf",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "scale": 1.2
+    }
+  },
+  "punchboard": {
+    "front": "Carl Linne - Punchboard - v5 front.pdf",
+    "back": "Carl Linne - Punchboard - v4 back.pdf",
+    "scale": 1.5,
+    "removeEnglishNames": [
+      "samples",
+      "exotic-samples",
+      "starting-samples"
+    ],
+    "locationNames": [
+      "Borlänge",
+      "Jokkmokk",
+      "Umeå",
+      "Tärnaby",
+      "Boden",
+      "Gällivare",
+      "Uppsala",
+      "Åre",
+      "Lund"
+    ],
+    "kinds": [
+      {
+        "kind": "samples",
+        "page": 1,
+        "size": [
+          145,
+          145
+        ]
+      },
+      {
+        "kind": "samples",
+        "page": 2,
+        "size": [
+          145,
+          145
+        ],
+        "index": [
+          0,
+          19
+        ]
+      },
+      {
+        "kind": "exotic-samples",
+        "page": 2,
+        "size": [
+          145,
+          145
+        ],
+        "index": [
+          20,
+          24
+        ]
+      },
+      {
+        "kind": "exotic-samples",
+        "page": 3,
+        "size": [
+          145,
+          145
+        ],
+        "index": [
+          0,
+          12
+        ]
+      },
+      {
+        "kind": "starting-samples",
+        "page": 3,
+        "size": [
+          145,
+          145
+        ],
+        "index": [
+          13,
+          18
+        ]
+      },
+      {
+        "kind": "scoring-tiles",
+        "page": 3,
+        "size": [
+          71,
+          71
+        ]
+      },
+      {
+        "kind": "sketches",
+        "page": 4,
+        "size": [
+          61,
+          61
+        ]
+      },
+      {
+        "kind": "basic-lenses",
+        "page": 4,
+        "size": [
+          71,
+          71
+        ],
+        "xMax": 380,
+        "note": "6 rows x 4 player colours; verify row = lens type"
+      },
+      {
+        "kind": "upgraded-lenses",
+        "page": 4,
+        "size": [
+          71,
+          71
+        ],
+        "xMin": 380,
+        "note": "27 = 25 + 2 spares"
+      },
+      {
+        "kind": "unknown-56",
+        "page": 4,
+        "size": [
+          56,
+          56
+        ],
+        "note": "3 tokens, verify (spares?)"
+      },
+      {
+        "kind": "solo-lenses",
+        "page": 5,
+        "size": [
+          71,
+          71
+        ],
+        "xMax": 120,
+        "note": "9 green"
+      },
+      {
+        "kind": "start-tiles",
+        "page": 5,
+        "size": [
+          71,
+          71
+        ],
+        "xMin": 120,
+        "note": "15 grey"
+      },
+      {
+        "kind": "metamorphosis",
+        "page": 5,
+        "size": [
+          57,
+          57
+        ]
+      },
+      {
+        "kind": "turn-order-tiles",
+        "page": 5,
+        "size": [
+          163,
+          51
+        ]
+      },
+      {
+        "kind": "histoire-naturelle",
+        "page": 5,
+        "size": [
+          170,
+          37
+        ]
+      },
+      {
+        "kind": "character-boards",
+        "page": 5,
+        "size": [
+          213,
+          567
+        ]
+      },
+      {
+        "kind": "character-boards",
+        "page": 6,
+        "size": [
+          213,
+          567
+        ]
+      },
+      {
+        "kind": "garden-reward-tiles",
+        "page": 6,
+        "size": [
+          81,
+          129
+        ]
+      },
+      {
+        "kind": "garden-reward-tiles",
+        "page": 6,
+        "size": [
+          129,
+          81
+        ]
+      },
+      {
+        "kind": "pond-tiles",
+        "page": 6,
+        "size": [
+          56,
+          56
+        ],
+        "note": "9 blue with rewards"
+      },
+      {
+        "kind": "baret-destinations",
+        "page": 6,
+        "size": [
+          47,
+          47
+        ]
+      },
+      {
+        "kind": "baret-destinations",
+        "page": 6,
+        "size": [
+          45,
+          45
+        ]
+      },
+      {
+        "kind": "solo-supply",
+        "page": 6,
+        "size": [
+          101,
+          101
+        ]
+      },
+      {
+        "kind": "canvas",
+        "page": 7,
+        "size": [
+          47,
+          47
+        ]
+      },
+      {
+        "kind": "coins",
+        "size": [
+          57,
+          57
+        ],
+        "pages": [
+          3,
+          6,
+          7
+        ],
+        "dedupe": true,
+        "note": "45 x 1-coin"
+      },
+      {
+        "kind": "coins",
+        "size": [
+          69,
+          69
+        ],
+        "pages": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "dedupe": true,
+        "note": "2-coin"
+      },
+      {
+        "kind": "resources",
+        "size": [
+          56,
+          56
+        ],
+        "pages": [
+          3,
+          7
+        ],
+        "dedupe": true,
+        "note": "containers + tools"
+      }
+    ],
+    "missing": [
+      "flower tiles (48): not in the assets",
+      "Linné sample markers (9): not in the assets (wooden?)",
+      "wooden pieces (markers, ships, explorer, researcher, speech / turn order tokens, rudder): drawn in CSS"
+    ]
+  }
+}

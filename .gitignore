@@ -12,6 +12,8 @@
 __pycache__/
 # Python tools for rulebook / asset extraction (skills bga-plan-from-rulebook, bga-assets)
 /misc/tools/.venv/
+# generated page / sprite previews (misc/tools/render.py --preview, rulebook extraction): regenerate, don't commit
+/misc/previews/
 # personal Claude Code settings (.claude/settings.json is shared)
 /.claude/settings.local.json
 # Playwright: the session and results live outside the project (playwright.config.ts); these are a safety net
