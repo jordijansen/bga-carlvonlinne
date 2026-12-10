@@ -46,6 +46,31 @@ class SetupRules
         5 => Constants::SHAPE_L, 6 => Constants::SHAPE_L,
     ];
 
+    /** One-time reward spaces per map location (left of the sample tile), 0 = top. Estimated from the board (misc/slots.json). */
+    const int ONE_TIME_REWARD_SPACES = 4;
+
+    /** Library spaces a starting sample may be placed on (p.5 step 11). [VERIFY] estimate: the left column. */
+    const array STARTING_SAMPLE_SPACES = ['0,0', '0,1'];
+
+    /**
+     * Setup card arrows => blocked one-time reward spaces (p.7 I): "up" arrows block the top spaces, "down" arrows the bottom ones,
+     * one marker per arrow. @param array<string, array{top: int, bottom: int}> $arrows
+     * @return array<string, array<int, int>> location => {space => DUMMY_PLAYER_ID}
+     */
+    public static function blockedRewardSpaces(array $arrows): array
+    {
+        $result = [];
+        foreach ($arrows as $location => $count) {
+            for ($i = 0; $i < $count['top']; $i++) {
+                $result[$location][$i] = Constants::DUMMY_PLAYER_ID;
+            }
+            for ($i = 0; $i < $count['bottom']; $i++) {
+                $result[$location][self::ONE_TIME_REWARD_SPACES - 1 - $i] = Constants::DUMMY_PLAYER_ID;
+            }
+        }
+        return $result;
+    }
+
     /** Rudder wheel segments; the starting alignment is random (p.6). [VERIFY] segment count on the board art. */
     const int RUDDER_SEGMENTS = 6;
 

@@ -172,6 +172,8 @@ class Game extends Table
         $result['turnOrder'] = $this->globals->get(Constants::TURN_ORDER, []);
         $result['nextTurnOrder'] = $this->globals->get(Constants::NEXT_TURN_ORDER, []);
         $result['setupCard'] = $this->globals->get(Constants::SETUP_CARD, null);
+        $result['turnOrderSpaces'] = $this->globals->get(Constants::TURN_ORDER_SPACES, []);
+        $result['oneTimeRewards'] = $this->globals->get(Constants::ONE_TIME_REWARDS, []);
         $result['pieces'] = $this->globals->get(Constants::PIECES, []);
 
         return $result;

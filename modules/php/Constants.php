@@ -112,6 +112,12 @@ class Constants
     const string NEXT_TURN_ORDER = 'NEXT_TURN_ORDER';
     /** 2-3 players: the setup card used (typeArg 1-4), null otherwise. */
     const string SETUP_CARD = 'SETUP_CARD';
+    /** Player id => turn order space (0-3) of the markers above the current turn order tile. */
+    const string TURN_ORDER_SPACES = 'TURN_ORDER_SPACES';
+    /** Taken one-time reward spaces: map location name => {space: player id}. Setup card blocks use DUMMY_PLAYER_ID. */
+    const string ONE_TIME_REWARDS = 'ONE_TIME_REWARDS';
+    /** Owner of the setup card's markers / flowers (an unused colour, 2-3 players). */
+    const int DUMMY_PLAYER_ID = 0;
     /** Wooden pieces per player: {playerId: {explorer: map location name, researcher: "x,y", ships: {voyageCardId: space}}}. */
     const string PIECES = 'PIECES';
     /** The player whose turn it is (other players can act during it, e.g. after a ChangeActivePlayerAction). */

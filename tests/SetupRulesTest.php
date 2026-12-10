@@ -42,6 +42,20 @@ check('no setup card solo', SetupRules::usesSetupCard(1), false);
 check('4 players fill spaces 0-3', SetupRules::initialTurnOrderSpaces([11, 12, 13, 14]), [11 => 0, 12 => 1, 13 => 2, 14 => 3]);
 check('2 players: last player rightmost', SetupRules::initialTurnOrderSpaces([11, 12]), [11 => 2, 12 => 3]);
 
+// setup card arrows (p.7 I): Uppsala's two up arrows block the top two spaces
+check('two up arrows block the top two spaces', SetupRules::blockedRewardSpaces(['Uppsala' => ['top' => 2, 'bottom' => 0]]),
+    ['Uppsala' => [0 => Constants::DUMMY_PLAYER_ID, 1 => Constants::DUMMY_PLAYER_ID]]);
+check('a down arrow blocks the bottom space', SetupRules::blockedRewardSpaces(['Åre' => ['top' => 0, 'bottom' => 1]]),
+    ['Åre' => [3 => Constants::DUMMY_PLAYER_ID]]);
+foreach (ComponentData::setupCards() as $key => $card) {
+    $markers = array_sum(array_map(fn($c) => $c['top'] + $c['bottom'], $card['blocked']));
+    check("setup card $key: blocked spaces fit the locations", max(array_map(fn($c) => $c['top'] + $c['bottom'], $card['blocked'])) <= SetupRules::ONE_TIME_REWARD_SPACES, true);
+    check("setup card $key: at most 12 flowers of the dummy colour", count($card['flowers']) <= 12, true);
+    check("setup card $key: flowers on different garden spaces", count(array_unique(array_column($card['flowers'], 'space'))), count($card['flowers']));
+}
+check('8 setup card sides (4 cards x 2 / 3 players)', count(ComponentData::setupCards()), 8);
+check('5 turn order tiles with 4 spaces', array_map('count', ComponentData::turnOrderTiles()), [1 => 4, 2 => 4, 3 => 4, 4 => 4, 5 => 4]);
+
 // garden reward tiles: 2 per shape (p.6 step 11)
 check('2 garden reward tiles per shape', array_count_values(SetupRules::GARDEN_REWARD_SHAPES),
     [Constants::SHAPE_T => 2, Constants::SHAPE_SQUARE => 2, Constants::SHAPE_L => 2]);

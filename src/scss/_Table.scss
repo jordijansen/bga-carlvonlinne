@@ -16,21 +16,53 @@
   width: 100%;
 }
 
-#cvl-map-slots {
+// components placed on board / player board slots (misc/slots.json, % of the host sprite)
+.cvl-slot-host {
+  position: relative;
+}
+
+.cvl-slot {
   position: absolute;
-  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  .cvl-map-slot {
-    position: absolute;
-    width: 4.2%; // sample tile 145 pt on a 2665 pt wide board
-    aspect-ratio: 1;
-    transform: translateX(-10%);
-
-    .cvl-tile {
-      width: 100%;
-    }
+  > .cvl-sprite, > .cvl-tile, > .cvl-card {
+    width: 100% !important;
   }
 }
+
+// wooden pieces are not in the print assets: drawn in CSS in the player colour (setup card dummies: grey)
+.cvl-marker {
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50% 50% 35% 35%;
+  background: var(--player-color, #9e9e9e);
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  box-shadow: 1px 2px 2px rgba(0, 0, 0, 0.4);
+}
+
+.cvl-explorers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  width: 100%;
+
+  .cvl-explorer {
+    width: 40%;
+    border-radius: 50% 50% 20% 20%;
+  }
+}
+
+.cvl-researcher {
+  width: 60%;
+  border-radius: 50%;
+}
+
+.cvl-slot-garden .cvl-flower {
+  width: 80% !important;
+}
+
 
 .cvl-row {
   display: flex;

@@ -231,4 +231,515 @@ class ComponentData
         ];
     }
 
+    /** "<card>-<players>" => blocked one-time reward spaces {location: {top, bottom}} and flowers [{space, dark}]. [VERIFY] estimates. */
+    public static function setupCards(): array
+    {
+        return [
+            '1-2' => [
+                'blocked' => [
+                    'Borlänge' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Tärnaby' => [
+                        'top' => 1,
+                        'bottom' => 1,
+                    ],
+                    'Boden' => [
+                        'top' => 1,
+                        'bottom' => 1,
+                    ],
+                    'Gällivare' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Uppsala' => [
+                        'top' => 2,
+                        'bottom' => 0,
+                    ],
+                    'Åre' => [
+                        'top' => 1,
+                        'bottom' => 1,
+                    ],
+                ],
+                'flowers' => [[
+                        'space' => 1,
+                        'dark' => false,
+                    ], [
+                        'space' => 3,
+                        'dark' => false,
+                    ], [
+                        'space' => 5,
+                        'dark' => true,
+                    ], [
+                        'space' => 13,
+                        'dark' => true,
+                    ], [
+                        'space' => 16,
+                        'dark' => false,
+                    ], [
+                        'space' => 17,
+                        'dark' => true,
+                    ], [
+                        'space' => 19,
+                        'dark' => false,
+                    ], [
+                        'space' => 20,
+                        'dark' => false,
+                    ], [
+                        'space' => 22,
+                        'dark' => true,
+                    ], [
+                        'space' => 24,
+                        'dark' => true,
+                    ], [
+                        'space' => 33,
+                        'dark' => false,
+                    ], [
+                        'space' => 35,
+                        'dark' => true,
+                    ]],
+            ],
+            '2-2' => [
+                'blocked' => [
+                    'Borlänge' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Jokkmokk' => [
+                        'top' => 1,
+                        'bottom' => 1,
+                    ],
+                    'Umeå' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Tärnaby' => [
+                        'top' => 1,
+                        'bottom' => 1,
+                    ],
+                    'Boden' => [
+                        'top' => 1,
+                        'bottom' => 1,
+                    ],
+                    'Åre' => [
+                        'top' => 2,
+                        'bottom' => 0,
+                    ],
+                ],
+                'flowers' => [[
+                        'space' => 0,
+                        'dark' => true,
+                    ], [
+                        'space' => 3,
+                        'dark' => false,
+                    ], [
+                        'space' => 8,
+                        'dark' => true,
+                    ], [
+                        'space' => 11,
+                        'dark' => false,
+                    ], [
+                        'space' => 13,
+                        'dark' => true,
+                    ], [
+                        'space' => 16,
+                        'dark' => false,
+                    ], [
+                        'space' => 17,
+                        'dark' => true,
+                    ], [
+                        'space' => 19,
+                        'dark' => false,
+                    ], [
+                        'space' => 20,
+                        'dark' => false,
+                    ], [
+                        'space' => 23,
+                        'dark' => true,
+                    ], [
+                        'space' => 27,
+                        'dark' => false,
+                    ], [
+                        'space' => 30,
+                        'dark' => true,
+                    ]],
+            ],
+            '3-2' => [
+                'blocked' => [
+                    'Borlänge' => [
+                        'top' => 1,
+                        'bottom' => 1,
+                    ],
+                    'Jokkmokk' => [
+                        'top' => 1,
+                        'bottom' => 1,
+                    ],
+                    'Umeå' => [
+                        'top' => 2,
+                        'bottom' => 0,
+                    ],
+                    'Tärnaby' => [
+                        'top' => 1,
+                        'bottom' => 1,
+                    ],
+                    'Gällivare' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Uppsala' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                ],
+                'flowers' => [[
+                        'space' => 2,
+                        'dark' => true,
+                    ], [
+                        'space' => 4,
+                        'dark' => true,
+                    ], [
+                        'space' => 6,
+                        'dark' => true,
+                    ], [
+                        'space' => 7,
+                        'dark' => true,
+                    ], [
+                        'space' => 10,
+                        'dark' => false,
+                    ], [
+                        'space' => 12,
+                        'dark' => false,
+                    ], [
+                        'space' => 16,
+                        'dark' => false,
+                    ], [
+                        'space' => 19,
+                        'dark' => false,
+                    ], [
+                        'space' => 20,
+                        'dark' => false,
+                    ], [
+                        'space' => 27,
+                        'dark' => false,
+                    ], [
+                        'space' => 28,
+                        'dark' => true,
+                    ], [
+                        'space' => 33,
+                        'dark' => true,
+                    ]],
+            ],
+            '4-2' => [
+                'blocked' => [
+                    'Jokkmokk' => [
+                        'top' => 1,
+                        'bottom' => 1,
+                    ],
+                    'Umeå' => [
+                        'top' => 1,
+                        'bottom' => 1,
+                    ],
+                    'Boden' => [
+                        'top' => 1,
+                        'bottom' => 1,
+                    ],
+                    'Gällivare' => [
+                        'top' => 2,
+                        'bottom' => 0,
+                    ],
+                    'Uppsala' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Åre' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                ],
+                'flowers' => [[
+                        'space' => 3,
+                        'dark' => true,
+                    ], [
+                        'space' => 5,
+                        'dark' => true,
+                    ], [
+                        'space' => 7,
+                        'dark' => true,
+                    ], [
+                        'space' => 10,
+                        'dark' => false,
+                    ], [
+                        'space' => 12,
+                        'dark' => false,
+                    ], [
+                        'space' => 15,
+                        'dark' => true,
+                    ], [
+                        'space' => 17,
+                        'dark' => false,
+                    ], [
+                        'space' => 19,
+                        'dark' => false,
+                    ], [
+                        'space' => 20,
+                        'dark' => false,
+                    ], [
+                        'space' => 26,
+                        'dark' => false,
+                    ], [
+                        'space' => 28,
+                        'dark' => true,
+                    ], [
+                        'space' => 30,
+                        'dark' => true,
+                    ]],
+            ],
+            '1-3' => [
+                'blocked' => [
+                    'Borlänge' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Tärnaby' => [
+                        'top' => 0,
+                        'bottom' => 1,
+                    ],
+                    'Boden' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Gällivare' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Uppsala' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Åre' => [
+                        'top' => 0,
+                        'bottom' => 1,
+                    ],
+                ],
+                'flowers' => [[
+                        'space' => 14,
+                        'dark' => false,
+                    ], [
+                        'space' => 19,
+                        'dark' => true,
+                    ], [
+                        'space' => 22,
+                        'dark' => true,
+                    ], [
+                        'space' => 24,
+                        'dark' => false,
+                    ], [
+                        'space' => 27,
+                        'dark' => true,
+                    ], [
+                        'space' => 32,
+                        'dark' => false,
+                    ]],
+            ],
+            '2-3' => [
+                'blocked' => [
+                    'Jokkmokk' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Umeå' => [
+                        'top' => 0,
+                        'bottom' => 1,
+                    ],
+                    'Tärnaby' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Boden' => [
+                        'top' => 0,
+                        'bottom' => 1,
+                    ],
+                    'Uppsala' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Åre' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                ],
+                'flowers' => [[
+                        'space' => 5,
+                        'dark' => true,
+                    ], [
+                        'space' => 7,
+                        'dark' => true,
+                    ], [
+                        'space' => 8,
+                        'dark' => false,
+                    ], [
+                        'space' => 18,
+                        'dark' => false,
+                    ], [
+                        'space' => 26,
+                        'dark' => false,
+                    ], [
+                        'space' => 35,
+                        'dark' => true,
+                    ]],
+            ],
+            '3-3' => [
+                'blocked' => [
+                    'Borlänge' => [
+                        'top' => 0,
+                        'bottom' => 1,
+                    ],
+                    'Jokkmokk' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Umeå' => [
+                        'top' => 0,
+                        'bottom' => 1,
+                    ],
+                    'Tärnaby' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Gällivare' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Uppsala' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                ],
+                'flowers' => [[
+                        'space' => 0,
+                        'dark' => true,
+                    ], [
+                        'space' => 13,
+                        'dark' => false,
+                    ], [
+                        'space' => 17,
+                        'dark' => true,
+                    ], [
+                        'space' => 25,
+                        'dark' => false,
+                    ], [
+                        'space' => 27,
+                        'dark' => true,
+                    ], [
+                        'space' => 32,
+                        'dark' => false,
+                    ]],
+            ],
+            '4-3' => [
+                'blocked' => [
+                    'Borlänge' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Jokkmokk' => [
+                        'top' => 0,
+                        'bottom' => 1,
+                    ],
+                    'Umeå' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Boden' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Gällivare' => [
+                        'top' => 1,
+                        'bottom' => 0,
+                    ],
+                    'Åre' => [
+                        'top' => 0,
+                        'bottom' => 1,
+                    ],
+                ],
+                'flowers' => [[
+                        'space' => 2,
+                        'dark' => false,
+                    ], [
+                        'space' => 10,
+                        'dark' => true,
+                    ], [
+                        'space' => 12,
+                        'dark' => false,
+                    ], [
+                        'space' => 22,
+                        'dark' => true,
+                    ], [
+                        'space' => 26,
+                        'dark' => false,
+                    ], [
+                        'space' => 30,
+                        'dark' => true,
+                    ]],
+            ],
+        ];
+    }
+
+    /** typeArg => reward per marker space (0 = leftmost), null = none. [VERIFY] estimates. */
+    public static function turnOrderTiles(): array
+    {
+        return [
+            1 => [null, [
+                    'type' => 'coin',
+                    'amount' => 1,
+                ], [
+                    'type' => 'Voyage card',
+                    'amount' => 1,
+                ], [
+                    'type' => 'Sample – any',
+                    'amount' => 1,
+                ]],
+            2 => [null, [
+                    'type' => 'coin',
+                    'amount' => 1,
+                ], [
+                    'type' => 'Green track lecture (Binomial nomenclature',
+                    'amount' => 1,
+                ], [
+                    'type' => 'Voyage card',
+                    'amount' => 1,
+                ]],
+            3 => [null, [
+                    'type' => 'coin',
+                    'amount' => 1,
+                ], [
+                    'type' => 'Immediately buy any visited location\'s sample tile',
+                    'amount' => 1,
+                ], [
+                    'type' => 'Sample – any',
+                    'amount' => 1,
+                ]],
+            4 => [null, [
+                    'type' => 'coin',
+                    'amount' => 1,
+                ], [
+                    'type' => 'Gain point(s)',
+                    'amount' => 1,
+                ], [
+                    'type' => 'Voyage card',
+                    'amount' => 1,
+                ]],
+            5 => [null, [
+                    'type' => 'coin',
+                    'amount' => 1,
+                ], [
+                    'type' => 'Voyage card',
+                    'amount' => 1,
+                ], [
+                    'type' => 'Sample – any',
+                    'amount' => 1,
+                ]],
+        ];
+    }
 }

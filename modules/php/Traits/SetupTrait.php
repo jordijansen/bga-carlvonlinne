@@ -47,6 +47,7 @@ trait SetupTrait
         $playerIds = $this->getPlayerIds();
         $this->setupComponents($playerIds);
         $this->setupPlayers($playerIds);
+        $this->setupTurnOrderRewards();
 
         $this->playerStats->init(['turns'], 0);
 
@@ -140,12 +141,48 @@ trait SetupTrait
 
         $this->round->initDb(1);
 
-        // 22. turn order: random first player (BGA's seat order); markers right-aligned on the top turn order tile.
-        // TODO P1 icon data: gain the benefit of each space, then discard the top tile.
-        // 2-3 players: random setup card. TODO P1 icon data: block the location rewards / place the flowers it shows.
+        // 22. turn order: random first player (BGA's seat order); markers right-aligned on the top turn order tile
         $this->globals->set(Constants::TURN_ORDER, $playerIds);
         $this->globals->set(Constants::NEXT_TURN_ORDER, []);
-        $this->globals->set(Constants::SETUP_CARD, SetupRules::usesSetupCard(count($playerIds)) ? bga_rand(1, 4) : null);
+        $this->globals->set(Constants::TURN_ORDER_SPACES, SetupRules::initialTurnOrderSpaces($playerIds));
+
+        // 2-3 players: random setup card (side = player count): dummy markers block one-time rewards, dummy flowers in the garden
+        $blocked = [];
+        $card = null;
+        if (SetupRules::usesSetupCard(count($playerIds))) {
+            $card = bga_rand(1, 4);
+            $setup = ComponentData::setupCards()[$card . '-' . count($playerIds)] ?? ['blocked' => [], 'flowers' => []];
+            $blocked = SetupRules::blockedRewardSpaces($setup['blocked']);
+            $flowers = SetupRules::flowerTypeArgs();
+            shuffle($flowers);
+            foreach ($setup['flowers'] as $i => $flower) {
+                $this->tiles->createItems([['location' => Constants::LOCATION_GARDEN, 'locationArg' => (string)$flower['space'],
+                    'type' => Constants::TILE_FLOWER, 'typeArg' => $flowers[$i], 'owner' => Constants::DUMMY_PLAYER_ID, 'side' => $flower['dark'] ? 1 : 0]]);
+            }
+        }
+        $this->globals->set(Constants::SETUP_CARD, $card);
+        $this->globals->set(Constants::ONE_TIME_REWARDS, $blocked);
+    }
+
+    /**
+     * 22. After all players placed their turn order marker: gain the space's benefit, then discard the top tile.
+     * Coins are gained now; rewards that need a choice (voyage card, sample, lecture) are queued in P2.
+     */
+    private function setupTurnOrderRewards(): void
+    {
+        $top = $this->tiles->getItemOnTop(Constants::LOCATION_TURN_ORDER_STACK);
+        if ($top === null) {
+            return;
+        }
+        $rewards = ComponentData::turnOrderTiles()[$top->typeArg] ?? [];
+        foreach ($this->globals->get(Constants::TURN_ORDER_SPACES, []) as $playerId => $space) {
+            $reward = $rewards[$space] ?? null;
+            if (($reward['type'] ?? null) === 'coin') {
+                $this->playerCounters[Constants::COUNTER_COINS]->inc((int)$playerId, (int)$reward['amount'], null);
+            }
+            // TODO P2: other turn order rewards (choices) as actions at the start of the game
+        }
+        $this->tiles->moveItem($top, Constants::LOCATION_BOX);
     }
 
     /** Player setup, rulebook p.5 (step numbers in the comments). */
@@ -179,11 +216,13 @@ trait SetupTrait
                     'type' => Constants::TILE_BASIC_LENS, 'typeArg' => $lens, 'owner' => $playerId]]);
             }
             // 10-11. random starting book + matching starting sample in the library.
-            // TODO P1 icon data: the player chooses one of the marked library spaces; until then the first one.
+            // The player may choose one of the marked library spaces (estimate: left column, misc/icon-estimates.json);
+            // TODO P2: the choice as a first action. Until then the first marked space.
             $book = $startingBooks[$i];
             $this->cards->moveItem($this->getComponent($this->cards, Constants::CARD_BOOK, $book), [Constants::LOCATION_UNWRITTEN_BOOKS, $pid]);
             $sample = SetupRules::startingSampleForBook($book);
-            $this->tiles->moveItem($this->getComponent($this->tiles, Constants::TILE_STARTING_SAMPLE, $sample), [Constants::LOCATION_LIBRARY, $pid, '0,1']);
+            $this->tiles->moveItem($this->getComponent($this->tiles, Constants::TILE_STARTING_SAMPLE, $sample),
+                [Constants::LOCATION_LIBRARY, $pid, SetupRules::STARTING_SAMPLE_SPACES[0]]);
             // 12-14. random starting voyage card, a ship on its harbour
             $voyage = $this->getComponent($this->cards, Constants::CARD_VOYAGE, $startingVoyages[$i]);
             $this->cards->moveItem($voyage, [Constants::LOCATION_VOYAGES, $pid]);

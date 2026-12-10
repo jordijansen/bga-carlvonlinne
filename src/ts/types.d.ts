@@ -71,6 +71,10 @@ interface CarlVonLinneGamedatas extends Gamedatas<CarlVonLinnePlayer> {
     nextTurnOrder: Record<string, number>;
     /** 2-3 players: setup card typeArg. */
     setupCard: number | null;
+    /** Player id => marker space (0-3) above the current turn order tile. */
+    turnOrderSpaces: Record<string, number>;
+    /** Taken one-time reward spaces: location name => {space => player id}; 0 = setup card dummy marker. */
+    oneTimeRewards: Record<string, Record<string, number>>;
     pieces: Record<string, PlayerPieces>;
 }
 
