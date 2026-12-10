@@ -11,7 +11,7 @@ From the report (BGA bug page / the user): table id, move number, what the playe
 
 | Kind | Look at |
 |---|---|
-| **Rules**: the game does something else than the rules | `misc/rulebook.md` (+ raw text / page images), `CLAUDE.md` rules decisions. If the rules decision was deliberate, it's not a bug: reply explaining it (or ask the user whether to change the decision). |
+| **Rules**: the game does something else than the rules | `misc/rulebook.md` (+ raw text / page images), `misc/SpecialRulings.md`, `CLAUDE.md` rules decisions. If the behaviour follows a ruling, it's not a bug: reply explaining it with the ruling's source (or ask the user whether to change the ruling; a Publisher / BGG source in the report can upgrade it). A new rules question → new ruling in `misc/SpecialRulings.md`. |
 | **Crash**: error message, game stuck, "Unexpected error" | the PHP exception (step 2) |
 | **Undo / reload / zombie**: state differs after undo, reload or a player leaving | the Commands' `undo()`, `getAllDatas`, `zombie()` |
 | **UI**: wrong display, can't select, layout | the client (`src/ts`, `src/scss`), the notification handlers |
@@ -46,6 +46,7 @@ If the bug is in engine / generic code (Actions, Commands, engine states, `UndoG
 
 ## 6. Ship and reply
 
+- Commit the fix with its regression test as one commit, subject `Fix <what> (#<bug id>)`.
 - `npm run deploy`; verify on Studio (`npm run studio:run` for engine changes).
 - Releasing to alpha / beta / production is done by the user from the manage game page (build a new version, deploy it): tell them it's ready.
 - Draft the reply to the reporter (short, friendly, in the reporter's terms): what was wrong, that it's fixed in the next version, and for not-a-bug reports the rule (with the rulebook page). The user posts it.
