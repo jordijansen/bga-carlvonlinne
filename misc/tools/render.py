@@ -116,16 +116,21 @@ def cluster(images):
 
 
 def build_sheet(name, images, cols=None):
+    """Grid of equal cells. Images smaller than the cell are centred with transparent padding (never stretched)."""
     w = max(i.width for i in images)
     h = max(i.height for i in images)
     cols = cols or min(len(images), max(1, int(round((len(images) * h / w) ** 0.5 * 1.2))))
     rows = -(-len(images) // cols)
     sheet = Image.new('RGBA', (cols * w, rows * h), (0, 0, 0, 0))
     for i, img in enumerate(images):
-        if img.size != (w, h):
-            img = img.resize((w, h), Image.LANCZOS)
-        sheet.paste(img, ((i % cols) * w, (i // cols) * h))
+        img = img.convert('RGBA')
+        sheet.paste(img, ((i % cols) * w + (w - img.width) // 2, (i // cols) * h + (h - img.height) // 2), img)
     return sheet, {'cols': cols, 'rows': rows, 'sprite': [w, h], 'count': len(images)}
+
+
+def repeats_front(back, fronts):
+    """A back that shows the same art as a front (double-sided print), also when mirrored."""
+    return any(same_art(back, f) or same_art(back.transpose(Image.FLIP_LEFT_RIGHT), f) for f in fronts)
 
 
 def save_webp(name, sheet, quality=82):
@@ -182,8 +187,10 @@ def build_cards(name, spec, index):
     front = pymupdf.open(ASSETS / spec['front'])
     back = pymupdf.open(ASSETS / spec['back'])
     scale = spec['scale']
-    fronts = [render_clip(p, p.trimbox, scale) for p in front]
-    backs_all = [render_clip(p, p.trimbox, scale) for p in back]
+    # optional page range [first, last] (1-based): several sheets from one PDF (e.g. starting / regular voyage cards)
+    first, last = spec.get('pages', [1, len(front)])
+    fronts = [render_clip(front[i], front[i].trimbox, scale) for i in range(first - 1, last)]
+    backs_all = [render_clip(back[i], back[i].trimbox, scale) for i in range(first - 1, min(last, len(back)))]
     mode = spec['backPages']
     if mode == 'all':
         backs, back_of = backs_all, list(range(len(backs_all)))
@@ -199,18 +206,35 @@ def build_cards(name, spec, index):
                     back_of[m] = gi
     sheet, meta = build_sheet(name, fronts + backs, spec.get('cols'))
     meta.update({'file': f'img/{name}.webp', 'fronts': len(fronts), 'backs': len(backs), 'backOf': back_of,
-                 'sources': {'front': spec['front'], 'back': spec['back']}})
+                 'firstPage': first, 'sources': {'front': spec['front'], 'back': spec['back'], 'pages': [first, last]}})
     index[name] = meta
     return sheet
 
 
 def build_board(name, spec, index):
+    """One board page. Optional `crop` (px at render scale, all sides) and `sections` (split points in % of the
+    uncropped trim width): each section becomes its own sheet; `section` in the index = its box in % of the trim,
+    so slot positions measured on the whole board can be converted (gen-sprite-code.py)."""
     doc = pymupdf.open(ASSETS / spec['file'])
-    imgs = [render_clip(doc[p - 1], doc[p - 1].trimbox, spec['scale']) for p in spec['pages'][:1]]
-    sheet, meta = build_sheet(name, imgs, 1)
-    meta.update({'file': f'img/{name}.webp', 'sources': [f"{spec['file']}#{p}" for p in spec['pages'][:1]]})
-    index[name] = meta
-    return sheet
+    page = doc[spec['pages'][0] - 1]
+    img = render_clip(page, page.trimbox, spec['scale'])
+    W, H = img.size
+    crop = spec.get('crop', 0)
+    img = img.crop((crop, crop, W - crop, H - crop))
+    sections = spec.get('sections') or [{'name': name}]
+    sheets = {}
+    x0 = crop
+    for i, sec in enumerate(sections):
+        x1 = round(sec['x1'] / 100 * W) if 'x1' in sec else W - crop
+        part = img.crop((x0 - crop, 0, x1 - crop, img.height))
+        sheet, meta = build_sheet(sec['name'], [part], 1)
+        meta.update({'file': f"img/{sec['name']}.webp", 'sources': [f"{spec['file']}#{spec['pages'][0]}"],
+                     'section': [round(x0 / W * 100, 3), round(crop / H * 100, 3), round((x1 - x0) / W * 100, 3), round((H - 2 * crop) / H * 100, 3)],
+                     'sectionOf': name})
+        index[sec['name']] = meta
+        sheets[sec['name']] = sheet
+        x0 = x1
+    return sheets
 
 
 def classify(rule, page_no, cuts):
@@ -262,7 +286,8 @@ def build_punchboard(index, only):
             cuts = diecut_paths(geo_front[page_no - 1])
             for i, r, d in classify(rule, page_no, cuts):
                 names = remove_english_names(clean, page_no, r) if kind in pb['removeEnglishNames'] else []
-                pieces.setdefault(kind, []).append({'page': page_no, 'cut': i, 'rect': r, 'drawing': d, 'names': names, 'dedupe': rule.get('dedupe', False)})
+                pieces.setdefault(kind, []).append({'page': page_no, 'cut': i, 'rect': r, 'drawing': d, 'names': names,
+                                                    'dedupe': rule.get('dedupe', False), 'rotate': rule.get('rotate', 0)})
     for p in clean:
         p.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_NONE)
     sheets = {}
@@ -270,33 +295,57 @@ def build_punchboard(index, only):
         name = f'cvl-{kind}'
         if only and name not in only:
             continue
+        # kind options (sheets.json punchboard.kindOptions): keep / exclude fronts (indexes in punchboard order),
+        # dedupe identical fronts, backs: all (default) | one (a single shared back) | none
+        opts = pb.get('kindOptions', {}).get(kind, {})
+        if 'keep' in opts:
+            items = [it for i, it in enumerate(items) if i in opts['keep']]
+        if 'exclude' in opts:
+            items = [it for i, it in enumerate(items) if i not in opts['exclude']]
         fronts, backs = [], []
         for it in items:
             src = clean if it['names'] else front
-            fronts.append(cut_image(src[it['page'] - 1], it['rect'], it['drawing'], scale))
+            img = cut_image(src[it['page'] - 1], it['rect'], it['drawing'], scale)
             m = mirror_match(it['rect'], geo_front[it['page'] - 1], diecut_paths(geo_back[it['page'] - 1]), geo_back[it['page'] - 1])
-            backs.append(cut_image(back[it['page'] - 1], m[0], m[1], scale) if m else None)
-        if items[0]['dedupe']:
+            bimg = cut_image(back[it['page'] - 1], m[0], m[1], scale) if m else None
+            if it['rotate']:  # printed rotated: turn upright (the mirrored back turns the other way)
+                img = img.rotate(it['rotate'], expand=True, resample=Image.BICUBIC)
+                bimg = bimg.rotate(-it['rotate'], expand=True, resample=Image.BICUBIC) if bimg else None
+            fronts.append(img)
+            backs.append(bimg)
+        meta_extra = {}
+        if items[0]['dedupe'] or opts.get('dedupe'):
             groups = cluster(fronts)
             fronts = [g[0] for g in groups]
-            counts = [len(g[1]) for g in groups]
-            backs_unique = [backs[g[1][0]] for g in groups]
-            back_groups = cluster([b for b in backs_unique if b is not None])
-            back_imgs = [g[0] for g in back_groups]
-            back_of = []
-            for b in backs_unique:
-                back_of.append(next((gi for gi, g in enumerate(back_groups) if b is not None and same_art(g[0], b)), None))
-            meta_extra = {'copies': counts}
+            backs = [backs[g[1][0]] for g in groups]
+            meta_extra = {'copies': [len(g[1]) for g in groups], 'members': [g[1] for g in groups]}
+        if 'keepAfterDedupe' in opts:  # e.g. coins: only the first (1-coin) design
+            keep = opts['keepAfterDedupe']
+            fronts = [f for i, f in enumerate(fronts) if i in keep]
+            backs = [b for i, b in enumerate(backs) if i in keep]
+            for k in ('copies', 'members'):
+                if k in meta_extra:
+                    meta_extra[k] = [v for i, v in enumerate(meta_extra[k]) if i in keep]
+        back_mode = opts.get('backs', 'all')
+        if opts.get('dropBacksRepeatingFront', True):
+            backs = [None if b is not None and repeats_front(b, fronts) else b for b in backs]
+        present = [b for b in backs if b is not None]
+        if back_mode == 'none' or not present:
+            back_imgs, back_of = [], [None] * len(fronts)
+        elif back_mode == 'one':
+            back_imgs, back_of = [present[0]], [0] * len(fronts)
         else:
-            present = [b for b in backs if b is not None]
             back_groups = cluster(present)
             back_imgs = [g[0] for g in back_groups]
             back_of = [next((gi for gi, g in enumerate(back_groups) if b is not None and same_art(g[0], b)), None) for b in backs]
-            meta_extra = {}
-        # backs identical to their front (single-sided print) are dropped
-        sheet, meta = build_sheet(name, fronts + back_imgs)
+        if opts.get('label'):  # icon label per front (e.g. which action a lens shows), matched against the rulebook legend
+            from icons import IconMatcher
+            matcher = IconMatcher()
+            firsts = [items[m[0]] for m in meta_extra['members']] if 'members' in meta_extra else items
+            meta_extra['labels'] = [list(matcher.match(geo_front[it['page'] - 1], it['rect'])) for it in firsts]
+        sheet, meta = build_sheet(name, fronts + back_imgs, opts.get('cols'))
         meta.update({'file': f'img/{name}.webp', 'fronts': len(fronts), 'backs': len(back_imgs), 'backOf': back_of,
-                     'sources': [f"front#{it['page']}/{it['cut']}" for it in items] if not items[0]['dedupe'] else 'deduplicated', **meta_extra})
+                     'sources': [f"front#{it['page']}/{it['cut']}" for it in items] if 'members' not in meta_extra else 'deduplicated', **meta_extra})
         if any(it['names'] for it in items):
             meta['names'] = [it['names'] for it in items]
         index[name] = meta
@@ -357,9 +406,16 @@ def build_rulebook_pieces(index, only):
                 continue
             crop = a[sl].copy()
             crop[..., 3] = np.where(mask, crop[..., 3], 0)  # only this piece (neighbours may overlap the box)
-            colour = colour_of(crop[mask][:, :3])
-            if colour and colour not in found:
-                found[colour] = Image.fromarray(crop, 'RGBA')
+            parts = [crop]
+            if kcfg.get('splitHalves'):  # two touching tokens printed as one shape: split down the middle
+                mid = crop.shape[1] // 2
+                parts = [crop[:, :mid], crop[:, mid:]]
+            for part in parts:
+                ys, xs = np.nonzero(part[..., 3] > 40)
+                part = part[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+                colour = colour_of(part[part[..., 3] > 40][:, :3])
+                if colour and colour not in found:
+                    found[colour] = Image.fromarray(np.ascontiguousarray(part), 'RGBA')
         src = kcfg.get('recolourFrom')
         derived = []
         for colour in colours:
@@ -405,8 +461,11 @@ def main():
         if not only or name in only:
             sheets[name] = build_cards(name, spec, index)
     for name, spec in CFG['boards'].items():
-        if not only or name in only:
-            sheets[name] = build_board(name, spec, index)
+        parts = [s['name'] for s in spec.get('sections', [])] or [name]
+        if not only or name in only or any(p in only for p in parts):
+            for old in [k for k, v in index.items() if v.get('sectionOf') == name or k == name]:
+                index.pop(old)  # a sectioned board replaces its old whole-board sheet
+            sheets.update(build_board(name, spec, index))
     sheets.update(build_punchboard(index, only))
     sheets.update(build_rulebook_pieces(index, only))
     for name, sheet in sheets.items():

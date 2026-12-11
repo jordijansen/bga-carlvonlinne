@@ -13,13 +13,15 @@ type Box = [number, number, number, number];
 export const PLAYER_COLOURS = ['eba30d', 'e62a28', '23b5cc', '6a2381'];
 /** Colour of the setup card's dummy markers / flowers (2-3 players): an unused grey. */
 const DUMMY_COLOUR = '9e9e9e';
+/** The board is cropped (score track removed) and split in 3 sheets, left to right; each is a slot host with the same id. */
+const BOARD_SECTIONS = ['cvl-board-map', 'cvl-board-garden', 'cvl-board-rest'];
 
 export class Table {
     constructor(private game: Game) {
         document.getElementById('cvl-game')!.insertAdjacentHTML('beforeend', `
             <div id="cvl-table">
                 <div id="cvl-board-area">
-                    <div id="cvl-board" class="cvl-sprite cvl-slot-host" data-sheet="cvl-board" data-index="0"></div>
+                    ${BOARD_SECTIONS.map(s => `<div id="${s}" class="cvl-board-section cvl-sprite cvl-slot-host" data-sheet="${s}" data-index="0"></div>`).join('')}
                 </div>
                 <div id="cvl-displays"></div>
                 <div id="cvl-player-areas"></div>
@@ -77,15 +79,24 @@ export class Table {
         return slot;
     }
 
+    /** Board slots carry the section (sheet) they are in; positions are % of that section. */
+    private sectionOf(slot: { section?: string }) {
+        return document.getElementById(slot.section ?? BOARD_SECTIONS[0])!;
+    }
+
+    /** Place on the board: the slot's section is the host. */
+    private onBoard(slot: any, box: Box, content: HTMLElement | null, classes: string) {
+        return this.place(this.sectionOf(slot), box, content, classes);
+    }
+
     /** Fill a group's slots (by index) with items, or show the items in a labelled row if the group has no positions. */
     private board<T>(group: string, label: string, items: T[], render: (item: T) => HTMLElement, slotOf: (item: T, i: number) => number = (_, i) => i, deck?: string) {
         const slots = this.slots('cvl-board', group);
-        const host = document.getElementById('cvl-board')!;
         if (slots) {
             items.forEach((item, i) => {
                 const slot = slots[slotOf(item, i)];
                 if (slot) {
-                    this.place(host, slot.box, render(item), `cvl-slot-${group}`);
+                    this.onBoard(slot, slot.box, render(item), `cvl-slot-${group}`);
                 }
             });
         } else {
@@ -127,16 +138,15 @@ export class Table {
         // scoring tiles: golden side at the end of each university track, red side on the achievement bar
         const tracks = this.slots('cvl-board', 'universityTracks');
         const achievements = this.slots('cvl-board', 'achievements');
-        const host = document.getElementById('cvl-board')!;
         for (const tile of this.tilesIn('university')) {
-            const box = tracks?.[arg(tile)]?.scoringTile;
-            box ? this.place(host, box, t(tile), 'cvl-slot-scoring') : null;
+            const slot = tracks?.[arg(tile)];
+            slot?.scoringTile && this.onBoard(slot, slot.scoringTile, t(tile), 'cvl-slot-scoring');
         }
         for (const tile of this.tilesIn('achievement')) {
-            const div = t(tile);
-            div.dataset.index = `${Number(div.dataset.index) + 7}`; // [VERIFY] red side = back sprite of the scoring tile
-            const box = achievements?.[arg(tile)]?.tile;
-            box ? this.place(host, box, div, 'cvl-slot-achievement') : null;
+            // red side = the scoring tile's back in cvl-scoring-tiles [VERIFY]
+            const div = sprite('cvl-scoring-tiles', tile.typeArg - 1, {back: true, id: `cvl-tile-${tile.id}`, classes: 'cvl-tile cvl-tile-Scoring'});
+            const slot = achievements?.[arg(tile)];
+            slot?.tile && this.onBoard(slot, slot.tile, div, 'cvl-slot-achievement');
         }
 
         // garden flowers (setup card dummies at 2-3 players; players' flowers later)
@@ -147,7 +157,8 @@ export class Table {
             if (!tile.owner) {
                 div.classList.add('cvl-dummy');
             }
-            garden?.[arg(tile)] && this.place(host, garden[arg(tile)].box, div, 'cvl-slot-garden');
+            const slot = garden?.[arg(tile)];
+            slot && this.onBoard(slot, slot.box, div, 'cvl-slot-garden');
         }
 
         // one-time reward spaces taken (setup card markers)
@@ -155,51 +166,45 @@ export class Table {
         for (const [location, spaces] of Object.entries(this.data.oneTimeRewards ?? {})) {
             for (const [space, playerId] of Object.entries(spaces)) {
                 const slot = rewardSlots.find(s => s.location === location && `${s.space}` === space);
-                slot && this.place(host, slot.box, this.marker(playerId), 'cvl-slot-marker');
+                slot && this.onBoard(slot, slot.box, this.marker(playerId), 'cvl-slot-marker');
             }
         }
 
         // turn order: markers on the spaces above the top tile
         const toSlots = this.slots('cvl-board', 'turnOrderSpaces') ?? [];
         for (const [playerId, space] of Object.entries(this.data.turnOrderSpaces ?? {})) {
-            toSlots[space] && this.place(host, toSlots[space].box, this.marker(Number(playerId)), 'cvl-slot-marker');
+            const slot = toSlots[space];
+            slot && this.onBoard(slot, slot.box, this.marker(Number(playerId)), 'cvl-slot-marker');
         }
         const toTile = this.slots('cvl-board', 'turnOrderTile')?.[0];
         if (toTile && this.data.decks['turnOrderStack'] > 0) {
-            this.place(host, toTile.box, sprite('cvl-turn-order-tiles', 0, {back: true}), 'cvl-slot-turn-order');
+            this.onBoard(toTile, toTile.box, sprite('cvl-turn-order-tiles', 0, {back: true}), 'cvl-slot-turn-order');
         }
 
-        // explorers in Lund: next to the map's start (rightmost location); [VERIFY] Lund position
-        const explorers = document.createElement('div');
-        explorers.classList.add('cvl-explorers');
-        for (const playerId of this.data.turnOrder) {
-            explorers.appendChild(this.piece(Number(playerId), 'explorer'));
+        // explorers in Lund (start location); [VERIFY] Lund position (slot group `lund`)
+        const lund = this.slots('cvl-board', 'lund')?.[0];
+        if (lund) {
+            const explorers = document.createElement('div');
+            explorers.classList.add('cvl-explorers');
+            for (const playerId of this.data.turnOrder) {
+                explorers.appendChild(this.piece(Number(playerId), 'explorer'));
+            }
+            this.onBoard(lund, lund.box, explorers, 'cvl-slot-lund');
         }
-        this.place(host, [36.5, 52, 3, 6], explorers, 'cvl-slot-lund');
 
-        // score tokens on the points track (score 0 at the start)
-        const scoreSlots = this.slots('cvl-board', 'scoreTrack') ?? [];
-        const byScore: Record<number, number[]> = {};
-        for (const playerId of this.data.turnOrder) {
-            const score = Number(this.data.players[playerId]?.score ?? 0) % 100;
-            (byScore[score] ??= []).push(Number(playerId));
-        }
-        for (const [score, players] of Object.entries(byScore)) {
-            const slot = scoreSlots.find(s => s.id === Number(score));
-            slot && this.stack(host, slot.box, players.map(p => this.piece(p, 'score')), 'cvl-slot-score');
-        }
+        // The score track is cropped from the board art: scores are shown in the player panels (BGA score counter).
 
         // speech tokens on the university tracks (lecture_<track> = space index, 0 = leftmost)
         const trackNames = ['green', 'orange', 'purple'];
-        (this.slots('cvl-board', 'universityTracks') ?? []).forEach((track, t) => {
+        (tracks ?? []).forEach((track, i) => {
             const bySpace: Record<number, number[]> = {};
             for (const playerId of this.data.turnOrder) {
-                const pos = Number(this.data.players[playerId]?.[`lecture_${trackNames[t]}`] ?? 0);
+                const pos = Number(this.data.players[playerId]?.[`lecture_${trackNames[i]}`] ?? 0);
                 (bySpace[pos] ??= []).push(Number(playerId));
             }
             for (const [pos, players] of Object.entries(bySpace)) {
                 const box = track.spaces?.[Number(pos)];
-                box && this.stack(host, box, players.map(p => this.piece(p, 'speech')), 'cvl-slot-speech');
+                box && this.stack(this.sectionOf(track), box, players.map(p => this.piece(p, 'speech')), 'cvl-slot-speech');
             }
         });
 

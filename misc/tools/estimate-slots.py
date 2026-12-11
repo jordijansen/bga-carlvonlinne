@@ -145,6 +145,8 @@ def board():
                                  'box': box(t, (s['bbox'][0] + s['bbox'][2]) / 2 - LETTER_PT[0] / 2, t.y0 + H * 0.78, *LETTER_PT)}
                                 for i, s in enumerate(arches[:3])],
                                f'{len(arches[:3])} arch rewards read from the text (bottom right); cards assumed centred below them.')
+    g['lund'] = group('lund', 'low', [{'id': 0, 'box': [36.5, 52.0, 3.0, 6.0]}],
+                      'NOT FOUND: explorers start in Lund (rightmost map location); placeholder.')
     g['exoticDisplay'] = group('exoticDisplay', 'low', [{'id': i, 'box': [2.5 + i * 0, 0, 0, 0]} for i in range(4)],
                                'NOT FOUND: stack + 3 tiles, top-left corner. Please mark them.')
 

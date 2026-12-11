@@ -24,7 +24,12 @@
       "back": "Linne - Students - 15 Back.pdf",
       "backPages": "unique",
       "scale": 1.5,
-      "cols": 8
+      "cols": 7,
+      "pages": [
+        1,
+        20
+      ],
+      "_note": "regular voyage cards (typeArg 1-20)"
     },
     "cvl-solo-cards": {
       "front": "Linne - solo cards v6.pdf",
@@ -39,6 +44,18 @@
       "backPages": "all",
       "scale": 1.2,
       "cols": 4
+    },
+    "cvl-starting-voyages": {
+      "front": "Linne - Students - 16 Front.pdf",
+      "back": "Linne - Students - 15 Back.pdf",
+      "backPages": "unique",
+      "scale": 1.5,
+      "cols": 5,
+      "pages": [
+        21,
+        24
+      ],
+      "_note": "starting voyage cards, marked S (typeArg 21-24)"
     }
   },
   "boards": {
@@ -47,7 +64,25 @@
       "pages": [
         1
       ],
-      "scale": 1.4
+      "scale": 1.4,
+      "crop": 92,
+      "sections": [
+        {
+          "name": "cvl-board-map",
+          "x1": 38.1,
+          "_note": "map (artwork ends at 38.05 %)"
+        },
+        {
+          "name": "cvl-board-garden",
+          "x1": 63.3,
+          "_note": "garden, ponds, garden rewards, turn order, lens display (plain gap at 63.3 %)"
+        },
+        {
+          "name": "cvl-board-rest",
+          "_note": "university tracks, achievements, letter display"
+        }
+      ],
+      "_note": "crop 92 px (at scale 1.4) from all sides removes the score track; split points in % of the uncropped trim width"
     },
     "cvl-player-board-a": {
       "file": "Linne - Player board V23 - A.pdf",
@@ -83,17 +118,88 @@
     "page": 3,
     "backgroundXref": 1266,
     "scale": 4,
-    "colours": {"yellow": "eba30d", "red": "e62a28", "blue": "23b5cc", "purple": "6a2381"},
-    "kinds": {
-      "speech": {"clip": [60, 280, 150, 365]},
-      "turn-order": {"clip": [165, 278, 255, 365], "recolourFrom": "red"},
-      "marker": {"clip": [275, 290, 350, 362]},
-      "score": {"clip": [362, 276, 452, 366]},
-      "ship": {"clip": [478, 274, 575, 376]},
-      "explorer": {"clip": [70, 424, 256, 490]},
-      "researcher": {"clip": [280, 425, 408, 487]}
+    "colours": {
+      "yellow": "eba30d",
+      "red": "e62a28",
+      "blue": "23b5cc",
+      "purple": "6a2381"
     },
-    "flowers": {"clip": [428, 438, 585, 476], "splitX": [428, 467, 506, 545, 585], "note": "4 touching tiles as printed on p.3, one colour only. Guess from brightness: 0 and 2 = light side, 1 and 3 = dark (cultivated) side; the client uses 0 (light) / 1 (dark) with the bloom count as a badge and the player colour as a ring. [VERIFY] which tile is which bloom count / side, and whether flower tiles differ per player colour"}
+    "kinds": {
+      "speech": {
+        "clip": [
+          60,
+          280,
+          150,
+          365
+        ]
+      },
+      "turn-order": {
+        "clip": [
+          165,
+          278,
+          255,
+          365
+        ],
+        "_note": "printed as two touching tokens per shape (yellow+red, blue+purple): split in half, one token per colour",
+        "splitHalves": true
+      },
+      "marker": {
+        "clip": [
+          275,
+          290,
+          350,
+          362
+        ]
+      },
+      "score": {
+        "clip": [
+          362,
+          276,
+          452,
+          366
+        ]
+      },
+      "ship": {
+        "clip": [
+          478,
+          274,
+          575,
+          376
+        ]
+      },
+      "explorer": {
+        "clip": [
+          70,
+          424,
+          256,
+          490
+        ]
+      },
+      "researcher": {
+        "clip": [
+          280,
+          425,
+          408,
+          487
+        ]
+      }
+    },
+    "flowers": {
+      "clip": [
+        428,
+        438,
+        585,
+        476
+      ],
+      "splitX": [
+        428,
+        467,
+        506,
+        545,
+        585
+      ],
+      "note": "4 touching tiles as printed on p.3, one colour only. Guess from brightness: 0 and 2 = light side, 1 and 3 = dark (cultivated) side; the client uses 0 (light) / 1 (dark) with the bloom count as a badge and the player colour as a ring. [VERIFY] which tile is which bloom count / side, and whether flower tiles differ per player colour"
+    }
   },
   "punchboard": {
     "front": "Carl Linne - Punchboard - v5 front.pdf",
@@ -209,15 +315,6 @@
         "note": "27 = 25 + 2 spares"
       },
       {
-        "kind": "unknown-56",
-        "page": 4,
-        "size": [
-          56,
-          56
-        ],
-        "note": "3 tokens, verify (spares?)"
-      },
-      {
         "kind": "solo-lenses",
         "page": 5,
         "size": [
@@ -225,7 +322,8 @@
           71
         ],
         "xMax": 120,
-        "note": "9 green"
+        "note": "9 green",
+        "rotate": 90
       },
       {
         "kind": "start-tiles",
@@ -235,7 +333,8 @@
           71
         ],
         "xMin": 120,
-        "note": "15 grey"
+        "note": "15 grey",
+        "rotate": 90
       },
       {
         "kind": "metamorphosis",
@@ -291,7 +390,8 @@
         "size": [
           129,
           81
-        ]
+        ],
+        "rotate": -90
       },
       {
         "kind": "pond-tiles",
@@ -381,6 +481,45 @@
       "flower tiles (48): not in the assets",
       "Linné sample markers (9): not in the assets (wooden?)",
       "wooden pieces (markers, ships, explorer, researcher, speech / turn order tokens, rudder): drawn in CSS"
-    ]
+    ],
+    "kindOptions": {
+      "_doc": "Per-sheet options (render.py build_punchboard): keep / exclude = front indexes in punchboard order; dedupe identical fronts; keepAfterDedupe; backs: all | one | none; label: icon label per front (rulebook legend); cols.",
+      "basic-lenses": {
+        "dedupe": true,
+        "backs": "none"
+      },
+      "upgraded-lenses": {
+        "exclude": [
+          2,
+          3
+        ],
+        "backs": "one"
+      },
+      "coins": {
+        "keepAfterDedupe": [
+          0
+        ],
+        "backs": "none"
+      },
+      "garden-reward-tiles": {
+        "backs": "all",
+        "dropBacksRepeatingFront": false
+      },
+      "pond-tiles": {
+        "backs": "none"
+      },
+      "resources": {
+        "backs": "none"
+      },
+      "solo-lenses": {
+        "backs": "one"
+      },
+      "solo-supply": {
+        "backs": "none"
+      },
+      "start-tiles": {
+        "backs": "one"
+      }
+    }
   }
 }

@@ -22,41 +22,34 @@
 
 .cvl-sprite[data-sheet="cvl-basic-lenses"] {
   background-image: url("img/cvl-basic-lenses.webp");
-  background-size: 600% 500%;
-  aspect-ratio: 108 / 108;
+  background-size: 300% 200%;
+  aspect-ratio: 107 / 108;
   &[data-index="0"] { background-position: 0.0000% 0.0000%; }
-  &[data-index="1"] { background-position: 20.0000% 0.0000%; }
-  &[data-index="2"] { background-position: 40.0000% 0.0000%; }
-  &[data-index="3"] { background-position: 60.0000% 0.0000%; }
-  &[data-index="4"] { background-position: 80.0000% 0.0000%; }
-  &[data-index="5"] { background-position: 100.0000% 0.0000%; }
-  &[data-index="6"] { background-position: 0.0000% 25.0000%; }
-  &[data-index="7"] { background-position: 20.0000% 25.0000%; }
-  &[data-index="8"] { background-position: 40.0000% 25.0000%; }
-  &[data-index="9"] { background-position: 60.0000% 25.0000%; }
-  &[data-index="10"] { background-position: 80.0000% 25.0000%; }
-  &[data-index="11"] { background-position: 100.0000% 25.0000%; }
-  &[data-index="12"] { background-position: 0.0000% 50.0000%; }
-  &[data-index="13"] { background-position: 20.0000% 50.0000%; }
-  &[data-index="14"] { background-position: 40.0000% 50.0000%; }
-  &[data-index="15"] { background-position: 60.0000% 50.0000%; }
-  &[data-index="16"] { background-position: 80.0000% 50.0000%; }
-  &[data-index="17"] { background-position: 100.0000% 50.0000%; }
-  &[data-index="18"] { background-position: 0.0000% 75.0000%; }
-  &[data-index="19"] { background-position: 20.0000% 75.0000%; }
-  &[data-index="20"] { background-position: 40.0000% 75.0000%; }
-  &[data-index="21"] { background-position: 60.0000% 75.0000%; }
-  &[data-index="22"] { background-position: 80.0000% 75.0000%; }
-  &[data-index="23"] { background-position: 100.0000% 75.0000%; }
-  &[data-index="24"] { background-position: 0.0000% 100.0000%; }
-  &[data-index="25"] { background-position: 20.0000% 100.0000%; }
-  &[data-index="26"] { background-position: 40.0000% 100.0000%; }
+  &[data-index="1"] { background-position: 50.0000% 0.0000%; }
+  &[data-index="2"] { background-position: 100.0000% 0.0000%; }
+  &[data-index="3"] { background-position: 0.0000% 100.0000%; }
+  &[data-index="4"] { background-position: 50.0000% 100.0000%; }
+  &[data-index="5"] { background-position: 100.0000% 100.0000%; }
 }
 
-.cvl-sprite[data-sheet="cvl-board"] {
-  background-image: url("img/cvl-board.webp");
+.cvl-sprite[data-sheet="cvl-board-garden"] {
+  background-image: url("img/cvl-board-garden.webp");
   background-size: 100% 100%;
-  aspect-ratio: 3732 / 1113;
+  aspect-ratio: 940 / 929;
+  &[data-index="0"] { background-position: 0.0000% 0.0000%; }
+}
+
+.cvl-sprite[data-sheet="cvl-board-map"] {
+  background-image: url("img/cvl-board-map.webp");
+  background-size: 100% 100%;
+  aspect-ratio: 1330 / 929;
+  &[data-index="0"] { background-position: 0.0000% 0.0000%; }
+}
+
+.cvl-sprite[data-sheet="cvl-board-rest"] {
+  background-image: url("img/cvl-board-rest.webp");
+  background-size: 100% 100%;
+  aspect-ratio: 1278 / 929;
   &[data-index="0"] { background-position: 0.0000% 0.0000%; }
 }
 
@@ -138,12 +131,9 @@
 
 .cvl-sprite[data-sheet="cvl-coins"] {
   background-image: url("img/cvl-coins.webp");
-  background-size: 200% 200%;
-  aspect-ratio: 105 / 104;
+  background-size: 100% 100%;
+  aspect-ratio: 86 / 86;
   &[data-index="0"] { background-position: 0.0000% 0.0000%; }
-  &[data-index="1"] { background-position: 100.0000% 0.0000%; }
-  &[data-index="2"] { background-position: 0.0000% 100.0000%; }
-  &[data-index="3"] { background-position: 100.0000% 100.0000%; }
 }
 
 .cvl-sprite[data-sheet="cvl-exotic-samples"] {
@@ -183,17 +173,17 @@
 
 .cvl-sprite[data-sheet="cvl-garden-reward-tiles"] {
   background-image: url("img/cvl-garden-reward-tiles.webp");
-  background-size: 400% 300%;
-  aspect-ratio: 195 / 195;
+  background-size: 500% 200%;
+  aspect-ratio: 123 / 195;
   &[data-index="0"] { background-position: 0.0000% 0.0000%; }
-  &[data-index="1"] { background-position: 33.3333% 0.0000%; }
-  &[data-index="2"] { background-position: 66.6667% 0.0000%; }
-  &[data-index="3"] { background-position: 100.0000% 0.0000%; }
-  &[data-index="4"] { background-position: 0.0000% 50.0000%; }
-  &[data-index="5"] { background-position: 33.3333% 50.0000%; }
-  &[data-index="6"] { background-position: 66.6667% 50.0000%; }
-  &[data-index="7"] { background-position: 100.0000% 50.0000%; }
-  &[data-index="8"] { background-position: 0.0000% 100.0000%; }
+  &[data-index="1"] { background-position: 25.0000% 0.0000%; }
+  &[data-index="2"] { background-position: 50.0000% 0.0000%; }
+  &[data-index="3"] { background-position: 75.0000% 0.0000%; }
+  &[data-index="4"] { background-position: 100.0000% 0.0000%; }
+  &[data-index="5"] { background-position: 0.0000% 100.0000%; }
+  &[data-index="6"] { background-position: 25.0000% 100.0000%; }
+  &[data-index="7"] { background-position: 50.0000% 100.0000%; }
+  &[data-index="8"] { background-position: 75.0000% 100.0000%; }
 }
 
 .cvl-sprite[data-sheet="cvl-histoire-naturelle"] {
@@ -338,7 +328,7 @@
 .cvl-sprite[data-sheet="cvl-piece-turn-order"] {
   background-image: url("img/cvl-piece-turn-order.webp");
   background-size: 400% 100%;
-  aspect-ratio: 271 / 136;
+  aspect-ratio: 136 / 135;
   &[data-index="0"] { background-position: 0.0000% 0.0000%; }
   &[data-index="1"] { background-position: 33.3333% 0.0000%; }
   &[data-index="2"] { background-position: 66.6667% 0.0000%; }
@@ -379,17 +369,14 @@
   &[data-index="6"] { background-position: 66.6667% 50.0000%; }
   &[data-index="7"] { background-position: 100.0000% 50.0000%; }
   &[data-index="8"] { background-position: 0.0000% 100.0000%; }
-  &[data-index="9"] { background-position: 33.3333% 100.0000%; }
 }
 
 .cvl-sprite[data-sheet="cvl-resources"] {
   background-image: url("img/cvl-resources.webp");
-  background-size: 200% 200%;
-  aspect-ratio: 85 / 85;
+  background-size: 200% 100%;
+  aspect-ratio: 84 / 85;
   &[data-index="0"] { background-position: 0.0000% 0.0000%; }
   &[data-index="1"] { background-position: 100.0000% 0.0000%; }
-  &[data-index="2"] { background-position: 0.0000% 100.0000%; }
-  &[data-index="3"] { background-position: 100.0000% 100.0000%; }
 }
 
 .cvl-sprite[data-sheet="cvl-samples"] {
@@ -562,15 +549,13 @@
   &[data-index="7"] { background-position: 100.0000% 50.0000%; }
   &[data-index="8"] { background-position: 0.0000% 100.0000%; }
   &[data-index="9"] { background-position: 33.3333% 100.0000%; }
-  &[data-index="10"] { background-position: 66.6667% 100.0000%; }
 }
 
 .cvl-sprite[data-sheet="cvl-solo-supply"] {
   background-image: url("img/cvl-solo-supply.webp");
-  background-size: 200% 100%;
-  aspect-ratio: 153 / 153;
+  background-size: 100% 100%;
+  aspect-ratio: 152 / 153;
   &[data-index="0"] { background-position: 0.0000% 0.0000%; }
-  &[data-index="1"] { background-position: 100.0000% 0.0000%; }
 }
 
 .cvl-sprite[data-sheet="cvl-start-tiles"] {
@@ -593,7 +578,6 @@
   &[data-index="13"] { background-position: 75.0000% 66.6667%; }
   &[data-index="14"] { background-position: 100.0000% 66.6667%; }
   &[data-index="15"] { background-position: 0.0000% 100.0000%; }
-  &[data-index="16"] { background-position: 25.0000% 100.0000%; }
 }
 
 .cvl-sprite[data-sheet="cvl-starting-samples"] {
@@ -609,6 +593,17 @@
   &[data-index="6"] { background-position: 0.0000% 100.0000%; }
 }
 
+.cvl-sprite[data-sheet="cvl-starting-voyages"] {
+  background-image: url("img/cvl-starting-voyages.webp");
+  background-size: 500% 100%;
+  aspect-ratio: 298 / 511;
+  &[data-index="0"] { background-position: 0.0000% 0.0000%; }
+  &[data-index="1"] { background-position: 25.0000% 0.0000%; }
+  &[data-index="2"] { background-position: 50.0000% 0.0000%; }
+  &[data-index="3"] { background-position: 75.0000% 0.0000%; }
+  &[data-index="4"] { background-position: 100.0000% 0.0000%; }
+}
+
 .cvl-sprite[data-sheet="cvl-turn-order-tiles"] {
   background-image: url("img/cvl-turn-order-tiles.webp");
   background-size: 200% 300%;
@@ -619,16 +614,6 @@
   &[data-index="3"] { background-position: 100.0000% 50.0000%; }
   &[data-index="4"] { background-position: 0.0000% 100.0000%; }
   &[data-index="5"] { background-position: 100.0000% 100.0000%; }
-}
-
-.cvl-sprite[data-sheet="cvl-unknown-56"] {
-  background-image: url("img/cvl-unknown-56.webp");
-  background-size: 200% 200%;
-  aspect-ratio: 85 / 85;
-  &[data-index="0"] { background-position: 0.0000% 0.0000%; }
-  &[data-index="1"] { background-position: 100.0000% 0.0000%; }
-  &[data-index="2"] { background-position: 0.0000% 100.0000%; }
-  &[data-index="3"] { background-position: 100.0000% 100.0000%; }
 }
 
 .cvl-sprite[data-sheet="cvl-upgraded-lenses"] {
@@ -661,38 +646,31 @@
   &[data-index="23"] { background-position: 100.0000% 75.0000%; }
   &[data-index="24"] { background-position: 0.0000% 100.0000%; }
   &[data-index="25"] { background-position: 20.0000% 100.0000%; }
-  &[data-index="26"] { background-position: 40.0000% 100.0000%; }
-  &[data-index="27"] { background-position: 60.0000% 100.0000%; }
 }
 
 .cvl-sprite[data-sheet="cvl-voyages"] {
   background-image: url("img/cvl-voyages.webp");
-  background-size: 800% 400%;
+  background-size: 700% 300%;
   aspect-ratio: 298 / 511;
   &[data-index="0"] { background-position: 0.0000% 0.0000%; }
-  &[data-index="1"] { background-position: 14.2857% 0.0000%; }
-  &[data-index="2"] { background-position: 28.5714% 0.0000%; }
-  &[data-index="3"] { background-position: 42.8571% 0.0000%; }
-  &[data-index="4"] { background-position: 57.1429% 0.0000%; }
-  &[data-index="5"] { background-position: 71.4286% 0.0000%; }
-  &[data-index="6"] { background-position: 85.7143% 0.0000%; }
-  &[data-index="7"] { background-position: 100.0000% 0.0000%; }
-  &[data-index="8"] { background-position: 0.0000% 33.3333%; }
-  &[data-index="9"] { background-position: 14.2857% 33.3333%; }
-  &[data-index="10"] { background-position: 28.5714% 33.3333%; }
-  &[data-index="11"] { background-position: 42.8571% 33.3333%; }
-  &[data-index="12"] { background-position: 57.1429% 33.3333%; }
-  &[data-index="13"] { background-position: 71.4286% 33.3333%; }
-  &[data-index="14"] { background-position: 85.7143% 33.3333%; }
-  &[data-index="15"] { background-position: 100.0000% 33.3333%; }
-  &[data-index="16"] { background-position: 0.0000% 66.6667%; }
-  &[data-index="17"] { background-position: 14.2857% 66.6667%; }
-  &[data-index="18"] { background-position: 28.5714% 66.6667%; }
-  &[data-index="19"] { background-position: 42.8571% 66.6667%; }
-  &[data-index="20"] { background-position: 57.1429% 66.6667%; }
-  &[data-index="21"] { background-position: 71.4286% 66.6667%; }
-  &[data-index="22"] { background-position: 85.7143% 66.6667%; }
-  &[data-index="23"] { background-position: 100.0000% 66.6667%; }
-  &[data-index="24"] { background-position: 0.0000% 100.0000%; }
-  &[data-index="25"] { background-position: 14.2857% 100.0000%; }
+  &[data-index="1"] { background-position: 16.6667% 0.0000%; }
+  &[data-index="2"] { background-position: 33.3333% 0.0000%; }
+  &[data-index="3"] { background-position: 50.0000% 0.0000%; }
+  &[data-index="4"] { background-position: 66.6667% 0.0000%; }
+  &[data-index="5"] { background-position: 83.3333% 0.0000%; }
+  &[data-index="6"] { background-position: 100.0000% 0.0000%; }
+  &[data-index="7"] { background-position: 0.0000% 50.0000%; }
+  &[data-index="8"] { background-position: 16.6667% 50.0000%; }
+  &[data-index="9"] { background-position: 33.3333% 50.0000%; }
+  &[data-index="10"] { background-position: 50.0000% 50.0000%; }
+  &[data-index="11"] { background-position: 66.6667% 50.0000%; }
+  &[data-index="12"] { background-position: 83.3333% 50.0000%; }
+  &[data-index="13"] { background-position: 100.0000% 50.0000%; }
+  &[data-index="14"] { background-position: 0.0000% 100.0000%; }
+  &[data-index="15"] { background-position: 16.6667% 100.0000%; }
+  &[data-index="16"] { background-position: 33.3333% 100.0000%; }
+  &[data-index="17"] { background-position: 50.0000% 100.0000%; }
+  &[data-index="18"] { background-position: 66.6667% 100.0000%; }
+  &[data-index="19"] { background-position: 83.3333% 100.0000%; }
+  &[data-index="20"] { background-position: 100.0000% 100.0000%; }
 }

@@ -12,8 +12,24 @@
   gap: 12px;
 }
 
-#cvl-board {
+// board: 3 sections (map, garden, rest) side by side, widths in proportion to their sprites (1330 / 940 / 1278 px)
+#cvl-board-area {
+  display: flex;
   width: 100%;
+  align-items: flex-start;
+
+  #cvl-board-map { flex: 1330 1 0; }
+  #cvl-board-garden { flex: 940 1 0; }
+  #cvl-board-rest { flex: 1278 1 0; }
+}
+
+// basic lenses are the same art for every colour: the owner is a coloured ring
+.cvl-tile-BasicLens[data-colour] {
+  border-radius: 50%;
+  &[data-colour="0"] { box-shadow: 0 0 0 2px #eba30d; }
+  &[data-colour="1"] { box-shadow: 0 0 0 2px #e62a28; }
+  &[data-colour="2"] { box-shadow: 0 0 0 2px #23b5cc; }
+  &[data-colour="3"] { box-shadow: 0 0 0 2px #6a2381; }
 }
 
 // components placed on board / player board slots (misc/slots.json, % of the host sprite)

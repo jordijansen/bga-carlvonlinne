@@ -1720,6 +1720,22 @@
     }
    ]
   },
+  "lund": {
+   "confidence": "low",
+   "verified": false,
+   "note": "NOT FOUND: explorers start in Lund (rightmost map location); placeholder.",
+   "slots": [
+    {
+     "id": 0,
+     "box": [
+      36.5,
+      52.0,
+      3.0,
+      6.0
+     ]
+    }
+   ]
+  },
   "exoticDisplay": {
    "confidence": "low",
    "verified": false,

@@ -62,13 +62,14 @@ export function tileSprite(tile: Tile, playerColourIndex: (playerId: number) => 
     if (!sheet) {
         return flower(tile, width);
     }
-    let index = tile.typeArg - 1;
-    if (tile.type === 'BasicLens') {
-        // [VERIFY] grid: one row per lens type, one column per player colour (misc/tools/sheets.json)
-        index = (tile.typeArg - 1) * 4 + playerColourIndex(tile.owner);
-    }
+    // basic lenses: one sprite per lens type (identical for every colour, deduplicated); the owner is a coloured ring.
+    // [VERIFY] which sprite is which lens type (LENS_* order: explore, research, correspond, grow, sail, wild)
+    const index = tile.typeArg - 1;
     const div = sprite(sheet, index, {id: `cvl-tile-${tile.id}`, classes: `cvl-tile cvl-tile-${tile.type}`, width});
     div.dataset.typeArg = `${tile.typeArg}`;
+    if (tile.type === 'BasicLens' && tile.owner) {
+        div.dataset.colour = `${playerColourIndex(tile.owner)}`;
+    }
     if (tile.type === 'Sample' || tile.type === 'ExoticSample' || tile.type === 'StartingSample') {
         addSampleName(div, sheet, index, tile.name);
         div.title = tile.latin ?? '';
@@ -104,9 +105,17 @@ function flower(tile: Tile, width?: string): HTMLDivElement {
     return div;
 }
 
+/** Voyage typeArgs 21-24 (starting cards, marked S) are in their own sheet. */
+function cardSheet(card: Card): [string, number] {
+    if (card.type === 'Voyage' && card.typeArg >= (SHEETS['cvl-starting-voyages']?.firstPage ?? 21)) {
+        return ['cvl-starting-voyages', card.typeArg - SHEETS['cvl-starting-voyages'].firstPage];
+    }
+    return [CARD_SHEETS[card.type], card.typeArg - 1];
+}
+
 export function cardSprite(card: Card, width?: string): HTMLDivElement {
-    const sheet = CARD_SHEETS[card.type];
-    const div = sprite(sheet, card.typeArg - 1, {id: `cvl-card-${card.id}`, classes: `cvl-card cvl-card-${card.type}`, width});
+    const [sheet, index] = cardSheet(card);
+    const div = sprite(sheet, index, {id: `cvl-card-${card.id}`, classes: `cvl-card cvl-card-${card.type}`, width});
     div.title = card.title ?? card.follower ?? '';
     return div;
 }
