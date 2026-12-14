@@ -91,6 +91,12 @@ def split_slots(groups, sections):
                     new[k] = [to_section(b, s) for b in slot[k]]
             if slot.get('claims'):
                 new['claims'] = [{**c, 'box': to_section(c['box'], s)} for c in slot['claims']]
+            if slot.get('centre'):  # a point (e.g. the rudder pivot on the cut-out centre)
+                c = slot['centre']
+                new['centre'] = [round((c[0] - s[0]) / s[2] * 100, 3), round((c[1] - s[1]) / s[3] * 100, 3)]
+            if slot.get('tipRadius'):  # a length in % of the board width / height
+                r = slot['tipRadius']
+                new['tipRadius'] = [round(r[0] / s[2] * 100, 3), round(r[1] / s[3] * 100, 3)]
             res.append(new)
         out[gname] = res
     return out

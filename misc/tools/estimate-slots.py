@@ -70,6 +70,90 @@ def detect_square(page, near, size_range=(136, 160), search=(-130, 30, -230, 90)
     return pymupdf.Rect(t.x0 + x, t.y0 + y, t.x0 + x + s, t.y0 + y + s), float(sc)
 
 
+def rudder_geometry():
+    """Pivot (px) and arm tips of the rudder sprite (img/cvl-piece-rudder.webp): the 3 arm tips lie on one circle around
+    the pivot (circumcentre of the 3 farthest points in the 3 arm directions)."""
+    a = np.asarray(Image.open(ROOT / 'img/cvl-piece-rudder.webp').convert('RGBA'))
+    ys, xs = np.nonzero(a[..., 3] > 128)
+    cy, cx = ys.mean(), xs.mean()
+    ang = (np.degrees(np.arctan2(ys - cy, xs - cx)) + 360) % 360
+    prof = np.zeros(360)
+    np.maximum.at(prof, ang.astype(int), np.hypot(xs - cx, ys - cy))
+    arms = sorted(range(360), key=lambda d: -prof[d])
+    dirs = []
+    for d in arms:  # 3 directions at least 60 deg apart
+        if all(min(abs(d - e), 360 - abs(d - e)) > 60 for e in dirs):
+            dirs.append(d)
+        if len(dirs) == 3:
+            break
+    tips = []
+    for d in dirs:
+        m = np.minimum(abs(ang - d), 360 - abs(ang - d)) < 20
+        r = np.hypot(xs[m] - cx, ys[m] - cy)
+        i = int(np.argmax(r))
+        tips.append((float(xs[m][i]), float(ys[m][i])))
+    (x1, y1), (x2, y2), (x3, y3) = tips
+    dd = 2 * (x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2))
+    ux = ((x1 ** 2 + y1 ** 2) * (y2 - y3) + (x2 ** 2 + y2 ** 2) * (y3 - y1) + (x3 ** 2 + y3 ** 2) * (y1 - y2)) / dd
+    uy = ((x1 ** 2 + y1 ** 2) * (x3 - x2) + (x2 ** 2 + y2 ** 2) * (x1 - x3) + (x3 ** 2 + y3 ** 2) * (x2 - x1)) / dd
+    radius = float(np.mean([np.hypot(x - ux, y - uy) for x, y in tips]))
+    angles = sorted(round((np.degrees(np.arctan2(y - uy, x - ux)) + 360) % 360, 1) for x, y in tips)
+    return a.shape[1], a.shape[0], ux, uy, radius, angles
+
+
+def wedge_geometry(page, centre_pt, ring_r_pt):
+    """Colour wheel under the rudder: border angles between the red / green / blue wedges and the outer radius of the
+    colour (median over all angles), around the cut-out centre. Angles clockwise from the right (image coordinates)."""
+    import colorsys
+    S = 3
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(S, S), clip=page.trimbox)
+    img = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.h, pix.w, pix.n)[..., :3].astype(float) / 255
+    cx, cy, R = centre_pt[0] * S, centre_pt[1] * S, ring_r_pt * S
+
+    def col(x, y):
+        xi, yi = int(x), int(y)
+        if not (0 <= xi < pix.w and 0 <= yi < pix.h):
+            return '.'
+        h, l, s = colorsys.rgb_to_hls(*img[yi, xi])
+        if s < 0.25 or l > 0.85 or l < 0.12:
+            return '.'
+        return 'R' if (h < 0.05 or h > 0.93) else 'G' if 0.2 < h < 0.45 else 'B' if 0.5 < h < 0.72 else '.'
+
+    labels, outer = [], []
+    for deg in range(360):
+        c, s = np.cos(np.radians(deg)), np.sin(np.radians(deg))
+        votes = [col(cx + R * f * c, cy + R * f * s) for f in np.linspace(0.45, 0.9, 10)]
+        v = [x for x in votes if x != '.']
+        lab = max('RGB', key=v.count) if v else '.'
+        labels.append(lab)
+        if lab != '.':
+            fr = [f for f in np.linspace(0.5, 1.3, 81) if col(cx + R * f * c, cy + R * f * s) == lab]
+            if fr:
+                outer.append(max(fr))
+    borders = [d for d in range(360) if labels[d] != '.' and labels[d - 1] != '.' and labels[d] != labels[d - 1]]
+    return borders, float(np.median(outer)) * ring_r_pt
+
+
+def rudder_slot(page, ring, W, H):
+    """Rudder slot: the sprite is placed so its pivot is on the ring centre and its tip radius = the colour's outer radius.
+    `box` = the unrotated sprite box (board %), `origin` = pivot (% of the sprite) for the CSS rotation."""
+    t = page.trimbox
+    cx_pct, cy_pct = ring[1] + ring[3] / 2, ring[2] + ring[4] / 2
+    centre_pt = (cx_pct / 100 * W, cy_pct / 100 * H)
+    ring_r_pt = ring[3] / 100 * W / 2
+    sw, sh, px, py, tip_r, tip_angles = rudder_geometry()
+    borders, colour_r_pt = wedge_geometry(page, centre_pt, ring_r_pt)
+    k = colour_r_pt / tip_r  # pt per sprite px
+    left, top = centre_pt[0] - px * k, centre_pt[1] - py * k
+    return {'id': 0,
+            'box': [round(left / W * 100, 3), round(top / H * 100, 3), round(sw * k / W * 100, 3), round(sh * k / H * 100, 3)],
+            'origin': [round(px / sw * 100, 3), round(py / sh * 100, 3)],
+            'centre': [round(cx_pct, 3), round(cy_pct, 3)],
+            'tipRadius': [round(colour_r_pt / W * 100, 3), round(colour_r_pt / H * 100, 3)],
+            'detected': {'circle': list(ring[1:5]), 'score': ring[0], 'ringRadiusPt': round(ring_r_pt, 1),
+                         'colourRadiusPt': round(colour_r_pt, 1), 'wedgeBorders': borders, 'tipAngles': tip_angles}}
+
+
 def group(name, confidence, slots, note=''):
     return {'confidence': confidence, 'verified': False, 'note': note, 'slots': slots}
 
@@ -312,9 +396,9 @@ def board():
     # the wooden rudder (48 mm = 136 pt) is centred on it
     rud = shapes.circles(range(150, 176, 6), (2, 12), (65, 95), 1, 20, step=2)
     if rud:
-        g['rudder'] = group('rudder', 'medium' if rud[0][0] > 120 else 'low',
-                            [{'id': 0, 'box': centred(rud[0], 136, 136), 'detected': {'circle': list(rud[0][1:5]), 'score': rud[0][0]}}],
-                            'Rudder cut-out in the lower-left corner of the map (detected ring); the rudder token centred on it.')
+        g['rudder'] = group('rudder', 'medium' if rud[0][0] > 120 else 'low', [rudder_slot(page, rud[0], W, H)],
+                            'Rudder: pivot on the centre of the detected cut-out ring; sized so the arm tips reach the outer edge of '
+                            'the red / green / blue wedges (measured); unrotated, the tips lie on the wedge borders. `origin` = pivot in % of the sprite.')
     g['lund'] = group('lund', 'low', [{'id': 0, 'box': [36.5, 52.0, 3.0, 6.0]}],
                       'NOT FOUND: explorers start in Lund (rightmost map location); placeholder.')
     g['exoticDisplay'] = group('exoticDisplay', 'low', [{'id': i, 'box': [2.5 + i * 0, 0, 0, 0]} for i in range(4)],

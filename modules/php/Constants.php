@@ -103,7 +103,7 @@ class Constants
 
     // TABLE COUNTERS
     const string COUNTER_ROUND = 'round';               // 1-5
-    const string COUNTER_RUDDER = 'rudder';             // rudder rotation in segments (clockwise from the printed start)
+    const string COUNTER_RUDDER = 'rudder';             // rudder rotation in segments of 120 deg (clockwise; position = value % 3)
 
     // GLOBALS
     /** Player ids in turn order for the current round (markers above the turn order tile, left to right). */

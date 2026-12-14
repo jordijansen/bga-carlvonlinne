@@ -71,8 +71,8 @@ class SetupRules
         return $result;
     }
 
-    /** Rudder wheel segments; the starting alignment is random (p.6). [VERIFY] segment count on the board art. */
-    const int RUDDER_SEGMENTS = 6;
+    /** Rudder wheel: 3 arms / sections (1-3 dots), 120 deg per segment, aligned with the 3 colour wedges; random start (p.6 step 4). */
+    const int RUDDER_SEGMENTS = 3;
 
     /** Starting resources (p.5 step 15; advanced game p.24: 3 coins, no tools / containers). */
     public static function startingResources(bool $advanced): array

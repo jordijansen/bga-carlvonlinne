@@ -48,25 +48,55 @@ test('decks fill their slot, card and counter fit the deck', async ({page}) => {
     expectNoGameErrors(errors);
 });
 
-/** Wooden pieces (wooden components PDF): the rudder sits on its cut-out; every piece sprite has art (non-zero size). */
-test('wooden pieces are drawn', async ({page}) => {
+/**
+ * Wooden pieces (wooden components PDF):
+ *  - the rudder turns around its pivot, which sits on the centre of the cut-out (slot data-centre, % of the section);
+ *  - every player's pieces use one colour column (sprite index), different per player (the colour code of the player
+ *    is matched to the nearest piece colour, so any colour code BGA hands out still gives distinct colours).
+ */
+test('wooden pieces are drawn in the players\' colours, rudder on its cut-out', async ({page}) => {
     const {game, errors} = await openTable(page, tableId());
     const res = await game.evaluate(() => {
-        const box = (e: Element | null) => {
-            if (!e) return null;
-            const b = e.getBoundingClientRect();
-            return {w: b.width, h: b.height, cx: b.x + b.width / 2, cy: b.y + b.height / 2};
-        };
-        const rudder = document.querySelector('.cvl-piece-rudder');
-        const pieces = [...document.querySelectorAll('.cvl-piece')].map(p => ({cls: p.className, ...box(p)!,
-            bg: getComputedStyle(p).backgroundImage}));
-        return {rudder: box(rudder), rudderSlot: box(rudder?.parentElement ?? null), pieces};
+        const rudder = document.querySelector('.cvl-piece-rudder') as HTMLElement | null;
+        const slot = rudder?.parentElement as HTMLElement | null;
+        const section = slot?.parentElement as HTMLElement | null;
+        let pivot = null, centre = null;
+        if (rudder && slot && section && slot.dataset.centre) {
+            // the pivot = transform-origin of the rudder (does not move when rotating). Rotation doesn't change layout,
+            // so the element's layout box = its unrotated box: offsetLeft / offsetWidth within the (unrotated) slot.
+            // transform-origin is in CSS px of the element; convert with the zoom scale (slot rect px / offset px).
+            const style = getComputedStyle(rudder);
+            const [ox, oy] = style.transformOrigin.split(' ').map(parseFloat);
+            const sr = slot.getBoundingClientRect();
+            const scale = sr.width / slot.offsetWidth;
+            pivot = {x: sr.x + (rudder.offsetLeft + ox) * scale, y: sr.y + (rudder.offsetTop + oy) * scale};
+            const sb = section.getBoundingClientRect();
+            const [cx, cy] = slot.dataset.centre.split(',').map(Number);
+            centre = {x: sb.x + cx / 100 * sb.width, y: sb.y + cy / 100 * sb.height};
+        }
+        const players: Record<string, Record<string, string[]>> = {};
+        document.querySelectorAll('.cvl-player-area').forEach(area => {
+            const pid = area.id.replace('cvl-player-area-', '');
+            players[pid] = {};
+            area.querySelectorAll('.cvl-piece').forEach(p => {
+                const e = p as HTMLElement;
+                (players[pid][e.dataset.sheet!] ??= []).push(e.dataset.index!);
+            });
+        });
+        const colours = Object.values((window as any).gameui.gamedatas.players).map((p: any) => p.color);
+        return {pivot, centre, rotate: rudder?.style.rotate, players, colours};
     });
-    console.log(`rudder ${JSON.stringify(res.rudder)} slot ${JSON.stringify(res.rudderSlot)}; ${res.pieces.length} pieces`);
-    expect(res.rudder, 'rudder drawn').not.toBeNull();
-    expect(Math.abs(res.rudder!.cx - res.rudderSlot!.cx) <= 2 && Math.abs(res.rudder!.cy - res.rudderSlot!.cy) <= 2, 'rudder centred on its cut-out').toBe(true);
-    for (const p of res.pieces) {
-        expect(p.w > 4 && p.h > 4 && p.bg.includes('cvl-piece-'), `piece drawn: ${JSON.stringify(p)}`).toBe(true);
-    }
+    console.log(JSON.stringify(res));
+    expect(res.pivot && res.centre, 'rudder drawn with a cut-out centre').toBeTruthy();
+    expect(Math.abs(res.pivot!.x - res.centre!.x) <= 2 && Math.abs(res.pivot!.y - res.centre!.y) <= 2,
+        `rudder pivot on the cut-out centre: ${JSON.stringify(res)}`).toBe(true);
+    expect(['0deg', '120deg', '240deg']).toContain(res.rotate);
+    const columns = Object.entries(res.players).map(([pid, sheets]) => {
+        const all = Object.values(sheets).flat();
+        expect(all.length, `player ${pid} has pieces`).toBeGreaterThan(0);
+        expect(new Set(all).size, `player ${pid}: all pieces in one colour ${JSON.stringify(sheets)}`).toBe(1);
+        return all[0];
+    });
+    expect(new Set(columns).size, `each player its own colour ${JSON.stringify(res.players)}`).toBe(columns.length);
     expectNoGameErrors(errors);
 });

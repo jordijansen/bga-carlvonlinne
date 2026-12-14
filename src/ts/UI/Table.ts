@@ -24,6 +24,37 @@ const DECK_SHEETS: Record<string, string> = {
     turnOrderStack: 'cvl-turn-order-tiles', voyageDeck: 'cvl-voyages', letterDeck: 'cvl-letters', bookDeck: 'cvl-books',
 };
 
+/**
+ * Colour column of a player colour code: the exact match, else the nearest of the 4 piece colours by hue (tables
+ * created before the colours changed, or any other colour code BGA hands out). Without this every unknown code
+ * fell back to column 0 (yellow).
+ */
+export function nearestColour(code: string | undefined): number {
+    if (!code) {
+        return 0;
+    }
+    const exact = PLAYER_COLOURS.indexOf(code.toLowerCase());
+    if (exact >= 0) {
+        return exact;
+    }
+    const hsl = (hex: string) => {
+        const [r, g, b] = [0, 2, 4].map(i => parseInt(hex.substring(i, i + 2), 16) / 255);
+        const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+        let h = 0;
+        if (d) {
+            h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+        }
+        return {h: (h * 60 + 360) % 360, l: (max + min) / 2, s: d};
+    };
+    const c = hsl(code);
+    const dist = (o: string) => {
+        const t = hsl(o);
+        const dh = Math.min(Math.abs(c.h - t.h), 360 - Math.abs(c.h - t.h));
+        return dh + Math.abs(c.l - t.l) * 60;
+    };
+    return PLAYER_COLOURS.reduce((best, o, i) => dist(o) < dist(PLAYER_COLOURS[best]) ? i : best, 0);
+}
+
 export class Table {
     constructor(private game: Game) {
         document.getElementById('cvl-game')!.insertAdjacentHTML('beforeend', `
@@ -48,10 +79,10 @@ export class Table {
      */
     private colourIndex = (playerId: number) => {
         if (!playerId) {
-            const used = Object.values(this.data.players).map(p => p.color);
-            return Math.max(0, PLAYER_COLOURS.findIndex(c => !used.includes(c)));
+            const used = Object.values(this.data.players).map(p => nearestColour(p.color));
+            return Math.max(0, PLAYER_COLOURS.findIndex((_, i) => !used.includes(i)));
         }
-        return Math.max(0, PLAYER_COLOURS.indexOf(this.data.players[playerId]?.color));
+        return nearestColour(this.data.players[playerId]?.color);
     };
 
     private pieceColour(playerId: number) {
@@ -207,12 +238,21 @@ export class Table {
             this.deck(letterDeck, 'cvl-letter-deck', 'cvl-letters', this.data.decks['letterDeck'] ?? 0, 'cvl-slot-letter-deck');
         }
 
-        // rudder in its cut-out, turned one segment per rudder step (6 segments, rulebook p.23 "Turn the rudder")
+        // rudder in its cut-out: 3 arms, 120 deg per step (rulebook p.23 "Turn the rudder"), random start (setup).
+        // Unrotated, the arm tips already line up with the borders of the red / green / blue wedges; the sprite turns
+        // around its pivot (slot `origin`, % of the sprite), which sits on the centre of the cut-out.
         const rudder = this.slots('cvl-board', 'rudder')?.[0];
         if (rudder) {
             const div = singlePieceSprite('rudder');
-            div.style.rotate = `${(this.data.rudder ?? 0) * 60}deg`;
-            this.onBoard(rudder, rudder.box, div, 'cvl-slot-rudder');
+            if (rudder.origin) {
+                div.style.transformOrigin = `${rudder.origin[0]}% ${rudder.origin[1]}%`;
+            }
+            div.style.rotate = `${((this.data.rudder ?? 0) % 3) * 120}deg`;
+            const slot = this.onBoard(rudder, rudder.box, div, 'cvl-slot-rudder');
+            if (rudder.centre) {
+                // the cut-out centre (% of the section), for the layout spec: the pivot must sit on it
+                slot.dataset.centre = `${rudder.centre[0]},${rudder.centre[1]}`;
+            }
         }
 
         // explorers in Lund (start location); [VERIFY] Lund position (slot group `lund`)

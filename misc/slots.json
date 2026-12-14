@@ -2246,15 +2246,27 @@
   "rudder": {
    "confidence": "medium",
    "verified": false,
-   "note": "Rudder cut-out in the lower-left corner of the map (detected ring); the rudder token centred on it.",
+   "note": "Rudder: pivot on the centre of the detected cut-out ring; sized so the arm tips reach the outer edge of the red / green / blue wedges (measured); unrotated, the tips lie on the wedge borders. `origin` = pivot in % of the sprite.",
    "slots": [
     {
      "id": 0,
      "box": [
-      3.75,
-      71.91,
-      5.1,
-      17.13
+      3.595,
+      70.031,
+      5.432,
+      18.235
+     ],
+     "origin": [
+      49.902,
+      57.274
+     ],
+     "centre": [
+      6.305,
+      80.475
+     ],
+     "tipRadius": [
+      3.102,
+      10.413
      ],
      "detected": {
       "circle": [
@@ -2263,7 +2275,18 @@
        6.53,
        21.91
       ],
-      "score": 171.6
+      "score": 171.6,
+      "ringRadiusPt": 87.0,
+      "colourRadiusPt": 82.6,
+      "wedgeBorders": [
+       31,
+       152
+      ],
+      "tipAngles": [
+       30.9,
+       150.2,
+       271.3
+      ]
      }
     }
    ]
