@@ -232,7 +232,11 @@
   opacity: 0.6;
 }
 
-// English sample names, removed from the art (misc/sprites.json names) and shown translated in their box
+// English sample names, removed from the art (misc/sprites.json names) and shown translated in their box, as printed:
+// Alegreya Bold, cream #f6e9bf, at the printed size (NAME_BOXES font size, in cqw of the tile)
+.cvl-has-sample-name {
+  container-type: inline-size;
+}
 .cvl-sample-name {
   position: absolute;
   display: flex;
@@ -240,10 +244,12 @@
   justify-content: center;
   text-align: center;
   font-family: 'Alegreya', Georgia, serif;
-  font-weight: bold;
+  font-weight: 700;
   line-height: 1;
-  color: #2b1d14;
-  overflow: hidden;
+  color: #f6e9bf;
+  white-space: nowrap;
+  // longer translations may overflow the original box rather than shrink
+  overflow: visible;
 }
 
 // flower tokens: cvl-flowers, in the owner's colour with the blooms printed (fronts 1-3, cultivated backs 2-4)

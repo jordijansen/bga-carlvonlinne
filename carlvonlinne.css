@@ -2298,6 +2298,10 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   opacity: 0.6;
 }
 
+.cvl-has-sample-name {
+  container-type: inline-size;
+}
+
 .cvl-sample-name {
   position: absolute;
   display: flex;
@@ -2305,10 +2309,11 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   justify-content: center;
   text-align: center;
   font-family: "Alegreya", Georgia, serif;
-  font-weight: bold;
+  font-weight: 700;
   line-height: 1;
-  color: #2b1d14;
-  overflow: hidden;
+  color: #f6e9bf;
+  white-space: nowrap;
+  overflow: visible;
 }
 
 .cvl-flower {

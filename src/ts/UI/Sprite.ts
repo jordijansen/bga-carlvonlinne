@@ -47,11 +47,14 @@ export function addSampleName(div: HTMLElement, sheet: string, index: number, na
         return;
     }
     const label = document.createElement('div');
-    label.classList.add('cvl-sample-name', 'bga-autofit');
+    label.classList.add('cvl-sample-name');
     label.style.left = `${box[0]}%`;
     label.style.top = `${box[1]}%`;
     label.style.width = `${box[2]}%`;
     label.style.height = `${box[3]}%`;
+    // the printed font size, in % of the tile width (the tile is a size container, tiles are square)
+    label.style.fontSize = `${box[4]}cqw`;
+    div.classList.add('cvl-has-sample-name');
     label.innerText = _(name);
     div.appendChild(label);
 }
