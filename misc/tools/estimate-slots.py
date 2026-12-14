@@ -399,11 +399,10 @@ def board():
         g['rudder'] = group('rudder', 'medium' if rud[0][0] > 120 else 'low', [rudder_slot(page, rud[0], W, H)],
                             'Rudder: pivot on the centre of the detected cut-out ring; sized so the arm tips reach the outer edge of '
                             'the red / green / blue wedges (measured); unrotated, the tips lie on the wedge borders. `origin` = pivot in % of the sprite.')
-    lund = [pymupdf.Rect(i['bbox']) for i in page.get_image_info(xrefs=True) if i['xref'] == 28]
-    if lund:
-        r = lund[0]
-        g['lund'] = group('lund', 'medium', [{'id': 0, 'box': box(t, r.x0, r.y0, r.width, r.height)}],
-                          "The map's rightmost location (rulebook p.6 step 10: the starting space is Lund): the 70 x 72 pt image (xref 28).")
+    # Lund (explorer start, rulebook p.6 step 10): its ring measured on img/cvl-board-map.webp (centre 93.68 / 66.95 %
+    # of the map section, radius 56 of 1330 x 929 px), converted to the whole board
+    g['lund'] = group('lund', 'medium', [{'id': 0, 'box': [34.35, 59.12, 3.0, 10.06]}],
+                      'Explorer start ring of Lund, measured on img/cvl-board-map.webp.')
     g['exoticDisplay'] = group('exoticDisplay', 'low', [{'id': i, 'box': [2.5 + i * 0, 0, 0, 0]} for i in range(4)],
                                'NOT FOUND: stack + 3 tiles, top-left corner. Please mark them.')
 

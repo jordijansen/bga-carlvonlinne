@@ -281,15 +281,21 @@ export class Table {
             }
         }
 
-        // explorers in Lund (start location); [VERIFY] Lund position (slot group `lund`)
-        const lund = this.slots('cvl-board', 'lund')?.[0];
-        if (lund) {
-            const explorers = document.createElement('div');
-            explorers.classList.add('cvl-explorers');
-            for (const playerId of this.data.turnOrder) {
-                explorers.appendChild(this.piece(Number(playerId), 'explorer'));
+        // explorers, grouped per location: Lund on its ring, sketch locations on their sketch slot, sample locations on
+        // their tile
+        const byLocation: Record<string, number[]> = {};
+        for (const playerId of this.data.turnOrder) {
+            const location = this.data.pieces[`${playerId}`]?.explorer ?? 'Lund';
+            (byLocation[location] ??= []).push(Number(playerId));
+        }
+        for (const [location, players] of Object.entries(byLocation)) {
+            const slot = this.explorerSlot(location);
+            if (slot) {
+                const explorers = document.createElement('div');
+                explorers.classList.add('cvl-explorers');
+                explorers.append(...players.map(p => this.piece(p, 'explorer')));
+                this.onBoard(slot, slot.box, explorers, 'cvl-slot-explorers');
             }
-            this.onBoard(lund, lund.box, explorers, 'cvl-slot-lund');
         }
 
         // The score track is cropped from the board art: scores are shown in the player panels (BGA score counter).
@@ -337,6 +343,21 @@ export class Table {
             return button;
         });
         toolbar.querySelector('.cvl-board-views')!.append(...buttons);
+    }
+
+    /**
+     * The board slot an explorer stands on: 'Lund' = the start ring, a sample location name = its tile, a sketch
+     * location ('sketch<n>' or 'sketch-<n>', n = 0-3) = its sketch slot.
+     */
+    private explorerSlot(location: string): any | null {
+        if (location === 'Lund') {
+            return this.slots('cvl-board', 'lund')?.[0] ?? null;
+        }
+        const sketch = /^sketch-?(\d)$/i.exec(location);
+        if (sketch) {
+            return this.slots('cvl-board', 'mapSketchSpaces')?.[Number(sketch[1])] ?? null;
+        }
+        return this.slots('cvl-board', 'mapSamples')?.find(s => s.name === location) ?? null;
     }
 
     /** Size in px (before zoom) of a board slot box: sections are drawn at BOARD_SCALE x their sprite size. */

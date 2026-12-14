@@ -39,9 +39,9 @@
 
   // supplies / displays: next to the 3rd board section while they fit (then the rows stack in a column); on a row
   // of their own (narrow screens) they get the full width and the rows sit side by side
-  // board view buttons (Table.renderToolbar): one section only; the displays belong with the 3rd section
-  &[data-view="map"] > :not(#cvl-board-map),
-  &[data-view="garden"] > :not(#cvl-board-garden),
+  // board view buttons (Table.renderToolbar): one section only; the supplies stay visible in every view
+  &[data-view="map"] > :not(#cvl-board-map, #cvl-displays),
+  &[data-view="garden"] > :not(#cvl-board-garden, #cvl-displays),
   &[data-view="universities"] > :not(#cvl-board-rest, #cvl-displays) {
     display: none;
   }
@@ -55,9 +55,18 @@
     column-gap: 16px;
     padding: 0 8px;
 
-    // a supply fits its deck + 3 items on one line: deck (Table.ts ROW_DECK_WIDTH) + 3 cards / tiles (90 px) + gaps
+    // supply items sized so the 3 rows stacked (exotic samples, voyages, books) are as tall as the university board
+    // (929 px sprite at --board-scale = 517 px): 3 x (banner 27 + gap 6 + margins 12) + item heights (1 + 1.715 + 1) x
+    // width = 517 => ~105 px (measured on Studio)
+    --cvl-supply-item: 105px;
+
+    .cvl-row-items > .cvl-tile, .cvl-row-items > .cvl-card {
+      width: var(--cvl-supply-item);
+    }
+
+    // a supply fits its deck (Table.ts ROW_DECK_WIDTH) + 3 items on one line
     .cvl-row-items {
-      min-width: calc(60px + 3 * 90px + 3 * 6px);
+      min-width: calc(60px + 3 * var(--cvl-supply-item) + 3 * 6px);
     }
   }
 }
@@ -245,8 +254,11 @@
 
 // player board flower piles (bga-cards DiscardDeck, sized by the manager: Table.ts FLOWER_PX), centred in the
 // tray compartment
+// the deck's own box must be the card size (bga-cards sets --width / --height), else it is 0 px wide and the
+// absolutely positioned cards start at the compartment's centre
 .cvl-slot-flowers > .cvl-flower-pile {
-  width: auto !important;
+  width: var(--width) !important;
+  height: var(--height);
   margin: 0;
   .cvl-flower { width: 100%; height: 100%; }
 }

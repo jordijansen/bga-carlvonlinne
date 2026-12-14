@@ -73,6 +73,11 @@ html, .mode_3d #game_play_area_background {
   display: none !important;
 }
 
+// empty wrappers above the board take no space (no margin above the board)
+#jj-current-action-area:empty, #cvl-score-sheet-wrapper.cvl-hidden {
+  display: none !important;
+}
+
 #cvl-score-sheet-wrapper {
   display: flex;
   justify-content: center;

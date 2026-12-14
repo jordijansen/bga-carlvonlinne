@@ -2294,15 +2294,15 @@
   "lund": {
    "confidence": "medium",
    "verified": false,
-   "note": "The map's rightmost location (rulebook p.6 step 10: the starting space is Lund): the 70 x 72 pt image (board PDF xref 28).",
+   "note": "Explorer start ring of Lund (rulebook p.6 step 10), measured on img/cvl-board-map.webp: ring centre 93.68 / 66.95 % of the map, radius 56 px.",
    "slots": [
     {
      "id": 0,
      "box": [
-      34.44,
-      68.85,
-      2.62,
-      9.02
+      34.35,
+      59.12,
+      3.0,
+      10.06
      ]
     }
    ]
