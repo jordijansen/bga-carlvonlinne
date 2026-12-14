@@ -409,6 +409,11 @@ class NotificationManager {
     /** PlayerCounter changes (resources, taxonomy, lectures, knowledge): gamedatas.players[id][name]. */
     async notif_setPlayerCounter(args) {
         const player = this.game.gamedatas.players[args.playerId];
+        if (player && args.name === 'taxonomy' && args.value > args.oldValue && this.game.bga.gameui.bgaAnimationsActive()) {
+            // the marker walks space by space (an undo, a negative change, just jumps back)
+            const stepMs = Math.max(150, Math.min(400, this.game.getAnimationDuration()));
+            await this.game.table.animateTaxonomy(Number(args.playerId), Number(args.oldValue), Number(args.value), stepMs);
+        }
         if (player && args.name !== 'score') {
             player[args.name] = args.value;
             this.game.table.refresh();
@@ -817,6 +822,24 @@ class Table {
         }
         this.render();
     }
+    /**
+     * Moves a player's taxonomy marker one space at a time (clockwise) from step `from` to step `to`, `stepMs` per
+     * space. The table is redrawn afterwards by the caller, so the marker ends on its rendered space.
+     */
+    async animateTaxonomy(playerId, from, to, stepMs) {
+        const slot = document.getElementById(`cvl-taxonomy-${playerId}`);
+        const track = SLOTS['cvl-character-boards']?.['taxonomyTrack'] ?? [];
+        if (!slot || !track.length || to <= from) {
+            return;
+        }
+        slot.style.transition = `left ${stepMs}ms ease-in-out, top ${stepMs}ms ease-in-out`;
+        for (let step = from + 1; step <= to; step++) {
+            const [x, y] = track[step % track.length].box;
+            slot.style.left = `${x}%`;
+            slot.style.top = `${y}%`;
+            await new Promise(resolve => setTimeout(resolve, stepMs));
+        }
+    }
     /** Marks elements (by id) as selectable / selected; `onSelect` receives the clicks. */
     setSelection(selectable, selected = []) {
         this.selectable = selectable;
@@ -1182,7 +1205,7 @@ class Table {
         const taxonomy = SLOTS['cvl-character-boards']?.['taxonomyTrack'] ?? [];
         if (taxonomy.length) {
             const space = taxonomy[((Number(player.taxonomy) || 0) % taxonomy.length + taxonomy.length) % taxonomy.length];
-            this.place(character, space.box, this.marker(playerId), 'cvl-slot-marker cvl-slot-taxonomy');
+            this.place(character, space.box, this.marker(playerId), 'cvl-slot-marker cvl-slot-taxonomy').id = `cvl-taxonomy-${playerId}`;
         }
         const board = area.querySelector('.cvl-player-board');
         const t = (tile) => tileSprite(tile, this.colourIndex);

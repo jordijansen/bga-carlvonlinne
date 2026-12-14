@@ -133,7 +133,7 @@ export class Game {
     }
 
     // UTILS
-    private getAnimationDuration() {
+    public getAnimationDuration() {
         const prefValue = Number(this.bga.userPreferences.get(104));
         let duration = 50;
         if (prefValue === 2) {

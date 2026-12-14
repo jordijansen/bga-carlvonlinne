@@ -31,6 +31,11 @@ export class NotificationManager {
     /** PlayerCounter changes (resources, taxonomy, lectures, knowledge): gamedatas.players[id][name]. */
     public async notif_setPlayerCounter(args: SetPlayerCounterArgs) {
         const player = this.game.gamedatas.players[args.playerId];
+        if (player && args.name === 'taxonomy' && args.value > args.oldValue && this.game.bga.gameui.bgaAnimationsActive()) {
+            // the marker walks space by space (an undo, a negative change, just jumps back)
+            const stepMs = Math.max(150, Math.min(400, this.game.getAnimationDuration()));
+            await this.game.table.animateTaxonomy(Number(args.playerId), Number(args.oldValue), Number(args.value), stepMs);
+        }
         if (player && args.name !== 'score') {
             (player as any)[args.name] = args.value;
             this.game.table.refresh();

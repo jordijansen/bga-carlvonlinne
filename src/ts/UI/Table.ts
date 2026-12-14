@@ -124,6 +124,25 @@ export class Table {
         this.render();
     }
 
+    /**
+     * Moves a player's taxonomy marker one space at a time (clockwise) from step `from` to step `to`, `stepMs` per
+     * space. The table is redrawn afterwards by the caller, so the marker ends on its rendered space.
+     */
+    public async animateTaxonomy(playerId: number, from: number, to: number, stepMs: number) {
+        const slot = document.getElementById(`cvl-taxonomy-${playerId}`);
+        const track = SLOTS['cvl-character-boards']?.['taxonomyTrack'] ?? [];
+        if (!slot || !track.length || to <= from) {
+            return;
+        }
+        slot.style.transition = `left ${stepMs}ms ease-in-out, top ${stepMs}ms ease-in-out`;
+        for (let step = from + 1; step <= to; step++) {
+            const [x, y] = track[step % track.length].box;
+            slot.style.left = `${x}%`;
+            slot.style.top = `${y}%`;
+            await new Promise(resolve => setTimeout(resolve, stepMs));
+        }
+    }
+
     /** Marks elements (by id) as selectable / selected; `onSelect` receives the clicks. */
     public setSelection(selectable: string[], selected: string[] = []) {
         this.selectable = selectable;
@@ -535,7 +554,7 @@ export class Table {
         const taxonomy = SLOTS['cvl-character-boards']?.['taxonomyTrack'] ?? [];
         if (taxonomy.length) {
             const space = taxonomy[((Number(player.taxonomy) || 0) % taxonomy.length + taxonomy.length) % taxonomy.length];
-            this.place(character, space.box, this.marker(playerId), 'cvl-slot-marker cvl-slot-taxonomy');
+            this.place(character, space.box, this.marker(playerId), 'cvl-slot-marker cvl-slot-taxonomy').id = `cvl-taxonomy-${playerId}`;
         }
 
         const board = area.querySelector('.cvl-player-board') as HTMLElement;
