@@ -365,7 +365,8 @@
 // reward / action icons inline in logs, titles and buttons (UI/Icons.ts)
 .cvl-icon {
   display: inline-block;
-  width: 1.6em;
+  width: 2.2em;
   vertical-align: middle;
-  margin: -0.2em 0.1em;
+  // negative vertical margin: the bigger icon doesn't make log lines / buttons taller
+  margin: -0.5em 0.1em;
 }
