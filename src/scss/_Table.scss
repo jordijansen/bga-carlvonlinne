@@ -268,10 +268,8 @@
   transition: rotate 0.5s ease-in-out;
 }
 
+// a whiteblock per player (BGA: 10 px padding)
 .cvl-player-area {
-  border: 3px solid var(--player-color);
-  border-radius: 8px;
-  padding: 8px;
 
   // header: player name on the brown rulebook banner (Game.scss .cvl-banner), resource counters next to it
   .cvl-player-header {
@@ -285,9 +283,9 @@
   .cvl-player-name {
     font-size: 17px;
     min-width: 160px;
-    // a stripe of the player colour on the banner's left end
-    box-shadow: inset 6px 0 0 var(--player-color);
-    padding-left: 14px;
+    // the name in the player colour, with a light outline so dark colours (purple) stay readable on the brown banner
+    color: var(--player-color);
+    text-shadow: 0 0 2px #f6e9bf, 0 0 2px #f6e9bf, 0 0 1px #f6e9bf;
   }
 
   .cvl-counters {
@@ -302,8 +300,11 @@
 
     .cvl-counter-icon {
       width: 30px;
-      border-radius: 50%;
+      border-radius: 4px; // containers and tools are square tokens
       box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    }
+    &[data-res="coins"] .cvl-counter-icon {
+      border-radius: 50%;
     }
     .cvl-counter-value {
       font-weight: 800;
@@ -320,11 +321,11 @@
   }
 
   // character board + player board flush, same height, together as wide as the 740 px game width minus the area's
-  // border and padding (2 x (3 + 8) px). Width shares from the sprite ratios: 320/852 and 1089/681.
+  // whiteblock padding (2 x 10 px). Width shares from the sprite ratios: 320/852 and 1089/681.
   .cvl-player-boards {
     --cvl-character-share: calc((320 / 852) / (320 / 852 + 1089 / 681));
     display: flex;
-    width: calc(740px - 2 * (3px + 8px));
+    width: calc(740px - 2 * 10px);
     max-width: 100%;
     flex-shrink: 0;
 

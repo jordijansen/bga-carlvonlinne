@@ -20,8 +20,8 @@ const BOARD_SCALE = 740 / 1330;
 /** Width in px of a deck shown in a display row. */
 const ROW_DECK_WIDTH = 60;
 /**
- * Flower tile size in px in the player board's tray compartments: the player board is 740 - 22 px (area border +
- * padding) minus the character board share (_Table.scss .cvl-player-boards) = ~581 x 364 px; a compartment is
+ * Flower tile size in px in the player board's tray compartments: the player board is 740 - 20 px (whiteblock
+ * padding) minus the character board share (_Table.scss .cvl-player-boards) = ~583 x 365 px; a compartment is
  * 6.1 x 9.2 % (~35 x 33 px): the square tiles fill its height, flush (DiscardDeck without shift).
  */
 const FLOWER_PX = 33;
@@ -417,7 +417,7 @@ export class Table {
         const pid = `${playerId}`;
         const area = document.createElement('div');
         area.id = `cvl-player-area-${playerId}`;
-        area.classList.add('cvl-player-area');
+        area.classList.add('cvl-player-area', 'whiteblock');
         area.style.setProperty('--player-color', `#${player.color}`);
         // header: name on the rulebook banner, then the resource counters (token art + number)
         const counter = (key: string, sheet: string, index: number, label: string) => `
@@ -518,7 +518,7 @@ export class Table {
                 maxHorizontalShift: 0,
                 maxVerticalShift: 0,
                 maxRotation: 0,
-                counter: {show: true, position: 'top-right', extraClasses: 'round', size: FLOWER_COUNTER_PX / (2 * FLOWER_PX) * 100},
+                counter: {show: true, position: 'bottom', extraClasses: 'round', size: FLOWER_COUNTER_PX / (2 * FLOWER_PX) * 100},
             });
             deck.addCards(this.tilesIn('flowerSupply', pid).filter(tile => tile.typeArg === Number(section.id)));
         }
