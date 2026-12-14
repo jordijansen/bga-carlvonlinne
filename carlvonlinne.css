@@ -2031,6 +2031,9 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
 #cvl-board-area #cvl-board-rest {
   width: calc(1278 * var(--board-scale));
 }
+#cvl-board-area[data-view=map] > :not(#cvl-board-map), #cvl-board-area[data-view=garden] > :not(#cvl-board-garden), #cvl-board-area[data-view=universities] > :not(#cvl-board-rest, #cvl-displays) {
+  display: none;
+}
 #cvl-board-area #cvl-displays {
   flex: 1 1 240px;
   display: flex;
@@ -2038,6 +2041,25 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   align-content: flex-start;
   column-gap: 16px;
   padding: 0 8px;
+}
+#cvl-board-area #cvl-displays .cvl-row-items {
+  min-width: 348px;
+}
+
+#cvl-board-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+}
+#cvl-board-toolbar .cvl-board-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#cvl-board-toolbar .cvl-board-views .bgabutton {
+  margin: 0;
 }
 
 .cvl-tile-BasicLens {

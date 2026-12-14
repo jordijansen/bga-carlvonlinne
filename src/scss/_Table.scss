@@ -39,6 +39,13 @@
 
   // supplies / displays: next to the 3rd board section while they fit (then the rows stack in a column); on a row
   // of their own (narrow screens) they get the full width and the rows sit side by side
+  // board view buttons (Table.renderToolbar): one section only; the displays belong with the 3rd section
+  &[data-view="map"] > :not(#cvl-board-map),
+  &[data-view="garden"] > :not(#cvl-board-garden),
+  &[data-view="universities"] > :not(#cvl-board-rest, #cvl-displays) {
+    display: none;
+  }
+
   #cvl-displays {
     flex: 1 1 240px;
     display: flex;
@@ -46,6 +53,29 @@
     align-content: flex-start;
     column-gap: 16px;
     padding: 0 8px;
+
+    // a supply fits its deck + 3 items on one line: deck (Table.ts ROW_DECK_WIDTH) + 3 cards / tiles (90 px) + gaps
+    .cvl-row-items {
+      min-width: calc(60px + 3 * 90px + 3 * 6px);
+    }
+  }
+}
+
+#cvl-board-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+
+  .cvl-board-views {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+
+    .bgabutton {
+      margin: 0;
+    }
   }
 }
 

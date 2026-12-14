@@ -603,7 +603,8 @@ class Table {
         });
         document.getElementById('cvl-game').insertAdjacentHTML('beforeend', `
             <div id="cvl-table">
-                <div id="cvl-board-area">
+                <div id="cvl-board-toolbar"></div>
+                <div id="cvl-board-area" data-view="all">
                     ${BOARD_SECTIONS.map(s => `<div id="${s}" class="cvl-board-section cvl-sprite cvl-slot-host" data-sheet="${s}" data-index="0"></div>`).join('')}
                     <div id="cvl-displays"></div>
                 </div>
@@ -797,7 +798,30 @@ class Table {
         const d = document.getElementById('cvl-displays');
         this.row(d, 'cvl-voyage-display', _('Voyage cards'), this.cardsIn('voyageDisplay').map(c), 'voyageDeck');
         this.row(d, 'cvl-book-display', _('Books'), this.cardsIn('bookDisplay').map(c), 'bookDeck');
-        d.insertAdjacentHTML('beforeend', `<div class="cvl-row"><div class="cvl-row-label cvl-banner">${_('Round')} ${this.data.round} / 5</div></div>`);
+        this.renderToolbar();
+    }
+    /** Above the board: the round, and buttons to show the whole board or one of its sections. */
+    renderToolbar() {
+        const toolbar = document.getElementById('cvl-board-toolbar');
+        toolbar.innerHTML = `<div id="cvl-round" class="cvl-banner">${_('Round')} ${this.data.round} / 5</div><div class="cvl-board-views"></div>`;
+        const area = document.getElementById('cvl-board-area');
+        const views = [['all', _('All')], ['map', _('Map')], ['garden', _('Garden')], ['universities', _('Universities')]];
+        const buttons = views.map(([view, label]) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.dataset.view = view;
+            button.innerText = label;
+            button.classList.add('bgabutton', view === area.dataset.view ? 'bgabutton_blue' : 'bgabutton_gray');
+            button.addEventListener('click', () => {
+                area.dataset.view = view;
+                buttons.forEach(b => {
+                    b.classList.toggle('bgabutton_blue', b === button);
+                    b.classList.toggle('bgabutton_gray', b !== button);
+                });
+            });
+            return button;
+        });
+        toolbar.querySelector('.cvl-board-views').append(...buttons);
     }
     /** Size in px (before zoom) of a board slot box: sections are drawn at BOARD_SCALE x their sprite size. */
     slotPx(slot, box) {
