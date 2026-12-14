@@ -327,8 +327,9 @@ class PlayerPerformAction extends UndoGameState {
     /** Microscope: an open space on the turn order tile (its reward in the button). */
     initTurnOrderToken(args) {
         this.select(args.spaces.map(s => `cvl-turn-order-space-${s.space}`), (id) => this.perform({ space: Number(id.split('-').pop()) }));
+        const ordinals = [_('1st'), _('2nd'), _('3rd'), _('4th')];
         for (const { space, reward } of args.spaces) {
-            const label = reward ? `${space + 1}: ${reward.amount} ${iconHtml(reward.type)}` : `${space + 1}`;
+            const label = reward ? `${ordinals[space]}: ${reward.amount} ${iconHtml(reward.type)}` : ordinals[space];
             this.addActionButton(label, () => this.perform({ space }), { id: `cvl-turn-order-button-${space}` });
         }
     }
