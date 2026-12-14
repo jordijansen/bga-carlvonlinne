@@ -2275,10 +2275,37 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   border-radius: 8px;
   padding: 8px;
 }
+.cvl-player-area .cvl-player-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 8px;
+}
 .cvl-player-area .cvl-player-name {
-  font-weight: bold;
-  color: var(--player-color);
-  margin-bottom: 4px;
+  font-size: 17px;
+  min-width: 160px;
+  box-shadow: inset 6px 0 0 var(--player-color);
+  padding-left: 14px;
+}
+.cvl-player-area .cvl-counters {
+  display: flex;
+  gap: 12px;
+}
+.cvl-player-area .cvl-counter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.cvl-player-area .cvl-counter .cvl-counter-icon {
+  width: 30px;
+  border-radius: 50%;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+.cvl-player-area .cvl-counter .cvl-counter-value {
+  font-weight: 800;
+  font-size: 18px;
+  min-width: 1.2em;
 }
 .cvl-player-area .cvl-player-columns {
   display: flex;
@@ -2302,12 +2329,12 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
 .cvl-player-area .cvl-player-boards .cvl-character-board, .cvl-player-area .cvl-player-boards .cvl-player-board {
   width: 100%;
 }
+.cvl-player-area .cvl-player-boards .cvl-slot-taxonomy > .cvl-piece-marker {
+  width: 100% !important;
+}
 .cvl-player-area .cvl-player-side {
   flex: 1;
   min-width: 300px;
-}
-.cvl-player-area .cvl-resources {
-  margin-top: 6px;
 }
 
 :root {

@@ -419,8 +419,21 @@ export class Table {
         area.id = `cvl-player-area-${playerId}`;
         area.classList.add('cvl-player-area');
         area.style.setProperty('--player-color', `#${player.color}`);
+        // header: name on the rulebook banner, then the resource counters (token art + number)
+        const counter = (key: string, sheet: string, index: number, label: string) => `
+            <div class="cvl-counter" data-res="${key}" title="${label}">
+                <div class="cvl-sprite cvl-counter-icon" data-sheet="${sheet}" data-index="${index}"></div>
+                <span id="cvl-${key}-${playerId}" class="cvl-counter-value">${player[key] ?? 0}</span>
+            </div>`;
         area.innerHTML = `
-            <div class="cvl-player-name"></div>
+            <div class="cvl-player-header">
+                <div class="cvl-player-name cvl-banner"></div>
+                <div class="cvl-counters">
+                    ${counter('containers', 'cvl-resources', 0, _('Containers'))}
+                    ${counter('tools', 'cvl-resources', 1, _('Tools'))}
+                    ${counter('coins', 'cvl-coins', 0, _('Coins'))}
+                </div>
+            </div>
             <div class="cvl-player-columns">
                 <div class="cvl-player-boards">
                     <div class="cvl-character-column"></div>
@@ -435,7 +448,14 @@ export class Table {
 
         // character board: starter side, marked S (rulebook p.5 step 2) = the punchboard front; the base game
         // character doesn't matter (the advanced side is the back)
-        area.querySelector('.cvl-character-column')!.appendChild(sprite('cvl-character-boards', this.colourIndex(playerId), {classes: 'cvl-character-board'}));
+        const character = sprite('cvl-character-boards', this.colourIndex(playerId), {classes: 'cvl-character-board cvl-slot-host'});
+        area.querySelector('.cvl-character-column')!.appendChild(character);
+        // taxonomy marker: a player marker on its taxonomy track space (counter `taxonomy`, 0 = top / start, clockwise)
+        const taxonomy = SLOTS['cvl-character-boards']?.['taxonomyTrack'] ?? [];
+        if (taxonomy.length) {
+            const space = taxonomy[((Number(player.taxonomy) || 0) % taxonomy.length + taxonomy.length) % taxonomy.length];
+            this.place(character, space.box, this.marker(playerId), 'cvl-slot-marker cvl-slot-taxonomy');
+        }
 
         const board = area.querySelector('.cvl-player-board') as HTMLElement;
         const t = (tile: Tile) => tileSprite(tile, this.colourIndex);
@@ -502,8 +522,5 @@ export class Table {
             });
             deck.addCards(this.tilesIn('flowerSupply', pid).filter(tile => tile.typeArg === Number(section.id)));
         }
-        const r = (key: keyof CarlVonLinnePlayer, label: string) => `<span class="cvl-res" data-res="${String(key)}">${label}: ${player[key]}</span>`;
-        side.insertAdjacentHTML('beforeend', `<div class="cvl-resources">
-            ${r('containers', _('Containers'))} ${r('tools', _('Tools'))} ${r('coins', _('Coins'))} ${r('taxonomy', _('Taxonomy'))}</div>`);
     }
 }

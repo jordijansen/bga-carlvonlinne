@@ -519,9 +519,27 @@ def overlay(name, pdf, page_no, groups, scale=1.0):
     img.save(PREVIEWS / f'slots-{name}.jpg', quality=85)
 
 
+# ---------------- character board (starter side) ----------------
+
+def character_board():
+    """Taxonomy track: 6 spaces around the wheel, measured on img/cvl-character-boards.webp (identical on the 4 starter
+    sides). Wheel centre 50 / 81.2 % of the 320 x 852 px sprite, spaces between radius 100 and 132 px; dividers at
+    32, 92, 152, 214, 273, 329 deg clockwise from the top, so space 0 (top, the start) is centred at 0 deg."""
+    import math
+    w, h, cx, cy, r, size = 320, 852, 160, 0.812 * 852, 116, 34
+    angles = [0.5, 62, 122, 183, 243.5, 301]
+    slots = []
+    for i, a in enumerate(angles):
+        x, y = cx + r * math.sin(math.radians(a)), cy - r * math.cos(math.radians(a))
+        slots.append({'id': i, 'box': [round((x - size / 2) / w * 100, 2), round((y - size / 2) / h * 100, 2),
+                                       round(size / w * 100, 2), round(size / h * 100, 2)]})
+    return {'taxonomyTrack': group('taxonomyTrack', 'medium', slots,
+                                   'Taxonomy track spaces clockwise from the top (0 = start); measured on the starter side sprite.')}
+
+
 def main():
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
-    new = {'cvl-board': board(), 'cvl-player-board': player_board()}
+    new = {'cvl-board': board(), 'cvl-player-board': player_board(), 'cvl-character-boards': character_board()}
     for sheet, groups in new.items():  # keep verified groups
         for gname, g in groups.items():
             if old.get(sheet, {}).get(gname, {}).get('verified'):
