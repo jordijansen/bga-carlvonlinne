@@ -18,7 +18,7 @@ for sheet, m in sprites.items():
     cols, rows, count = m['cols'], m['rows'], m['count']
     w, h = m['sprite']
     scss.append(f'.cvl-sprite[data-sheet="{sheet}"] {{')
-    scss.append(f'  background-image: url("img/{sheet}.webp");')
+    scss.append(f'  background-image: url("{m["file"]}");')
     scss.append(f'  background-size: {cols * 100}% {rows * 100}%;')
     scss.append(f'  aspect-ratio: {w} / {h};')
     for i in range(count):

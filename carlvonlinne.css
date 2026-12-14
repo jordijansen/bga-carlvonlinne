@@ -1161,21 +1161,12 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   background-position: 100% 0%;
 }
 
-.cvl-sprite[data-sheet=cvl-player-board-a] {
-  background-image: url("img/cvl-player-board-a.webp");
+.cvl-sprite[data-sheet=cvl-player-board] {
+  background-image: url("img/cvl-player-board.jpg");
   background-size: 100% 100%;
   aspect-ratio: 1089/681;
 }
-.cvl-sprite[data-sheet=cvl-player-board-a][data-index="0"] {
-  background-position: 0% 0%;
-}
-
-.cvl-sprite[data-sheet=cvl-player-board-b] {
-  background-image: url("img/cvl-player-board-b.webp");
-  background-size: 100% 100%;
-  aspect-ratio: 1089/681;
-}
-.cvl-sprite[data-sheet=cvl-player-board-b][data-index="0"] {
+.cvl-sprite[data-sheet=cvl-player-board][data-index="0"] {
   background-position: 0% 0%;
 }
 

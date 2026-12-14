@@ -1000,7 +1000,8 @@
   "bytes": 17834,
   "sha1": "d5d549636911"
  },
- "cvl-player-board-a": {
+ "cvl-player-board": {
+  "file": "img/cvl-player-board.jpg",
   "cols": 1,
   "rows": 1,
   "sprite": [
@@ -1008,27 +1009,13 @@
    681
   ],
   "count": 1,
-  "file": "img/cvl-player-board-a.webp",
-  "sources": [
-   "Linne - Player board V23 - A.pdf#1"
-  ],
-  "bytes": 121378,
-  "sha1": "2604e4917249"
- },
- "cvl-player-board-b": {
-  "cols": 1,
-  "rows": 1,
-  "sprite": [
-   1089,
-   681
-  ],
-  "count": 1,
-  "file": "img/cvl-player-board-b.webp",
-  "sources": [
-   "Linne - Player board V23 - B.pdf#1"
-  ],
-  "bytes": 109146,
-  "sha1": "8e47c57eb0c6"
+  "fronts": 1,
+  "backs": 0,
+  "backOf": [],
+  "external": true,
+  "bytes": 467835,
+  "sha1": "7400337bb582",
+  "sources": "hand-made by the user"
  },
  "cvl-player-board-c": {
   "cols": 1,

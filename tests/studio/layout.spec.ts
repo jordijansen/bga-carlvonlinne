@@ -6,6 +6,27 @@ import {expectNoGameErrors, openTable, tableId} from './studio';
  * Decks (bga-cards Deck, PileManager): the deck is drawn at its slot's size, its top card fills it, and the
  * built-in counter fits inside it.
  */
+/** The player board is the hand-made img/cvl-player-board.jpg: its image loads and keeps the 1089 x 681 proportions. */
+test('player board image loads', async ({page}) => {
+    const {game, errors} = await openTable(page, tableId());
+    const res = await game.evaluate(async () => {
+        const board = document.querySelector('.cvl-player-board') as HTMLElement | null;
+        if (!board) return null;
+        const url = getComputedStyle(board).backgroundImage.replace(/^url\("?|"?\)$/g, '');
+        const img = new Image();
+        img.src = url;
+        await img.decode().catch(() => null);
+        const b = board.getBoundingClientRect();
+        return {url, natural: [img.naturalWidth, img.naturalHeight], ratio: b.width / b.height};
+    });
+    console.log(JSON.stringify(res));
+    expect(res, 'player board drawn').not.toBeNull();
+    expect(res!.url).toContain('cvl-player-board.jpg');
+    expect(res!.natural).toEqual([1089, 681]);
+    expect(Math.abs(res!.ratio - 1089 / 681)).toBeLessThan(0.02);
+    expectNoGameErrors(errors);
+});
+
 test('decks fill their slot, card and counter fit the deck', async ({page}) => {
     const {game, errors} = await openTable(page, tableId());
     const decks = await game.evaluate(() => {

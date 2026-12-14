@@ -88,24 +88,6 @@
       ],
       "_note": "crop 92 px (at scale 1.4) from all sides removes the score track; split points in % of the uncropped trim width"
     },
-    "cvl-player-board-a": {
-      "file": "Linne - Player board V23 - A.pdf",
-      "pages": [
-        1,
-        2,
-        3
-      ],
-      "scale": 1.2
-    },
-    "cvl-player-board-b": {
-      "file": "Linne - Player board V23 - B.pdf",
-      "pages": [
-        1,
-        2,
-        3
-      ],
-      "scale": 1.2
-    },
     "cvl-player-board-c": {
       "file": "Linne - Player board V23 - C.pdf",
       "pages": [
@@ -513,6 +495,13 @@
       "start-tiles": {
         "backs": "one"
       }
+    }
+  },
+  "external": {
+    "_doc": "Sheets made by hand by the user (also listed in handEdited): render.py only reads their size into misc/sprites.json, never writes them.",
+    "cvl-player-board": {
+      "file": "img/cvl-player-board.jpg",
+      "note": "dual-layered player board (same size and layout as Player board V23 A page 1, so the player board slots apply)"
     }
   }
 }

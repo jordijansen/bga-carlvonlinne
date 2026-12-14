@@ -459,6 +459,16 @@ def main():
         if args.preview:
             preview(name, sheet)
         print(f"{name}: {index[name]['count']} sprites {index[name]['sprite']} -> {webp.stat().st_size / 1e6:.2f} MB")
+    # hand-made sheets (sheets.json external): only read their size, never write them
+    for name, spec in CFG.get('external', {}).items():
+        if name.startswith('_'):
+            continue
+        path = ROOT / spec['file']
+        with Image.open(path) as im:
+            size = list(im.size)
+        index[name] = {'file': spec['file'], 'cols': 1, 'rows': 1, 'sprite': size, 'count': 1, 'fronts': 1, 'backs': 0,
+                       'backOf': [], 'external': True, 'bytes': path.stat().st_size,
+                       'sha1': hashlib.sha1(path.read_bytes()).hexdigest()[:12], 'sources': 'hand-made by the user'}
     index_path.write_text(json.dumps(dict(sorted(index.items())), indent=1, ensure_ascii=False))
     total = sum(v['bytes'] for v in index.values())
     print(f'total {total / 1e6:.2f} MB in {len(index)} sheets')

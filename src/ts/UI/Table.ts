@@ -342,7 +342,7 @@ export class Table {
             <div class="cvl-player-columns">
                 <div class="cvl-character-column"></div>
                 <div class="cvl-player-board-column">
-                    <div id="cvl-player-board-${playerId}" class="cvl-player-board cvl-sprite cvl-slot-host" data-sheet="cvl-player-board-a" data-index="0"></div>
+                    <div id="cvl-player-board-${playerId}" class="cvl-player-board cvl-sprite cvl-slot-host" data-sheet="cvl-player-board" data-index="0"></div>
                 </div>
                 <div class="cvl-player-side"></div>
             </div>`;
