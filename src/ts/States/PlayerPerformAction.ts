@@ -1,5 +1,6 @@
 import {Game} from "../Game";
 import {UndoGameState} from "./UndoGameState";
+import {iconHtml, iconName} from "../UI/Icons";
 
 /**
  * The UI of the pending action: one branch per PHP action that needs input (`args.action.type` is the PHP short class
@@ -98,7 +99,7 @@ export class PlayerPerformAction extends UndoGameState {
                 this.bga.statusBar.setTitle(_('Wild lens (1 coin): choose the action to copy'));
                 this.bga.statusBar.removeActionButtons();
                 for (const action of args.wildActions) {
-                    this.addActionButton(_(action.name), () => chooseInstrument(action.lens), {id: `cvl-wild-${action.lens}`});
+                    this.addActionButton(`${iconHtml(action.lens)} ${_(action.name)}`, () => chooseInstrument(action.lens), {id: `cvl-wild-${action.lens}`});
                 }
                 this.addActionButton(_('Cancel'), () => this.restart(), {color: 'secondary'});
                 this.select([], () => {}, [`cvl-tile-${id}`]);
@@ -134,7 +135,8 @@ export class PlayerPerformAction extends UndoGameState {
     /** A reward with a choice: one button per option (tool or container, track, knowledge type). */
     private initGainReward(args: { options: { type: string, name: string }[] }) {
         for (const option of args.options) {
-            this.addActionButton(_(option.name), () => this.perform({option: option.type}), {id: `cvl-reward-${option.type}`});
+            const label = iconName(option.type) ? iconHtml(option.type) : _(option.name);
+            this.addActionButton(label, () => this.perform({option: option.type}), {id: `cvl-reward-${option.type}`});
         }
     }
 
@@ -146,12 +148,8 @@ export class PlayerPerformAction extends UndoGameState {
     /** Microscope: an open space on the turn order tile (its reward in the button). */
     private initTurnOrderToken(args: { spaces: { space: number, reward: Reward | null }[] }) {
         this.select(args.spaces.map(s => `cvl-turn-order-space-${s.space}`), (id) => this.perform({space: Number(id.split('-').pop())}));
-        const names: Record<string, string> = {
-            coin: _('coin(s)'), tool: _('tool(s)'), container: _('container(s)'), taxonomy: _('taxonomy step(s)'),
-            lecture_green: _('green lecture(s)'), lecture_orange: _('orange lecture(s)'), lecture_purple: _('purple lecture(s)'),
-        };
         for (const {space, reward} of args.spaces) {
-            const label = reward ? `${space + 1}: ${reward.amount} ${names[reward.type] ?? reward.type}` : `${space + 1}`;
+            const label = reward ? `${space + 1}: ${reward.amount} ${iconHtml(reward.type)}` : `${space + 1}`;
             this.addActionButton(label, () => this.perform({space}), {id: `cvl-turn-order-button-${space}`});
         }
     }

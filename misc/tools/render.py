@@ -432,6 +432,34 @@ def build_wooden_pieces(index, only):
     return sheets
 
 
+# Reward icons for logs and buttons: the raster images of the rulebook's icon legend (p.36), by image xref, in sprite
+# index order. The client maps reward types to these names (src/ts/UI/Icons.ts).
+ICONS = [
+    ('coin', 953), ('container', 969), ('tool', 959), ('points', 991), ('taxonomy', 987), ('lens', 990),
+    ('lecture_green', 937), ('lecture_orange', 958), ('lecture_purple', 971), ('lecture_any', 963),
+    ('knowledge_any', 950), ('turn_order', 974),
+    ('explore', 960), ('research', 1007), ('correspond', 965), ('grow', 1008), ('sail', 964), ('wild', 949),
+]
+
+
+def build_icons(index, only):
+    if only and 'cvl-icons' not in only:
+        return {}
+    import io
+    doc = pymupdf.open(ASSETS / 'Carl von Linne  Rulebook v11.pdf')
+    size = 64
+    images = []
+    for _, xref in ICONS:
+        img = Image.open(io.BytesIO(doc.extract_image(xref)['image'])).convert('RGBA')
+        img.thumbnail((size, size), Image.LANCZOS)
+        images.append(img)
+    sheet, meta = build_sheet('cvl-icons', images, cols=6)
+    index['cvl-icons'] = {**meta, 'file': 'img/cvl-icons.webp', 'fronts': len(images), 'backs': 0, 'backOf': [None] * len(images),
+                          'names': [], 'icons': [n for n, _ in ICONS], 'sources': 'rulebook p.36 icon legend (raster images)'}
+    index['cvl-icons'].pop('names')
+    return {'cvl-icons': sheet}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--preview', action='store_true')
@@ -452,6 +480,7 @@ def main():
             sheets.update(build_board(name, spec, index))
     sheets.update(build_punchboard(index, only))
     sheets.update(build_wooden_pieces(index, only))
+    sheets.update(build_icons(index, only))
     for name, sheet in sheets.items():
         webp = save_webp(name, sheet, CFG.get('quality', {}).get(name, 82))
         index[name]['bytes'] = webp.stat().st_size

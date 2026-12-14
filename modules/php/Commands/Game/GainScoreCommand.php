@@ -18,7 +18,7 @@ class GainScoreCommand extends BaseCommand
     public function do()
     {
         Game::$instance->bga->playerScore->inc($this->playerId, $this->amount,
-            new NotificationMessage(clienttranslate('${player_name} scores ${absInc} point(s)'), ['playerId' => $this->playerId]));
+            new NotificationMessage(clienttranslate('${player_name} scores ${absInc} ${resource}'), ['playerId' => $this->playerId, 'resource' => 'points']));
     }
 
     public function undo()

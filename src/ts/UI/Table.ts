@@ -67,8 +67,11 @@ export function nearestColour(code: string | undefined): number {
 export class Table {
     /** Flower tiles in the player board's supply piles (bga-cards AllVisibleDeck per section). */
     private flowerManager: InstanceType<typeof BgaCards.Manager<Tile>>;
-    /** bga-cards stocks of the current rendering, removed on refresh. */
-    private stocks: { remove(): void }[] = [];
+    /**
+     * bga-cards decks by element id, kept across refreshes: a refresh re-attaches the same element and only updates
+     * its count / cards, so decks don't flash (destroying and recreating them did, e.g. on Undo).
+     */
+    private decks: Record<string, { element: HTMLElement, stock: any }> = {};
     /** Element ids the player can click (class cvl-selectable) / has selected (cvl-selected); kept across refreshes. */
     private selectable: string[] = [];
     private selected: string[] = [];
@@ -111,11 +114,7 @@ export class Table {
 
     /** Redraws the table from gamedatas (after a notification changed it); the selection is kept. */
     public refresh() {
-        this.stocks.forEach(stock => stock.remove());
-        this.stocks = [];
-        // card elements of removed stocks can outlive them (e.g. mid-animation, outside the stock element); the new
-        // stocks reuse their ids, which bga-cards rejects ("card element exists but is not attached to any Stock")
-        document.querySelectorAll('.cvl-pile, .cvl-flower-card').forEach(element => element.remove());
+        // deck elements are detached here (with their cards) and re-attached by render()
         for (const section of BOARD_SECTIONS) {
             document.getElementById(section)!.innerHTML = '';
         }
@@ -305,12 +304,15 @@ export class Table {
             if (top) {
                 this.onBoard(toTile, toTile.box, t(top), 'cvl-slot-turn-order-tile');
                 const [x, y, w, h] = toTile.box as Box;
-                for (let space = 0; space < 4; space++) {
+                // space centres in % of the tile width, measured on the punchboard (reward icons of spaces 1-3 at
+                // 39 / 62 / 85 %, pitch 23 %); a space is as tall as the tile and a quarter of its width
+                [0.16, 0.39, 0.62, 0.85].forEach((centre, space) => {
                     const playerId = this.data.nextTurnOrder?.[`${space}`];
                     const token = playerId ? this.piece(Number(playerId), 'turn-order') : null;
-                    const slot = this.onBoard(toTile, [x + w * space / 4, y + h * 0.35, w / 4, h * 0.65], token, 'cvl-slot-turn-order-space');
+                    const sw = w * 0.22;
+                    const slot = this.onBoard(toTile, [x + w * centre - sw / 2, y, sw, h], token, 'cvl-slot-turn-order-space');
                     slot.id = `cvl-turn-order-space-${space}`;
-                }
+                });
             }
         }
         const sketchDecks = this.slots('cvl-board', 'sketchDecks') ?? [];
@@ -429,21 +431,38 @@ export class Table {
 
     /** A face-down deck on a board slot: a bga-cards Deck (built-in counter) drawn at the slot's size. */
     private deck(slot: any, id: string, sheet: string, count: number, classes: string) {
-        const element = document.createElement('div');
+        const cached = this.decks[id];
+        const element = cached?.element ?? document.createElement('div');
         element.id = id;
         this.onBoard(slot, slot.box, element, classes);
-        const [w, h] = this.slotPx(slot, slot.box);
-        this.stocks.push(this.game.pileManager.createDeck(element, sheet, count, w, h));
+        if (cached) {
+            this.updateCount(cached.stock, count);
+        } else {
+            const [w, h] = this.slotPx(slot, slot.box);
+            this.decks[id] = {element, stock: this.game.pileManager.createDeck(element, sheet, count, w, h)};
+        }
     }
 
     /** A face-down deck in a row (displays without a board position): a bga-cards Deck with its counter. */
     private rowDeck(id: string, sheet: string, count: number): HTMLElement {
+        const cached = this.decks[id];
+        if (cached) {
+            this.updateCount(cached.stock, count);
+            return cached.element;
+        }
         const element = document.createElement('div');
         element.id = id;
         element.classList.add('cvl-row-deck');
+        this.decks[id] = {element, stock: null};
         // created once the row is in the DOM (bga-cards needs the element there)
-        setTimeout(() => element.isConnected && this.stocks.push(this.game.pileManager.createDeck(element, sheet, count, ROW_DECK_WIDTH)));
+        setTimeout(() => this.decks[id].stock = this.game.pileManager.createDeck(element, sheet, count, ROW_DECK_WIDTH));
         return element;
+    }
+
+    private updateCount(stock: any, count: number) {
+        if (stock && stock.getCardNumber() !== count) {
+            stock.setCardNumber(count);
+        }
     }
 
     /** Player marker (wooden disc); player id 0 = setup card dummy. */
@@ -530,7 +549,7 @@ export class Table {
         }
         for (const tile of this.tilesIn('workTable', pid)) {
             const slot = slots('instruments').find(s => s.id === tile.position);
-            slot && this.place(board, slot.box, t(tile), 'cvl-slot-lens');
+            slot && this.place(board, slot.box, t(tile), 'cvl-slot-lens cvl-slot-lens-instrument');
         }
         this.tilesIn('lensPool', pid).forEach((tile, i) => {
             const slot = slots('lensSlots')[i];
@@ -579,10 +598,21 @@ export class Table {
 
         // flower tiles: a pile per bloom count on the player board sections with 1, 2, 3 dots
         for (const section of slots('flowerSupply')) {
-            const element = document.createElement('div');
-            element.id = `cvl-flowers-${playerId}-${section.id}`;
+            const id = `cvl-flowers-${playerId}-${section.id}`;
+            const tiles = this.tilesIn('flowerSupply', pid).filter(tile => tile.typeArg === Number(section.id));
+            const cached = this.decks[id];
+            const element = cached?.element ?? document.createElement('div');
+            element.id = id;
             element.classList.add('cvl-flower-pile');
             this.place(board, section.box, element, 'cvl-slot-flowers');
+            if (cached) {
+                // sync the pile with gamedatas: only the changed tiles are added / removed
+                const ids = tiles.map(tile => Number(tile.id));
+                const current: Tile[] = cached.stock.getCards();
+                cached.stock.removeCards(current.filter(tile => !ids.includes(Number(tile.id))));
+                cached.stock.addCards(tiles.filter(tile => !current.some(c => Number(c.id) === Number(tile.id))));
+                continue;
+            }
             // a pile that sits flush in its compartment (no random shift / rotation), with a readable counter
             const deck = new BgaCards.DiscardDeck<Tile>(this.flowerManager, element, {
                 maxHorizontalShift: 0,
@@ -590,8 +620,8 @@ export class Table {
                 maxRotation: 0,
                 counter: {show: true, position: 'bottom', extraClasses: 'round', size: FLOWER_COUNTER_PX / (2 * FLOWER_PX) * 100},
             });
-            deck.addCards(this.tilesIn('flowerSupply', pid).filter(tile => tile.typeArg === Number(section.id)));
-            this.stocks.push(deck);
+            deck.addCards(tiles);
+            this.decks[id] = {element, stock: deck};
         }
     }
 }

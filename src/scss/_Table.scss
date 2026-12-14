@@ -356,3 +356,16 @@
 .cvl-slot-turn-order-space > .cvl-piece {
   width: 70% !important;
 }
+
+// instrument cut-outs are taller than a lens: the lens sits on the bottom of the eyepiece (user feedback P2)
+.cvl-slot-lens-instrument {
+  align-items: flex-end;
+}
+
+// reward / action icons inline in logs, titles and buttons (UI/Icons.ts)
+.cvl-icon {
+  display: inline-block;
+  width: 1.6em;
+  vertical-align: middle;
+  margin: -0.2em 0.1em;
+}

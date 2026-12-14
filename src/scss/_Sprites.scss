@@ -225,6 +225,30 @@
   &[data-index="12"] { background-position: 0.0000% 100.0000%; }
 }
 
+.cvl-sprite[data-sheet="cvl-icons"] {
+  background-image: url("img/cvl-icons.webp");
+  background-size: 600% 300%;
+  aspect-ratio: 64 / 64;
+  &[data-index="0"] { background-position: 0.0000% 0.0000%; }
+  &[data-index="1"] { background-position: 20.0000% 0.0000%; }
+  &[data-index="2"] { background-position: 40.0000% 0.0000%; }
+  &[data-index="3"] { background-position: 60.0000% 0.0000%; }
+  &[data-index="4"] { background-position: 80.0000% 0.0000%; }
+  &[data-index="5"] { background-position: 100.0000% 0.0000%; }
+  &[data-index="6"] { background-position: 0.0000% 50.0000%; }
+  &[data-index="7"] { background-position: 20.0000% 50.0000%; }
+  &[data-index="8"] { background-position: 40.0000% 50.0000%; }
+  &[data-index="9"] { background-position: 60.0000% 50.0000%; }
+  &[data-index="10"] { background-position: 80.0000% 50.0000%; }
+  &[data-index="11"] { background-position: 100.0000% 50.0000%; }
+  &[data-index="12"] { background-position: 0.0000% 100.0000%; }
+  &[data-index="13"] { background-position: 20.0000% 100.0000%; }
+  &[data-index="14"] { background-position: 40.0000% 100.0000%; }
+  &[data-index="15"] { background-position: 60.0000% 100.0000%; }
+  &[data-index="16"] { background-position: 80.0000% 100.0000%; }
+  &[data-index="17"] { background-position: 100.0000% 100.0000%; }
+}
+
 .cvl-sprite[data-sheet="cvl-letters"] {
   background-image: url("img/cvl-letters.webp");
   background-size: 800% 600%;

@@ -7,6 +7,7 @@ import {TooltipManager} from "./Managers/TooltipManager";
 import {PileManager} from "./Managers/PileManager";
 import {ScoreSheet} from "./UI/ScoreSheet";
 import {Table} from "./UI/Table";
+import {iconHtml} from "./UI/Icons";
 
 export class Game {
 
@@ -117,6 +118,12 @@ export class Game {
                 args.processed = true;
                 if (args.card_name) {
                     args.card_name = `<b>${_(args.card_name)}</b>`;
+                }
+                // reward types / counters / lens actions as icons (Actions/Game/Rewards vocabulary)
+                for (const key of ['resource', 'lens']) {
+                    if (args[key] !== undefined && args[key] !== null) {
+                        args[key] = iconHtml(args[key]);
+                    }
                 }
             }
         } catch (e) {

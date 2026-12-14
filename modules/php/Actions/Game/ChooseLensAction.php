@@ -97,9 +97,10 @@ class ChooseLensAction extends Action
 
         $game->commandManager->addCommand($this->playerId, new MoveTilesCommand($this->playerId,
             [[$tile->id, Constants::LOCATION_WORK_TABLE, (string)$this->playerId, $instrument]],
-            clienttranslate('${player_name} places the ${lens_name} lens on the ${instrument_name} (${times}×)'),
-            ['lens_name' => Rewards::lensActionName($tile->type === Constants::TILE_BASIC_LENS ? $tile->typeArg : null),
-                'instrument_name' => Rewards::instrumentName($instrument), 'times' => $times, 'i18n' => ['lens_name', 'instrument_name']]));
+            clienttranslate('${player_name} places the ${lens} lens on the ${instrument_name} (${times}×)'),
+            // ${lens}: the lens action (LENS_*) or 'lens' (upgraded), shown as its icon by the client
+            ['lens' => $tile->type === Constants::TILE_BASIC_LENS ? $tile->typeArg : 'lens',
+                'instrument_name' => Rewards::instrumentName($instrument), 'times' => $times, 'i18n' => ['instrument_name']]));
 
         $follow = [new LensAction($this->playerId, $lensAction, $tile->type === Constants::TILE_UPGRADED_LENS ? $tile->typeArg : null, $times)];
         $bonus = match ($instrument) {

@@ -27,17 +27,18 @@ class LensAction extends Action
 
     public function getActionDescription(): string
     {
-        return clienttranslate('${action_name} ×${times}');
+        return clienttranslate('${lens} ×${times}');
     }
 
     public function getActionDescriptionArgs(): array
     {
-        return ['action_name' => Rewards::lensActionName($this->lens), 'times' => $this->times, 'i18n' => ['action_name']];
+        // ${lens}: the lens action (LENS_*) or 'lens' (upgraded), shown as its icon by the client
+        return ['lens' => $this->lens ?? 'lens', 'times' => $this->times];
     }
 
     public function do(?object $input)
     {
-        Game::$instance->notify->all('gameLog', clienttranslate('${player_name} performs ${action_name} ×${times} (not implemented yet)'), [
+        Game::$instance->notify->all('gameLog', clienttranslate('${player_name} performs ${lens} ×${times} (not implemented yet)'), [
             'playerId' => $this->playerId,
             ...$this->getActionDescriptionArgs(),
         ]);

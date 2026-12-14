@@ -2038,15 +2038,15 @@
   "turnOrderTile": {
    "confidence": "medium",
    "verified": false,
-   "note": "Turn order tile stack: detected frame under the marker spaces (edge score 310).",
+   "note": "Turn order tile: inner frame measured on img/cvl-board-garden.webp (x 166-381, y 841-911 px), corrected after user feedback (P2).",
    "slots": [
     {
      "id": 0,
      "box": [
-      42.38,
-      83.95,
-      6.12,
-      6.43
+      42.551,
+      83.827,
+      5.761,
+      6.289
      ],
      "detected": {
       "frame": [

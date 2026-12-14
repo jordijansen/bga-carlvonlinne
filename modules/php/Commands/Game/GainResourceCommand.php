@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Bga\Games\carlvonlinne\Commands\Game;
 
 use Bga\GameFramework\NotificationMessage;
-use Bga\Games\carlvonlinne\Actions\Game\Rewards;
 use Bga\Games\carlvonlinne\Commands\BaseCommand;
 use Bga\Games\carlvonlinne\Game;
 
@@ -21,13 +20,13 @@ class GainResourceCommand extends BaseCommand
 
     public function do()
     {
+        // ${resource} = the counter name, shown as its icon by the client (Game.bgaFormatText)
         $message = $this->amount >= 0
-            ? clienttranslate('${player_name} gains ${absInc} ${resource_name}')
-            : clienttranslate('${player_name} pays ${absInc} ${resource_name}');
+            ? clienttranslate('${player_name} gains ${absInc} ${resource}')
+            : clienttranslate('${player_name} pays ${absInc} ${resource}');
         Game::$instance->playerCounters[$this->counter]->inc($this->playerId, $this->amount, new NotificationMessage($message, [
             'playerId' => $this->playerId,
-            'resource_name' => Rewards::counterName($this->counter),
-            'i18n' => ['resource_name'],
+            'resource' => $this->counter,
         ]));
     }
 

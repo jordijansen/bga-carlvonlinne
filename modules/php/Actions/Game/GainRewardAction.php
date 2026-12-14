@@ -43,12 +43,14 @@ class GainRewardAction extends Action
 
     public function getActionDescription(): string
     {
-        return $this->choices() === null ? clienttranslate('gain ${amount} ${reward_name}') : clienttranslate('choose ${reward_name} (${amount})');
+        return $this->choices() === null ? clienttranslate('gain ${amount} ${resource}') : clienttranslate('choose ${reward_name} (${amount})');
     }
 
     public function getActionDescriptionArgs(): array
     {
-        return ['amount' => $this->reward['amount'], 'reward_name' => Rewards::typeName($this->reward['type']), 'i18n' => ['reward_name']];
+        // ${resource}: the reward type, shown as its icon by the client
+        return ['amount' => $this->reward['amount'], 'resource' => $this->reward['type'],
+            'reward_name' => Rewards::typeName($this->reward['type']), 'i18n' => ['reward_name']];
     }
 
     public function getActionArgs()
