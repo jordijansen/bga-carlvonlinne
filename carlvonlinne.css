@@ -1914,7 +1914,8 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
-  gap: 8px;
+  column-gap: 0;
+  row-gap: 8px;
   width: 100%;
 }
 #cvl-board-area .cvl-board-section {

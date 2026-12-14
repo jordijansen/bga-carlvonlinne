@@ -22,7 +22,8 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
-  gap: 8px;
+  column-gap: 0; // sections in one row sit flush, like the printed board
+  row-gap: 8px;
   width: 100%;
 
   .cvl-board-section { flex: 0 0 auto; }
