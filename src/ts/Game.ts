@@ -4,6 +4,7 @@ import {PlayerPerformAction} from "./States/PlayerPerformAction";
 import {BgaAnimations, BgaAutofit, BgaJumpTo, BgaZoom} from "./libs";
 import {NotificationManager} from "./Managers/NotificationManager";
 import {TooltipManager} from "./Managers/TooltipManager";
+import {PileManager} from "./Managers/PileManager";
 import {ScoreSheet} from "./UI/ScoreSheet";
 import {Table} from "./UI/Table";
 
@@ -15,6 +16,8 @@ export class Game {
     // MANAGERS
     private notificationManager: NotificationManager;
     public tooltipManager: TooltipManager;
+    /** Face-down decks (bga-cards Deck with the built-in counter). */
+    public pileManager: PileManager;
     public animationManager: InstanceType<typeof BgaAnimations.Manager>;
 
     // UI
@@ -46,6 +49,7 @@ export class Game {
         });
         this.notificationManager = new NotificationManager(this);
         this.tooltipManager = new TooltipManager();
+        this.pileManager = new PileManager(this);
 
         // UI
         this.table = new Table(this);

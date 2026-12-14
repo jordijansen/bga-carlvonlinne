@@ -2057,10 +2057,6 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   gap: 6px;
   align-items: center;
 }
-.cvl-row .cvl-deck-count {
-  font-weight: normal;
-  opacity: 0.7;
-}
 
 .cvl-tile {
   width: 60px;
@@ -2072,22 +2068,29 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   overflow: hidden;
 }
 
-.cvl-deck {
-  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35), 4px 4px 0 rgba(0, 0, 0, 0.2);
+.cvl-pile-deck {
+  width: 100% !important;
+  height: auto !important;
 }
-.cvl-deck .cvl-deck-badge {
-  position: absolute;
-  right: 4%;
-  bottom: 4%;
-  min-width: 1.4em;
-  padding: 0 0.25em;
-  border-radius: 0.7em;
-  background: rgba(0, 0, 0, 0.7);
-  color: white;
-  font-size: 11px;
-  font-weight: bold;
-  line-height: 1.4em;
-  text-align: center;
+.cvl-pile-deck .cvl-pile {
+  width: 100% !important;
+  height: 100% !important;
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.5));
+  transition: scale ease-in-out 100ms;
+}
+.cvl-pile-deck .cvl-pile:hover {
+  scale: 1.05;
+  z-index: 1;
+}
+.cvl-pile-deck .bga-cards_card-side.cvl-sprite {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.cvl-row-deck {
+  width: 60px;
+  flex-shrink: 0;
 }
 
 .cvl-tile-Sketch, .cvl-tile-Pond {

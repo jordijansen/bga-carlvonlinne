@@ -15,6 +15,11 @@ export const PLAYER_COLOURS = ['eba30d', 'e62a28', '23b5cc', '6a2381'];
 const DUMMY_COLOUR = '9e9e9e';
 /** The board is cropped (score track removed) and split in 3 sheets, left to right; each is a slot host with the same id. */
 const BOARD_SECTIONS = ['cvl-board-map', 'cvl-board-garden', 'cvl-board-rest'];
+/** Deck location (gamedatas.decks) => sprite sheet whose back the pile shows. */
+const DECK_SHEETS: Record<string, string> = {
+    sampleDeck: 'cvl-samples', sketchDeck: 'cvl-sketches', exoticDeck: 'cvl-exotic-samples', lensSupply: 'cvl-upgraded-lenses',
+    turnOrderStack: 'cvl-turn-order-tiles', voyageDeck: 'cvl-voyages', letterDeck: 'cvl-letters', bookDeck: 'cvl-books',
+};
 
 export class Table {
     constructor(private game: Game) {
@@ -100,16 +105,21 @@ export class Table {
                 }
             });
         } else {
-            this.row(document.getElementById('cvl-displays')!, `cvl-${group}`, label, items.map(render), deck ? this.data.decks[deck] : undefined);
+            this.row(document.getElementById('cvl-displays')!, `cvl-${group}`, label, items.map(render), deck);
         }
     }
 
-    private row(parent: HTMLElement, id: string, label: string, items: HTMLElement[], deckCount?: number) {
+    /** A labelled row of items; `deck` (a deck location) puts that face-down deck, with its bga-cards counter, first. */
+    private row(parent: HTMLElement, id: string, label: string, items: HTMLElement[], deck?: string) {
         const row = document.createElement('div');
         row.id = id;
         row.classList.add('cvl-row');
-        row.innerHTML = `<div class="cvl-row-label">${label}${deckCount !== undefined ? ` <span class="cvl-deck-count">(${deckCount})</span>` : ''}</div><div class="cvl-row-items"></div>`;
-        row.querySelector('.cvl-row-items')!.append(...items);
+        row.innerHTML = `<div class="cvl-row-label">${label}</div><div class="cvl-row-items"></div>`;
+        const content = row.querySelector('.cvl-row-items')!;
+        if (deck && DECK_SHEETS[deck]) {
+            content.append(this.rowDeck(`cvl-deck-${deck}`, DECK_SHEETS[deck], this.data.decks[deck] ?? 0));
+        }
+        content.append(...items);
         parent.appendChild(row);
     }
 
@@ -179,18 +189,18 @@ export class Table {
         // decks on their printed spaces (backs + count): turn order tiles, sketches (3 piles, rulebook p.6 step 8), letters
         const toTile = this.slots('cvl-board', 'turnOrderTile')?.[0];
         if (toTile) {
-            this.deck(toTile, sprite('cvl-turn-order-tiles', 0, {back: true, classes: 'cvl-tile cvl-tile-TurnOrder'}), this.data.decks['turnOrderStack'], 'cvl-slot-turn-order');
+            this.deck(toTile, 'cvl-turn-order-deck', 'cvl-turn-order-tiles', this.data.decks['turnOrderStack'] ?? 0, 'cvl-slot-turn-order');
         }
         const sketchDecks = this.slots('cvl-board', 'sketchDecks') ?? [];
         const sketchCount = this.data.decks['sketchDeck'] ?? 0;
         sketchDecks.forEach((slot, i) => {
             // one shared deck in the rules engine, shown as 3 piles: split the count as evenly as possible
             const pile = Math.floor(sketchCount / sketchDecks.length) + (i < sketchCount % sketchDecks.length ? 1 : 0);
-            this.deck(slot, sprite('cvl-sketches', 0, {back: true, classes: 'cvl-tile cvl-tile-Sketch'}), pile, 'cvl-slot-sketch-deck');
+            this.deck(slot, `cvl-sketch-deck-${i}`, 'cvl-sketches', pile, 'cvl-slot-sketch-deck');
         });
         const letterDeck = this.slots('cvl-board', 'letterDeck')?.[0];
         if (letterDeck) {
-            this.deck(letterDeck, sprite('cvl-letters', 0, {back: true, classes: 'cvl-card cvl-card-Letter'}), this.data.decks['letterDeck'], 'cvl-slot-letter-deck');
+            this.deck(letterDeck, 'cvl-letter-deck', 'cvl-letters', this.data.decks['letterDeck'] ?? 0, 'cvl-slot-letter-deck');
         }
 
         // explorers in Lund (start location); [VERIFY] Lund position (slot group `lund`)
@@ -222,20 +232,28 @@ export class Table {
 
         // remaining displays (no board slots in the estimates)
         const d = document.getElementById('cvl-displays')!;
-        this.row(d, 'cvl-voyage-display', _('Voyage cards'), this.cardsIn('voyageDisplay').map(c), this.data.decks['voyageDeck']);
-        this.row(d, 'cvl-book-display', _('Books'), this.cardsIn('bookDisplay').map(c), this.data.decks['bookDeck']);
+        this.row(d, 'cvl-voyage-display', _('Voyage cards'), this.cardsIn('voyageDisplay').map(c), 'voyageDeck');
+        this.row(d, 'cvl-book-display', _('Books'), this.cardsIn('bookDisplay').map(c), 'bookDeck');
         d.insertAdjacentHTML('beforeend', `<div class="cvl-row"><div class="cvl-row-label">${_('Round')} ${this.data.round} / 5</div></div>`);
     }
 
-    /** A face-down deck on a board slot: the back sprite with a count badge; empty decks show nothing. */
-    private deck(slot: any, back: HTMLElement, count: number, classes: string) {
-        if (!count) {
-            return;
-        }
-        back.classList.add('cvl-deck');
-        back.dataset.count = `${count}`;
-        back.insertAdjacentHTML('beforeend', `<span class="cvl-deck-badge">${count}</span>`);
-        this.onBoard(slot, slot.box, back, classes);
+    /** A face-down deck on a board slot: a bga-cards Deck (built-in counter), sized to the slot. */
+    private deck(slot: any, id: string, sheet: string, count: number, classes: string) {
+        const element = document.createElement('div');
+        element.id = id;
+        this.onBoard(slot, slot.box, element, classes);
+        this.game.pileManager.createDeck(element, sheet, count);
+    }
+
+    /** A face-down deck in a row (displays without a board position): a bga-cards Deck with its counter. */
+    private rowDeck(id: string, sheet: string, count: number): HTMLElement {
+        const element = document.createElement('div');
+        element.id = id;
+        element.classList.add('cvl-row-deck');
+        element.dataset.sheet = sheet;
+        // the Deck is created once the element is in the DOM (bga-cards measures it)
+        queueMicrotask(() => this.game.pileManager.createDeck(element, sheet, count));
+        return element;
     }
 
     /** Player marker (wooden disc); player id 0 = setup card dummy. */
