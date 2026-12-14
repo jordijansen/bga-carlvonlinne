@@ -41,18 +41,30 @@ class Page:
                 for sc, x, y, s in keep]
 
     def squares(self, sizes, xr, yr, top_n=10, min_dist=20):
+        return [r[:6] for r in self.rects([(s, s) for s in sizes], xr, yr, top_n, min_dist)]
+
+    def rects(self, sizes, xr, yr, top_n=10, min_dist=20):
+        """Rectangles of the given (w, h) sizes in pt: [(score, x%, y%, w%, h%, w_pt, h_pt)]."""
         x0, x1, y0, y1 = self._window(xr, yr)
         cands = []
-        for s in sizes:
-            Y, X = self.H - s - 1, self.W - s - 1
-            cv, ch = self.cv, self.ch
-            sides = np.stack([cv[s:s + Y, :X] - cv[:Y, :X], cv[s:s + Y, s:s + X] - cv[:Y, s:s + X],
-                              ch[:Y, s:s + X] - ch[:Y, :X], ch[s:s + Y, s:s + X] - ch[s:s + Y, :X]]) / s
+        cv, ch = self.cv, self.ch
+        for w, h in sizes:
+            Y, X = self.H - h - 1, self.W - w - 1
+            sides = np.stack([(cv[h:h + Y, :X] - cv[:Y, :X]) / h, (cv[h:h + Y, w:w + X] - cv[:Y, w:w + X]) / h,
+                              (ch[:Y, w:w + X] - ch[:Y, :X]) / w, (ch[h:h + Y, w:w + X] - ch[h:h + Y, :X]) / w])
             m = sides.min(0)[y0:min(y1, Y), x0:min(x1, X)]
             for idx in np.argsort(m, axis=None)[::-1][:3000]:
                 y, x = divmod(int(idx), m.shape[1])
-                cands.append((float(m[y, x]), x + x0, y + y0, s))
-        return self._result(cands, top_n, min_dist)
+                cands.append((float(m[y, x]), x + x0, y + y0, (w, h)))
+        cands.sort(reverse=True)
+        keep = []
+        for c in cands:
+            if all(abs(c[1] - k[1]) > min_dist or abs(c[2] - k[2]) > min_dist for k in keep):
+                keep.append(c)
+            if len(keep) >= top_n:
+                break
+        return [(round(sc, 1), round(x / self.W * 100, 2), round(y / self.H * 100, 2), round(w / self.W * 100, 2), round(h / self.H * 100, 2),
+                 w if w == h else w, h) for sc, x, y, (w, h) in keep]
 
     def circles(self, diameters, xr, yr, top_n=10, min_dist=20, step=2):
         x0, x1, y0, y1 = self._window(xr, yr)

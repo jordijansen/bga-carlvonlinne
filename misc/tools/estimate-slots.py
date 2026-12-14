@@ -139,36 +139,22 @@ def board():
 
     # ponds (3, right of the garden): pond tile in the top part (detected ~60 pt square), sketch in the bottom part.
     # Rows 0 and 1 are clear detections; row 2 is searched around the same spacing.
-    pond_found = []
-    for row in range(3):
-        if row < 2 or len(pond_found) < 2:
-            yc = 27.58 + row * 19.65
-        else:
-            yc = pond_found[1][2] + (pond_found[1][2] - pond_found[0][2])
-        found = shapes.squares(range(56, 64, 2), (58.5, 61.5), (yc - 2, yc + 2), 1, 30)[0]
-        if found[0] < 120 and len(pond_found) >= 2:
-            # weak detection (row 2: art around it): the ponds are evenly spaced, continue the spacing of rows 0-1
-            prev = pond_found[-1]
-            found = (0.0, prev[1], round(prev[2] + (pond_found[1][2] - pond_found[0][2]), 2), prev[3], prev[4], prev[5])
-        pond_found.append(found)
-    g['ponds'] = group('ponds', 'medium',
-                       [{'id': i, 'box': centred(c, POND_PT, POND_PT), 'detected': {'square': list(c[1:5]), 'score': c[0]}} for i, c in enumerate(pond_found)],
-                       'Pond tile per garden row, centred on the detected square in the top part of the pond.')
-    sketches = []
-    for c in pond_found:
-        below = c[2] + c[4]  # sketch space starts right under the pond square
-        found = shapes.squares(range(58, 66, 2), (c[1] - 1.5, c[1] + 1.5), (below - 1, below + 2.5), 1, 30)
-        sketches.append((found[0], 'detected') if found and found[0][0] > 95 else (None, 'offset'))
-    ref = next((f for f, how in sketches if how == 'detected'), None)
-    dy = (ref[2] - pond_found[sketches.index((ref, 'detected'))][2]) if ref else 7.7
-    pond_sketches = []
-    for i, (c, (f, how)) in enumerate(zip(pond_found, sketches)):
-        if how == 'detected':
-            pond_sketches.append({'id': i, 'box': centred(f, SKETCH_PT, SKETCH_PT), 'detected': {'square': list(f[1:5]), 'score': f[0]}})
-        else:  # same offset from its pond as the detected ones
-            pond_sketches.append({'id': i, 'box': centred((0, c[1], c[2] + dy, c[3], c[4]), SKETCH_PT, SKETCH_PT), 'detected': None})
-    g['pondSketches'] = group('pondSketches', 'low', pond_sketches,
-                              'Sketch under each pond (bottom part): detected square where found (score > 95), else the same offset from its pond.')
+    # ponds: one tall frame (~66 x 140 pt) per garden row, right of the garden. Pond tile in the top half,
+    # the pond's sketch in the bottom half (rulebook p.6 steps 14-15).
+    frames = sorted(shapes.rects([(w, h) for w in range(60, 76, 2) for h in range(126, 146, 2)], (59.5, 61), (8.3, 75), 3, 30),
+                    key=lambda r: r[2])
+    pond_slots, sketch_slots = [], []
+    for i, f in enumerate(frames):
+        fx, fy, fw, fh = f[1], f[2], f[3], f[4]
+        top = (0, fx, fy, fw, fh / 2, 0)
+        bottom = (0, fx, fy + fh / 2, fw, fh / 2, 0)
+        pond_slots.append({'id': i, 'box': centred(top, POND_PT, POND_PT), 'detected': {'frame': [fx, fy, fw, fh], 'score': f[0]}})
+        sketch_slots.append({'id': i, 'box': centred(bottom, SKETCH_PT, SKETCH_PT), 'detected': {'frame': [fx, fy, fw, fh], 'score': f[0]}})
+    conf = 'medium' if len(frames) == 3 and min(f[0] for f in frames) > 150 else 'low'
+    g['ponds'] = group('ponds', conf, pond_slots,
+                       'Detected the 3 pond frames (~66 x 140 pt, edge score 215-225); pond tile centred in the top half.')
+    g['pondSketches'] = group('pondSketches', conf, sketch_slots,
+                              'Same pond frames; the pond sketch centred in the bottom half.')
 
     # garden: 6 columns x 6 lines (3 rows of 2 lines, 12 spaces per row). The reward icons printed on the spaces
     # (~26 pt squares) are detected and clustered into columns / lines; a space = the grid pitch around each centre.
@@ -199,8 +185,14 @@ def board():
                'box': [round(c - fw / 2, 2), round(l - fh / 2, 2), round(fw, 2), round(fh, 2)]}
               for li, l in enumerate(lines) for ci, c in enumerate(cols)]
     g['garden'] = group('garden', conf, garden, note)
-    g['gardenRewardTiles'] = group('gardenRewardTiles', 'low', [{'id': s, 'shape': s, 'box': [38.2, 14 + i * 21, 81 / W * 100, 129 / H * 100]}
-                                                              for i, s in enumerate(['T', 'square', 'L'])], 'Left of the garden, one per shape (order guessed).')
+    # garden reward tiles: 3 portrait frames (~82 x 126 pt) in a column left of the garden (rulebook p.6 step 11)
+    rewards = sorted([r for r in shapes.rects([(w, h) for w in range(76, 92, 4) for h in range(120, 140, 4)], (37.5, 39.5), (8.3, 91.7), 6, 30)
+                      if r[0] > 250], key=lambda r: r[2])[:3]
+    g['gardenRewardTiles'] = group('gardenRewardTiles', 'medium' if len(rewards) == 3 else 'low',
+                                   [{'id': s, 'shape': s, 'box': centred(r, 81, 129), 'detected': {'frame': list(r[1:5]), 'score': r[0]}}
+                                    for s, r in zip(['T', 'square', 'L'], rewards)],
+                                   'Detected 3 portrait frames left of the garden (edge score 345-375); tiles centred on them. '
+                                   '[VERIFY] which shape goes in which frame (assumed T, square, L top to bottom).')
 
     # university tracks: rows at the multiplier texts; scoring tile at the end
     mult = sorted({round(s['bbox'][1]) for s in sp if s['text'].strip() in ('1×', '2×', '3×') and s['bbox'][0] > t.x0 + W * 0.6})
@@ -210,17 +202,31 @@ def board():
         tracks.append({'id': i, 'track': ['green', 'orange', 'purple'][i], 'spaces': [[round(64.0 + k * 2.8, 2), round(yy - 1.2, 2), 1.3, 4.3] for k in range(9)],
                        'multipliers': {'1x': 68.2, '2x': 76.6, '3x': 85.0, '4x': 89.3},
                        'scoringTile': [90.2, round(yy - 3.0, 2), SCORING_PT / W * 100, SCORING_PT / H * 100]})
-    g['universityTracks'] = group('universityTracks', 'low', tracks, 'Rows from the 1x/2x/3x texts; space count and colour order guessed.')
+    # scoring tile at the end of each track: the strongest ~62 pt square near x 90.8 %, rows evenly spaced like the tracks
+    ends = []
+    for i, tr in enumerate(tracks):
+        yc = 17.89 + i * 17.5
+        found = shapes.squares(range(58, 68, 2), (89.5, 92), (yc - 3 - 4, yc + 3 - 4), 1, 10)
+        if found and found[0][0] > 150:
+            tr['scoringTile'] = centred(found[0], SCORING_PT, SCORING_PT)
+            ends.append(found[0][0])
+    g['universityTracks'] = group('universityTracks', 'low', tracks,
+                                  f'Rows from the 1x/2x/3x texts; space count and colour order guessed. Scoring tile: '
+                                  f'{len(ends)} of 3 track-end squares detected (scores {[round(e) for e in ends]}).')
 
     # achievements: 4 rows x 3 claim spaces (6 / 3 / 1 points, SpecialRulings R5)
     claims = sorted([im for im in imgs if im['xref'] == 29], key=lambda im: (im['rect'].y0, im['rect'].x0))
+    # achievement tiles: 4 detected ~74 pt squares in the column right of the tracks (x ~94.4 %), top to bottom
+    ach_sq = sorted(shapes.squares(range(66, 82, 2), (93, 96), (8.3, 91.7), 4, 30), key=lambda r: r[2])
     ach = []
     for r in range(4):
         row = claims[r * 3:(r + 1) * 3]
-        y = row[0]['pct'][1]
-        ach.append({'id': r, 'tile': [91.0, round(y - 2.5, 2), SCORING_PT / W * 100, SCORING_PT / H * 100],
+        sq = ach_sq[r] if len(ach_sq) == 4 else None
+        ach.append({'id': r, 'tile': centred(sq, SCORING_PT, SCORING_PT) if sq else [91.0, round(row[0]['pct'][1] - 2.5, 2), SCORING_PT / W * 100, SCORING_PT / H * 100],
+                    'detected': {'square': list(sq[1:5]), 'score': sq[0]} if sq else None,
                     'claims': [{'points': p, 'box': im['pct']} for p, im in zip([6, 3, 1], row)]})
-    g['achievements'] = group('achievements', 'medium', ach, 'Claim spaces read from the 6/3/1 texts (high); tile position left of them guessed.')
+    g['achievements'] = group('achievements', 'medium', ach,
+                              'Claim spaces from the 6/3/1 icons; achievement tile centred on the detected square in the right column (edge score 186-223).')
 
     # turn order: 4 marker spaces (texts 1-4) and the tile below them
     to = sorted([s for s in sp if s['font'].startswith('MADEM') and s['text'].strip() in '1234' and abs((s['bbox'][1] - t.y0) / H * 100 - 75.2) < 1],
@@ -239,11 +245,23 @@ def board():
     # arch reward numbers (mixed fonts) on one line around y 72.3 %, right half of the board
     arches = sorted([s for s in sp if s['text'].strip().isdigit() and abs((s['bbox'][1] - t.y0) / H * 100 - 72.3) < 0.5
                      and (s['bbox'][0] - t.x0) / W > 0.6 and (s['bbox'][0] - t.x0) / W < 0.9], key=lambda s: s['bbox'][0])
-    g['letterDisplay'] = group('letterDisplay', 'low',
-                               [{'id': i, 'arch': box(t, s['bbox'][0] - 12, s['bbox'][1] - 4, 30, 24),
-                                 'box': box(t, (s['bbox'][0] + s['bbox'][2]) / 2 - LETTER_PT[0] / 2, t.y0 + H * 0.78, *LETTER_PT)}
-                                for i, s in enumerate(arches[:3])],
-                               f'{len(arches[:3])} arch rewards read from the text (bottom right); cards assumed centred below them.')
+    # letter cards: the card frame (~180 x 112 pt) under each arch reward, detected near the arch's x
+    letters, scores = [], []
+    for i, s in enumerate(arches[:3]):
+        arch = box(t, s['bbox'][0] - 12, s['bbox'][1] - 4, 30, 24)
+        cx = arch[0] + arch[2] / 2
+        found = shapes.rects([(w, h) for w in range(172, 186, 2) for h in range(110, 122, 2)], (cx - 5, cx - 1.5), (73, 79), 1, 8)
+        if found and found[0][0] > 200:
+            f = found[0]
+            fx, fy = f[1] + f[3] / 2, f[2] + f[4] / 2
+            card = [round(fx - LETTER_PT[0] / W * 50, 2), round(fy - LETTER_PT[1] / H * 50, 2), round(LETTER_PT[0] / W * 100, 2), round(LETTER_PT[1] / H * 100, 2)]
+            letters.append({'id': i, 'arch': arch, 'box': card, 'detected': {'frame': list(f[1:5]), 'score': f[0]}})
+            scores.append(round(f[0]))
+        else:
+            letters.append({'id': i, 'arch': arch, 'box': box(t, (s['bbox'][0] + s['bbox'][2]) / 2 - LETTER_PT[0] / 2, t.y0 + H * 0.78, *LETTER_PT), 'detected': None})
+    g['letterDisplay'] = group('letterDisplay', 'medium' if len(scores) == 3 else 'low', letters,
+                               f'{len(arches[:3])} arch rewards read from the text; card frames detected under {len(scores)} of them '
+                               f'(edge scores {scores}); letter cards centred on the frames.')
     g['lund'] = group('lund', 'low', [{'id': 0, 'box': [36.5, 52.0, 3.0, 6.0]}],
                       'NOT FOUND: explorers start in Lund (rightmost map location); placeholder.')
     g['exoticDisplay'] = group('exoticDisplay', 'low', [{'id': i, 'box': [2.5 + i * 0, 0, 0, 0]} for i in range(4)],
