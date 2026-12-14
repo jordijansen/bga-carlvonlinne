@@ -51,7 +51,7 @@ export class PileManager {
      * Turn `element` (empty, with an id, in the DOM) into a face-down deck of `count` cards of `sheet`, drawn at
      * `width` px (height from the sheet's proportions, or `height`), with the bga-cards counter (hidden when empty).
      */
-    public createDeck(element: HTMLElement, sheet: string, count: number, width: number, height?: number): PileDeck {
+    public createDeck(element: HTMLElement, sheet: string, count: number, width: number, height?: number, counterPosition: 'center' | 'bottom' = 'center'): PileDeck {
         const size = SHEETS[sheet]?.size ?? [1, 1];
         const w = Math.round(width);
         const h = Math.round(height ?? width * size[1] / size[0]);
@@ -63,7 +63,7 @@ export class PileManager {
         return new BgaCards.Deck<PileCard>(this.manager(w, h), element, {
             cardNumber: count,
             autoUpdateCardNumber: true,
-            counter: {show: true, position: 'center', extraClasses: 'round', hideWhenEmpty: true, size: counterPx / (w + h) * 100},
+            counter: {show: true, position: counterPosition, extraClasses: 'round', hideWhenEmpty: true, size: counterPx / (w + h) * 100},
         });
     }
 }

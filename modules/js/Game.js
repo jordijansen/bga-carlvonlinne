@@ -537,7 +537,7 @@ class PileManager {
      * Turn `element` (empty, with an id, in the DOM) into a face-down deck of `count` cards of `sheet`, drawn at
      * `width` px (height from the sheet's proportions, or `height`), with the bga-cards counter (hidden when empty).
      */
-    createDeck(element, sheet, count, width, height) {
+    createDeck(element, sheet, count, width, height, counterPosition = 'center') {
         const size = SHEETS[sheet]?.size ?? [1, 1];
         const w = Math.round(width);
         const h = Math.round(height ?? width * size[1] / size[0]);
@@ -549,7 +549,7 @@ class PileManager {
         return new BgaCards.Deck(this.manager(w, h), element, {
             cardNumber: count,
             autoUpdateCardNumber: true,
-            counter: { show: true, position: 'center', extraClasses: 'round', hideWhenEmpty: true, size: counterPx / (w + h) * 100 },
+            counter: { show: true, position: counterPosition, extraClasses: 'round', hideWhenEmpty: true, size: counterPx / (w + h) * 100 },
         });
     }
 }
@@ -987,19 +987,23 @@ class Table {
         // decks on their printed spaces (backs + count): turn order tiles, sketches (3 piles, rulebook p.6 step 8), letters
         const toTile = this.slots('cvl-board', 'turnOrderTile')?.[0];
         if (toTile) {
-            this.deck(toTile, 'cvl-turn-order-deck', 'cvl-turn-order-tiles', this.data.decks['turnOrderStack'] ?? 0, 'cvl-slot-turn-order');
+            // counter at the bottom: the centre is covered by the face-up tile's reward spaces
+            this.deck(toTile, 'cvl-turn-order-deck', 'cvl-turn-order-tiles', this.data.decks['turnOrderStack'] ?? 0, 'cvl-slot-turn-order', 'bottom');
             // the top tile lies face up: the microscope's turn order tokens go on its 4 spaces (left to right)
             const top = this.data.turnOrderTile;
             if (top) {
                 this.onBoard(toTile, toTile.box, t(top), 'cvl-slot-turn-order-tile');
                 const [x, y, w, h] = toTile.box;
-                // space centres in % of the tile width, measured on the punchboard (reward icons of spaces 1-3 at
-                // 39 / 62 / 85 %, pitch 23 %); a space is as tall as the tile and a quarter of its width
+                // round spaces on the printed reward icons, measured on the punchboard: icon centres at 16 / 39 / 62 /
+                // 85 % of the tile width and 45 % of its height, icons ~19 % of the tile width. The slot is a square
+                // in px: its height in % is converted with the section's aspect ratio.
+                const [sectionW, sectionH] = SHEETS[toTile.section]?.size ?? [1, 1];
+                const sw = w * 0.19;
+                const sh = sw * sectionW / sectionH;
                 [0.16, 0.39, 0.62, 0.85].forEach((centre, space) => {
                     const playerId = this.data.nextTurnOrder?.[`${space}`];
                     const token = playerId ? this.piece(Number(playerId), 'turn-order') : null;
-                    const sw = w * 0.22;
-                    const slot = this.onBoard(toTile, [x + w * centre - sw / 2, y, sw, h], token, 'cvl-slot-turn-order-space');
+                    const slot = this.onBoard(toTile, [x + w * centre - sw / 2, y + h * 0.45 - sh / 2, sw, sh], token, 'cvl-slot-turn-order-space');
                     slot.id = `cvl-turn-order-space-${space}`;
                 });
             }
@@ -1110,7 +1114,7 @@ class Table {
         return [box[2] / 100 * size[0] * BOARD_SCALE, box[3] / 100 * size[1] * BOARD_SCALE];
     }
     /** A face-down deck on a board slot: a bga-cards Deck (built-in counter) drawn at the slot's size. */
-    deck(slot, id, sheet, count, classes) {
+    deck(slot, id, sheet, count, classes, counterPosition = 'center') {
         const cached = this.decks[id];
         const element = cached?.element ?? document.createElement('div');
         element.id = id;
@@ -1120,7 +1124,7 @@ class Table {
         }
         else {
             const [w, h] = this.slotPx(slot, slot.box);
-            this.decks[id] = { element, stock: this.game.pileManager.createDeck(element, sheet, count, w, h) };
+            this.decks[id] = { element, stock: this.game.pileManager.createDeck(element, sheet, count, w, h, counterPosition) };
         }
     }
     /** A face-down deck in a row (displays without a board position): a bga-cards Deck with its counter. */
