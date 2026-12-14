@@ -656,7 +656,7 @@ class Table {
         const row = document.createElement('div');
         row.id = id;
         row.classList.add('cvl-row');
-        row.innerHTML = `<div class="cvl-row-label">${label}</div><div class="cvl-row-items"></div>`;
+        row.innerHTML = `<div class="cvl-row-label cvl-banner">${label}</div><div class="cvl-row-items"></div>`;
         const content = row.querySelector('.cvl-row-items');
         if (deck && DECK_SHEETS[deck]) {
             content.append(this.rowDeck(`cvl-deck-${deck}`, DECK_SHEETS[deck], this.data.decks[deck] ?? 0));
@@ -777,7 +777,7 @@ class Table {
         const d = document.getElementById('cvl-displays');
         this.row(d, 'cvl-voyage-display', _('Voyage cards'), this.cardsIn('voyageDisplay').map(c), 'voyageDeck');
         this.row(d, 'cvl-book-display', _('Books'), this.cardsIn('bookDisplay').map(c), 'bookDeck');
-        d.insertAdjacentHTML('beforeend', `<div class="cvl-row"><div class="cvl-row-label">${_('Round')} ${this.data.round} / 5</div></div>`);
+        d.insertAdjacentHTML('beforeend', `<div class="cvl-row"><div class="cvl-row-label cvl-banner">${_('Round')} ${this.data.round} / 5</div></div>`);
     }
     /** Size in px (before zoom) of a board slot box: sections are drawn at BOARD_SCALE x their sprite size. */
     slotPx(slot, box) {

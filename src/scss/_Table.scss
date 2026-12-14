@@ -108,16 +108,16 @@
 }
 
 
+// a display / supply: rulebook title banner (Game.scss .cvl-banner) above its items
 .cvl-row {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 4px 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 6px 0;
 
   .cvl-row-label {
-    width: 140px;
-    flex-shrink: 0;
-    font-weight: bold;
+    align-self: flex-start;
   }
 
   .cvl-row-items {

@@ -54,7 +54,9 @@
 
 html, .mode_3d #game_play_area_background {
   &.custom-background {
-    // background-image: url("img/cvl-background.jpg");
+    // parchment from the rulebook pages (misc/tools/extract-style.py)
+    background-image: url("img/cvl-background.jpg");
+    background-color: #dcb98a;
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -81,6 +83,43 @@ html, .mode_3d #game_play_area_background {
   .cvl-score-total {
     font-weight: bold;
   }
+}
+
+// rulebook typography: Alegreya body text in the rulebook's ink colour
+#game_play_area {
+  font-family: Fonts.$body;
+  color: #231f20;
+}
+
+// rulebook section title: Alegreya ExtraBold on the title banner. The banner's right end (the swallowtail cut, the
+// last ~21 % of the image) keeps its shape via border-image; only the straight part stretches with the text.
+@mixin banner-title($variant: dark) {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 120px;
+  padding: 3px 8px 3px 10px;
+  border-style: solid;
+  border-width: 0 26px 0 0;
+  font-family: Fonts.$body;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.3;
+  white-space: nowrap;
+  @if $variant == dark {
+    border-right-width: 18px;
+    border-image: url("img/cvl-banner-dark.png") 0 140 0 0 fill / 0 18px 0 0 stretch;
+    color: #f6e9bf;
+  } @else {
+    border-image: url("img/cvl-banner-light.png") 0 170 0 0 fill / 0 26px 0 0 stretch;
+    color: #231f20;
+  }
+}
+
+.cvl-banner {
+  @include banner-title(dark);
+}
+.cvl-banner-light {
+  @include banner-title(light);
 }
 
 #cvl-game {
