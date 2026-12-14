@@ -20,10 +20,11 @@ const BOARD_SCALE = 740 / 1330;
 /** Width in px of a deck shown in a display row. */
 const ROW_DECK_WIDTH = 60;
 /**
- * Flower tile size in px on the player board's flower supply sections: the player board is 740 - 22 px (area border +
- * padding) minus the character board share (_Table.scss .cvl-player-boards) = ~581 px wide; a section is 7.54 % of it.
+ * Flower tile size in px in the player board's tray compartments: the player board is 740 - 22 px (area border +
+ * padding) minus the character board share (_Table.scss .cvl-player-boards) = ~581 x 364 px; a compartment is
+ * 6.1 x 9.2 % (~35 x 33 px), which holds a 27 px tile plus the pile's 2 px shift per tile.
  */
-const FLOWER_PX = 36;
+const FLOWER_PX = 27;
 /** Deck location (gamedatas.decks) => sprite sheet whose back the pile shows. */
 const DECK_SHEETS: Record<string, string> = {
     sampleDeck: 'cvl-samples', sketchDeck: 'cvl-sketches', exoticDeck: 'cvl-exotic-samples', lensSupply: 'cvl-upgraded-lenses',
@@ -446,8 +447,7 @@ export class Table {
             }
             return div;
         }));
-        // ships are unlimited: one is only created when it is placed on a voyage card
-        this.row(side, `cvl-supply-${playerId}`, _('Supply'), [this.piece(playerId, 'marker')]);
+        // ships and player markers are unlimited: no personal supply, a piece is created where it is placed
 
         // flower tiles: a pile per bloom count on the player board sections with 1, 2, 3 dots
         for (const section of slots('flowerSupply')) {
@@ -456,7 +456,7 @@ export class Table {
             element.classList.add('cvl-flower-pile');
             this.place(board, section.box, element, 'cvl-slot-flowers');
             const deck = new BgaCards.AllVisibleDeck<Tile>(this.flowerManager, element, {
-                shift: '3px',
+                shift: '2px',
                 counter: {show: true, position: 'top-right', extraClasses: 'round'},
             });
             deck.addCards(this.tilesIn('flowerSupply', pid).filter(tile => tile.typeArg === Number(section.id)));

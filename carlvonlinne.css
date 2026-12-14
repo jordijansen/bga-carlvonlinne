@@ -2039,6 +2039,7 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
+  justify-content: center;
   column-gap: 16px;
   padding: 0 8px;
 }
@@ -2048,18 +2049,25 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
 
 #cvl-board-toolbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: 8px 16px;
+  gap: 12px;
+}
+#cvl-board-toolbar #cvl-round {
+  flex-shrink: 0;
 }
 #cvl-board-toolbar .cvl-board-views {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 4px;
 }
 #cvl-board-toolbar .cvl-board-views .bgabutton {
+  width: auto;
+  min-width: 0;
   margin: 0;
+  padding: 4px 10px;
+  white-space: nowrap;
 }
 
 .cvl-tile-BasicLens {
@@ -2106,6 +2114,15 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
 
 .cvl-slot > .cvl-piece-marker {
   width: 80% !important;
+}
+
+.cvl-slot-turn-order-token {
+  align-items: flex-end;
+  padding-bottom: 8%;
+  box-sizing: border-box;
+}
+.cvl-slot-turn-order-token > .cvl-piece-turn-order {
+  width: 55% !important;
 }
 
 .cvl-slot > .cvl-piece-researcher {

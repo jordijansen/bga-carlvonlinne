@@ -463,17 +463,15 @@ def player_board():
         pair = marks[k * 2:k * 2 + 2]
         know.append({'id': order[k], 'markers': [box(t, r.x0, r.y0, r.width, r.height) for r in pair]})
     g['notebook'] = group('notebook', 'medium', know, '2 marker spaces per knowledge; column = realm (red, green, blue), row = phylum, guessed from the rulebook icon list.')
-    # flower supply: the wide cut-out at the top, split in 3 equal sections marked with 1, 2, 3 dots (left to right)
-    fl = [r for r in cuts if round(r.width) == 205 and round(r.height) == 59]
-    if fl:
-        r = fl[0]
-        g['flowerSupply'] = group('flowerSupply', 'high', [{'id': i + 1, 'box': box(t, r.x0 + i * r.width / 3, r.y0, r.width / 3, r.height)} for i in range(3)],
-                                  'Flower tile piles by light-side blooms (1, 2, 3 dots).')
-    # available lenses: no printed outlines found (circle scores ~15-30 vs 300+ on the board); the rulebook puts the
-    # turn reminder "just above your lenses", so a row of 6 under that strip (icon images end at ~85 %)
+    # flower supply and lens notches: measured on the hand-edited img/cvl-player-board.jpg (the PDF cut-out is the
+    # whole tray, not its 3 compartments; the lens notches have no outlines in the PDF)
+    g['flowerSupply'] = group('flowerSupply', 'high', [{'id': i + 1, 'box': [x0, 9.8, round(x1 - x0, 2), 9.2]}
+                                                       for i, (x0, x1) in enumerate([(18.8, 24.9), (26.8, 32.9), (34.8, 40.9)])],
+                              'Measured on img/cvl-player-board.jpg: the 3 tray compartments marked 1, 2, 3 dots (left to right).')
     lw, lh = 71 / t.width * 100, 71 / t.height * 100
-    g['lensSlots'] = group('lensSlots', 'low', [{'id': i, 'box': [round(2.5 + i * (lw + 0.5), 2), 86.0, round(lw, 2), round(lh, 2)]} for i in range(6)],
-                           'NOT DETECTED (no outlines in the art): row of 6 under the turn-overview strip. Please mark the lens spaces.')
+    g['lensSlots'] = group('lensSlots', 'high', [{'id': i, 'box': [round(x - lw / 2, 2), round(91.1 - lh / 2, 2), round(lw, 2), round(lh, 2)]}
+                                                 for i, x in enumerate([4.6, 12.58, 21.49, 29.57, 37.65, 45.55])],
+                           'Measured on img/cvl-player-board.jpg: 6 lens notches (ring centres), a 71 pt lens centred on each.')
     return g
 
 
