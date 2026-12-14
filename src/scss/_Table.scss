@@ -13,14 +13,22 @@
 }
 
 // board: 3 sections (map, garden, rest) side by side, widths in proportion to their sprites (1330 / 940 / 1278 px)
+// One scale for all 3 sections (same height), with the map at 740 px = BGA's minimum game width, so on a narrow
+// screen (auto zoom fits 740 px) they wrap into a column; wider screens fit 2 or 3 per row.
+// Sprite widths in px: map 1330, garden 940, rest 1278 (misc/sprites.json).
 #cvl-board-area {
+  --board-scale: calc(740px / 1330);
   display: flex;
-  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: flex-start;
+  gap: 8px;
+  width: 100%;
 
-  #cvl-board-map { flex: 1330 1 0; }
-  #cvl-board-garden { flex: 940 1 0; }
-  #cvl-board-rest { flex: 1278 1 0; }
+  .cvl-board-section { flex: 0 0 auto; }
+  #cvl-board-map { width: calc(1330 * var(--board-scale)); }
+  #cvl-board-garden { width: calc(940 * var(--board-scale)); }
+  #cvl-board-rest { width: calc(1278 * var(--board-scale)); }
 }
 
 // basic lenses are the same art for every colour: the owner is a coloured ring
