@@ -341,3 +341,18 @@
     min-width: 300px;
   }
 }
+
+// P2 interaction: click targets on the table (Table.setSelection)
+.cvl-selectable {
+  @include Base.selectable();
+}
+.cvl-selected {
+  @include Base.selected();
+}
+.cvl-slot-instrument, .cvl-slot-turn-order-space {
+  border-radius: 50%;
+  z-index: 2;
+}
+.cvl-slot-turn-order-space > .cvl-piece {
+  width: 70% !important;
+}

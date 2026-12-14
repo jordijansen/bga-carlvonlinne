@@ -4,15 +4,7 @@ declare(strict_types=1);
 
 namespace Bga\Games\carlvonlinne\States\Traits;
 
-use Bga\GameFramework\States\PossibleAction;
-use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\carlvonlinne\Actions\Action;
-use Bga\Games\carlvonlinne\Actions\Game\ExampleBonusAction;
-use Bga\Games\carlvonlinne\Actions\Game\ExampleHandOverAction;
-use Bga\Games\carlvonlinne\Commands\GainActionsCommand;
-use Bga\Games\carlvonlinne\Constants;
-use Bga\Games\carlvonlinne\Game;
-use Bga\Games\carlvonlinne\States\PerformActionsStart;
 
 /**
  * Part of the Action Framework
@@ -23,19 +15,16 @@ use Bga\Games\carlvonlinne\States\PerformActionsStart;
  *  - add #[PossibleAction] act* methods that queue an Action on a new stack (GainActionsCommand with stack null)
  * While a free action is usable, the Confirm step is not skipped automatically.
  *
- * The two example free actions (canExampleBonus / canExampleHandOver) belong to the placeholder game: replace them.
+ * Carl von Linné's free actions (rulebook p.19: purchases, sell, recruit, brainstorm, display refreshes) follow in P5;
+ * they are only usable on the player's own turn (TURN_PLAYER_ID), never in the income phase.
  */
 trait FreeActionsTrait
 {
     /** Extra state args describing the usable free actions. $action is the pending action in PlayerPerformAction (see Action::allowsFreeActions). */
     public function getFreeActionArgs(int $playerId, ?Action $action = null): array
     {
-        // only on the player's own turn (not while another player acts during it)
-        $ownTurn = intval(Game::$instance->globals->get(Constants::TURN_PLAYER_ID, 0)) === $playerId;
-        return [
-            'canExampleBonus' => $ownTurn && !Game::$instance->globals->get(Constants::EXAMPLE_BONUS_USED, false),
-            'canExampleHandOver' => $ownTurn && Game::$instance->getPlayersNumber() > 1,
-        ];
+        // P5: offer them only when intval(globals TURN_PLAYER_ID) === $playerId
+        return [];
     }
 
     public function hasFreeActions(int $playerId): bool
@@ -46,27 +35,5 @@ trait FreeActionsTrait
             }
         }
         return false;
-    }
-
-    #[PossibleAction]
-    public function actExampleBonus(int $activePlayerId, array $args)
-    {
-        if (!($args['canExampleBonus'] ?? false)) {
-            throw new VisibleSystemException('The bonus can not be used now');
-        }
-        Game::$instance->commandManager->addCommand($activePlayerId,
-            new GainActionsCommand($activePlayerId, null, [new ExampleBonusAction($activePlayerId)]));
-        return PerformActionsStart::class;
-    }
-
-    #[PossibleAction]
-    public function actExampleHandOver(int $activePlayerId, array $args)
-    {
-        if (!($args['canExampleHandOver'] ?? false)) {
-            throw new VisibleSystemException('The hand-over can not be used now');
-        }
-        Game::$instance->commandManager->addCommand($activePlayerId,
-            new GainActionsCommand($activePlayerId, null, [new ExampleHandOverAction($activePlayerId)]));
-        return PerformActionsStart::class;
     }
 }

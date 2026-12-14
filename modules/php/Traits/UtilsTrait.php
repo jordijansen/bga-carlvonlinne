@@ -4,6 +4,7 @@ namespace Bga\Games\carlvonlinne\Traits;
 
 use Bga\GameFramework\NotificationMessage;
 use Bga\Games\carlvonlinne\Constants;
+use Bga\Games\carlvonlinne\Objects\SetupRules;
 
 trait UtilsTrait
 {
@@ -31,7 +32,7 @@ trait UtilsTrait
      */
     public function getScoreObject(): array
     {
-        // placeholder game: the points scored with ExampleAction (replace with the game's categories)
+        // points scored during the game (end-game categories follow in P7)
         $result = [];
         foreach ($this->getPlayerIds() as $playerId) {
             $result[(int)$playerId] = [
@@ -47,10 +48,53 @@ trait UtilsTrait
         return $this->getPlayersNumber() === 1;
     }
 
-    /** Placeholder game: ends after 3 turns per player (replace with the game's end trigger). */
-    public function isGameEnd(): bool
+    /** Deck location => number of items (sent with every tile move, gamedatas.decks). */
+    public function getDeckCounts(): array
     {
-        return min($this->playerStats->getAll('turns')) >= 3;
+        $result = [];
+        foreach ([Constants::LOCATION_SAMPLE_DECK, Constants::LOCATION_SKETCH_DECK, Constants::LOCATION_EXOTIC_DECK,
+                     Constants::LOCATION_LENS_SUPPLY, Constants::LOCATION_TURN_ORDER_STACK] as $deck) {
+            $result[$deck] = $this->tiles->countItemsInLocation($deck);
+        }
+        foreach ([Constants::LOCATION_VOYAGE_DECK, Constants::LOCATION_LETTER_DECK, Constants::LOCATION_BOOK_DECK] as $deck) {
+            $result[$deck] = $this->cards->countItemsInLocation($deck);
+        }
+        return $result;
+    }
+
+    /** Draws a random tile from a deck onto an empty display slot (not undoable: reveals hidden information). */
+    public function refillSlot(string $deck, string $display, string $slot): void
+    {
+        if ($this->tiles->countItemsInLocation([$display, $slot]) > 0) {
+            return;
+        }
+        $tile = $this->tiles->pickItem($deck, [$display, $slot]);
+        if ($tile) {
+            $this->notify->all('tilesMoved', '', ['playerId' => 0, 'tiles' => [$this->tiles->getItemById($tile->id)], 'decks' => $this->getDeckCounts()]);
+        }
+    }
+
+    /**
+     * End of a turn: refill the empty sample locations (p.10), sketch locations without an explorer (SpecialRulings R1),
+     * the exotic sample display (p.17) and the pond sketches (p.16). Letters (p.14) follow in P4 with the card displays.
+     */
+    public function endOfTurnRefills(int $playerId): void
+    {
+        foreach (array_keys(Constants::MAP_LOCATIONS) as $i) {
+            $this->refillSlot(Constants::LOCATION_SAMPLE_DECK, Constants::LOCATION_MAP, (string)$i);
+        }
+        $explorers = array_map(fn($p) => (string)($p['explorer'] ?? ''), (array)$this->globals->get(Constants::PIECES, []));
+        for ($i = 0; $i < SetupRules::SKETCH_SPACES; $i++) {
+            if (!array_intersect(["sketch$i", "sketch-$i"], $explorers)) {
+                $this->refillSlot(Constants::LOCATION_SKETCH_DECK, Constants::LOCATION_SKETCH_SPACE, (string)$i);
+            }
+        }
+        for ($i = 0; $i < SetupRules::EXOTIC_DISPLAY; $i++) {
+            $this->refillSlot(Constants::LOCATION_EXOTIC_DECK, Constants::LOCATION_EXOTIC_DISPLAY, (string)$i);
+        }
+        for ($i = 0; $i < SetupRules::GARDEN_ROWS; $i++) {
+            $this->refillSlot(Constants::LOCATION_SKETCH_DECK, Constants::LOCATION_POND_SKETCH, (string)$i);
+        }
     }
 
     //////////////////////////////////////////////////////////////////////////////

@@ -1,0 +1,81 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Bga\Games\carlvonlinne\Actions\Game;
+
+use Bga\GameFramework\VisibleSystemException;
+use Bga\Games\carlvonlinne\Actions\Action;
+use Bga\Games\carlvonlinne\Commands\Game\GainResourceCommand;
+use Bga\Games\carlvonlinne\Commands\Game\GainScoreCommand;
+use Bga\Games\carlvonlinne\Commands\Game\MoveTilesCommand;
+use Bga\Games\carlvonlinne\Constants;
+use Bga\Games\carlvonlinne\Game;
+use Bga\Games\carlvonlinne\Objects\RoundRules;
+use stdClass;
+
+/**
+ * Income step 1 (p.22): more lenses than slots → discard the excess (never the wild lens; the crate lens isn't in
+ * the slots). Each discarded lens: 2 points + 1 coin; it goes to the centre of the taxonomy track.
+ * Input: tileIds (exactly the excess number of lenses from the slots).
+ */
+class DiscardLensesAction extends Action
+{
+    private function candidates(): array
+    {
+        return array_values(array_filter(
+            Game::$instance->tiles->getItemsInLocation([Constants::LOCATION_LENS_POOL, (string)$this->playerId])->getArrayCopy(),
+            fn($t) => !($t->type === Constants::TILE_BASIC_LENS && $t->typeArg === Constants::LENS_WILD)));
+    }
+
+    private function count(): int
+    {
+        return RoundRules::excessLenses(Game::$instance->tiles->countItemsInLocation([Constants::LOCATION_LENS_POOL, (string)$this->playerId]));
+    }
+
+    public function getActionDescription(): string
+    {
+        return clienttranslate('discard ${count} lens(es)');
+    }
+
+    public function getActionDescriptionArgs(): array
+    {
+        return ['count' => $this->count()];
+    }
+
+    public function getActionArgs()
+    {
+        return ['tileIds' => array_map(fn($t) => $t->id, $this->candidates()), 'count' => $this->count()];
+    }
+
+    public function allowsFreeActions(): bool
+    {
+        return false;
+    }
+
+    public function do(?object $input)
+    {
+        $ids = array_map('intval', (array)($input->tileIds ?? []));
+        $candidates = array_map(fn($t) => $t->id, $this->candidates());
+        if (count(array_unique($ids)) !== $this->count() || array_diff($ids, $candidates)) {
+            throw new VisibleSystemException('Invalid lenses to discard');
+        }
+        $game = Game::$instance;
+        $game->commandManager->addCommand($this->playerId, new MoveTilesCommand($this->playerId,
+            array_map(fn($id) => [$id, Constants::LOCATION_DISCARDED_LENSES, (string)$this->playerId, null], $ids),
+            clienttranslate('${player_name} discards ${count} lens(es)'), ['count' => count($ids)]));
+        $reward = RoundRules::discardReward(count($ids));
+        $game->commandManager->addCommand($this->playerId, new GainScoreCommand($this->playerId, $reward['points']));
+        $game->commandManager->addCommand($this->playerId, new GainResourceCommand($this->playerId, Constants::COUNTER_COINS, $reward['coins']));
+        parent::do($input);
+    }
+
+    public function zombie()
+    {
+        $ids = $this->getActionArgs()['tileIds'];
+        shuffle($ids);
+        $input = new stdClass();
+        $input->tileIds = array_slice($ids, 0, $this->count());
+        $this->do($input);
+    }
+}

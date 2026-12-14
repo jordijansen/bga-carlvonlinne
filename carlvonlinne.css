@@ -2335,6 +2335,27 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   min-width: 300px;
 }
 
+.cvl-selectable {
+  outline: 4px rgb(80, 200, 255) dashed !important;
+  outline-offset: -2px;
+  cursor: pointer;
+}
+
+.cvl-selected {
+  outline: 4px rgb(124, 252, 0) solid !important;
+  outline-offset: -2px;
+  cursor: pointer;
+}
+
+.cvl-slot-instrument, .cvl-slot-turn-order-space {
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.cvl-slot-turn-order-space > .cvl-piece {
+  width: 70% !important;
+}
+
 :root {
   --icon-scale: 1;
   --display-scale: 1;

@@ -67,6 +67,13 @@ export function nearestColour(code: string | undefined): number {
 export class Table {
     /** Flower tiles in the player board's supply piles (bga-cards AllVisibleDeck per section). */
     private flowerManager: InstanceType<typeof BgaCards.Manager<Tile>>;
+    /** bga-cards stocks of the current rendering, removed on refresh. */
+    private stocks: { remove(): void }[] = [];
+    /** Element ids the player can click (class cvl-selectable) / has selected (cvl-selected); kept across refreshes. */
+    private selectable: string[] = [];
+    private selected: string[] = [];
+    /** Called with the id of a clicked selectable element (set by the client states). */
+    public onSelect: ((id: string) => void) | null = null;
 
     constructor(private game: Game) {
         this.flowerManager = new BgaCards.Manager<Tile>({
@@ -92,7 +99,48 @@ export class Table {
                 <div id="cvl-player-areas"></div>
             </div>
         `);
+        document.getElementById('cvl-table')!.addEventListener('click', (event) => {
+            const element = (event.target as HTMLElement).closest('.cvl-selectable');
+            if (element && this.onSelect) {
+                event.stopPropagation();
+                this.onSelect(element.id);
+            }
+        });
         this.render();
+    }
+
+    /** Redraws the table from gamedatas (after a notification changed it); the selection is kept. */
+    public refresh() {
+        this.stocks.forEach(stock => stock.remove());
+        this.stocks = [];
+        // card elements of removed stocks can outlive them (e.g. mid-animation, outside the stock element); the new
+        // stocks reuse their ids, which bga-cards rejects ("card element exists but is not attached to any Stock")
+        document.querySelectorAll('.cvl-pile, .cvl-flower-card').forEach(element => element.remove());
+        for (const section of BOARD_SECTIONS) {
+            document.getElementById(section)!.innerHTML = '';
+        }
+        for (const id of ['cvl-displays', 'cvl-board-toolbar', 'cvl-player-areas']) {
+            document.getElementById(id)!.innerHTML = '';
+        }
+        this.render();
+    }
+
+    /** Marks elements (by id) as selectable / selected; `onSelect` receives the clicks. */
+    public setSelection(selectable: string[], selected: string[] = []) {
+        this.selectable = selectable;
+        this.selected = selected;
+        this.applySelection();
+    }
+
+    public clearSelection() {
+        this.setSelection([]);
+        this.onSelect = null;
+    }
+
+    private applySelection() {
+        document.querySelectorAll('#cvl-table .cvl-selectable, #cvl-table .cvl-selected').forEach(e => e.classList.remove('cvl-selectable', 'cvl-selected'));
+        this.selectable.forEach(id => document.getElementById(id)?.classList.add('cvl-selectable'));
+        this.selected.forEach(id => document.getElementById(id)?.classList.add('cvl-selected'));
     }
 
     private get data() {
@@ -193,6 +241,7 @@ export class Table {
         for (const playerId of this.data.turnOrder) {
             this.renderPlayer(Number(playerId));
         }
+        this.applySelection();
     }
 
     private renderBoard() {
@@ -251,6 +300,18 @@ export class Table {
         const toTile = this.slots('cvl-board', 'turnOrderTile')?.[0];
         if (toTile) {
             this.deck(toTile, 'cvl-turn-order-deck', 'cvl-turn-order-tiles', this.data.decks['turnOrderStack'] ?? 0, 'cvl-slot-turn-order');
+            // the top tile lies face up: the microscope's turn order tokens go on its 4 spaces (left to right)
+            const top = this.data.turnOrderTile;
+            if (top) {
+                this.onBoard(toTile, toTile.box, t(top), 'cvl-slot-turn-order-tile');
+                const [x, y, w, h] = toTile.box as Box;
+                for (let space = 0; space < 4; space++) {
+                    const playerId = this.data.nextTurnOrder?.[`${space}`];
+                    const token = playerId ? this.piece(Number(playerId), 'turn-order') : null;
+                    const slot = this.onBoard(toTile, [x + w * space / 4, y + h * 0.35, w / 4, h * 0.65], token, 'cvl-slot-turn-order-space');
+                    slot.id = `cvl-turn-order-space-${space}`;
+                }
+            }
         }
         const sketchDecks = this.slots('cvl-board', 'sketchDecks') ?? [];
         const sketchCount = this.data.decks['sketchDeck'] ?? 0;
@@ -372,7 +433,7 @@ export class Table {
         element.id = id;
         this.onBoard(slot, slot.box, element, classes);
         const [w, h] = this.slotPx(slot, slot.box);
-        this.game.pileManager.createDeck(element, sheet, count, w, h);
+        this.stocks.push(this.game.pileManager.createDeck(element, sheet, count, w, h));
     }
 
     /** A face-down deck in a row (displays without a board position): a bga-cards Deck with its counter. */
@@ -380,7 +441,8 @@ export class Table {
         const element = document.createElement('div');
         element.id = id;
         element.classList.add('cvl-row-deck');
-        this.game.pileManager.createDeck(element, sheet, count, ROW_DECK_WIDTH);
+        // created once the row is in the DOM (bga-cards needs the element there)
+        setTimeout(() => element.isConnected && this.stocks.push(this.game.pileManager.createDeck(element, sheet, count, ROW_DECK_WIDTH)));
         return element;
     }
 
@@ -461,7 +523,11 @@ export class Table {
         const t = (tile: Tile) => tileSprite(tile, this.colourIndex);
         const slots = (group: string) => SLOTS['cvl-player-board']?.[group] ?? [];
 
-        // work table: lenses on instruments / crate, available lenses in the slots at the bottom
+        // work table: click targets on the instruments (lens placement), lenses on instruments / crate, available
+        // lenses in the slots at the bottom
+        for (const slot of slots('instruments').filter(s => s.id !== 'crate')) {
+            this.place(board, slot.box, null, 'cvl-slot-instrument').id = `cvl-instrument-${playerId}-${slot.id}`;
+        }
         for (const tile of this.tilesIn('workTable', pid)) {
             const slot = slots('instruments').find(s => s.id === tile.position);
             slot && this.place(board, slot.box, t(tile), 'cvl-slot-lens');
@@ -494,6 +560,10 @@ export class Table {
         }
 
         const side = area.querySelector('.cvl-player-side') as HTMLElement;
+        const discarded = this.tilesIn('discardedLenses', pid);
+        if (discarded.length) {
+            this.row(side, `cvl-discarded-lenses-${playerId}`, _('Discarded lenses'), discarded.map(t));
+        }
         this.row(side, `cvl-books-${playerId}`, _('Unwritten books'), this.cardsIn('unwrittenBooks', pid).map(c => cardSprite(c)));
         // voyage cards with the ship on its harbour (route positions follow in P5)
         this.row(side, `cvl-voyages-${playerId}`, _('Voyage cards'), this.cardsIn('voyages', pid).map(card => {
@@ -521,6 +591,7 @@ export class Table {
                 counter: {show: true, position: 'bottom', extraClasses: 'round', size: FLOWER_COUNTER_PX / (2 * FLOWER_PX) * 100},
             });
             deck.addCards(this.tilesIn('flowerSupply', pid).filter(tile => tile.typeArg === Number(section.id)));
+            this.stocks.push(deck);
         }
     }
 }

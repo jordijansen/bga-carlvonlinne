@@ -8,7 +8,7 @@ use Bga\GameFramework\NotificationMessage;
 use Bga\Games\carlvonlinne\Commands\BaseCommand;
 use Bga\Games\carlvonlinne\Game;
 
-/** Example command (placeholder game): changes a player's score, with undo. The score counter notifies the client itself. */
+/** Changes a player's score, with undo. The score counter notifies the client itself. */
 class GainScoreCommand extends BaseCommand
 {
     public function __construct(public int $playerId, public int $amount)

@@ -8,8 +8,12 @@ use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\Games\carlvonlinne\Constants;
 use Bga\Games\carlvonlinne\Game;
+use Bga\Games\carlvonlinne\Objects\RoundRules;
 
-/** Reached after the active player confirms their turn (STATE_AFTER_PLAYER_ACTIONS): end checks, then the next player. */
+/**
+ * Reached after the active player confirms their turn: end-of-turn refills, then the next player in turn order, or
+ * the income phase once every player took 3 turns (p.8).
+ */
 class PlayerTurnNext extends GameState
 {
     function __construct(
@@ -31,12 +35,16 @@ class PlayerTurnNext extends GameState
 
     function onEnteringState(int $activePlayerId) {
         $this->playerStats->inc('turns', 1, $activePlayerId);
+        $this->game->endOfTurnRefills($activePlayerId);
 
-        if ($this->game->isGameEnd()) {
-            return FinalScoring::class;
+        $index = (int)$this->globals->get(Constants::TURN_INDEX, 0) + 1;
+        $this->globals->set(Constants::TURN_INDEX, $index);
+        $order = (array)$this->globals->get(Constants::TURN_ORDER, []);
+        if ($index >= RoundRules::turnsInRound(count($order))) {
+            return Income::class;
         }
 
-        $this->game->activeNextPlayer();
+        $this->gamestate->changeActivePlayer(RoundRules::turnPlayer($order, $index));
         return PlayerTurnStart::class;
     }
 }

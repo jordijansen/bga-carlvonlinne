@@ -40,15 +40,7 @@ export class UndoGameState {
 
     /** Adds the game's free-action buttons (class `jj-free-action`), driven by FreeActionsTrait::getFreeActionArgs. */
     protected initFreeActions(args: any) {
-        // placeholder game examples (replace them)
-        if (args.canExampleBonus) {
-            this.addActionButton(_('Bonus: +1 point'), () => this.bga.actions.performAction('actExampleBonus'),
-                {color: 'secondary', classes: 'jj-free-action', id: 'cvl-example-bonus'});
-        }
-        if (args.canExampleHandOver) {
-            this.addActionButton(_('Let the next player score'), () => this.bga.actions.performAction('actExampleHandOver'),
-                {color: 'secondary', classes: 'jj-free-action', id: 'cvl-example-hand-over'});
-        }
+        // the game's free actions (rulebook p.19) follow in P5
     }
 
     private get freeActionsPanel(): HTMLElement {

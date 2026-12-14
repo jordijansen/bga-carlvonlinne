@@ -3,6 +3,7 @@
 namespace Bga\Games\carlvonlinne\Traits;
 
 use Bga\GameFramework\Components\ItemManager\ItemManager;
+use Bga\Games\carlvonlinne\Actions\Game\Rewards;
 use Bga\Games\carlvonlinne\Constants;
 use Bga\Games\carlvonlinne\Objects\ComponentData;
 use Bga\Games\carlvonlinne\Objects\SetupRules;
@@ -51,7 +52,8 @@ trait SetupTrait
 
         $this->playerStats->init(['turns'], 0);
 
-        $this->activeNextPlayer();
+        $this->globals->set(Constants::TURN_INDEX, 0);
+        $this->gamestate->changeActivePlayer((int)$playerIds[0]);
         return PlayerTurnStart::class;
     }
 
@@ -166,7 +168,8 @@ trait SetupTrait
 
     /**
      * 22. After all players placed their turn order marker: gain the space's benefit, then discard the top tile.
-     * Coins are gained now; rewards that need a choice (voyage card, sample, lecture) are queued in P2.
+     * The turn order rewards are all plain counters (coin, tool, container, 1 lecture, 1 taxonomy step: no track bonus
+     * or new lens can be reached from the start), so they are applied directly, without the action engine.
      */
     private function setupTurnOrderRewards(): void
     {
@@ -177,10 +180,10 @@ trait SetupTrait
         $rewards = ComponentData::turnOrderTiles()[$top->typeArg] ?? [];
         foreach ($this->globals->get(Constants::TURN_ORDER_SPACES, []) as $playerId => $space) {
             $reward = $rewards[$space] ?? null;
-            if (($reward['type'] ?? null) === 'coin') {
-                $this->playerCounters[Constants::COUNTER_COINS]->inc((int)$playerId, (int)$reward['amount'], null);
+            $counter = $reward ? Rewards::counterFor((string)$reward['type']) : null;
+            if ($counter !== null) {
+                $this->playerCounters[$counter]->inc((int)$playerId, (int)$reward['amount'], null);
             }
-            // TODO P2: other turn order rewards (choices) as actions at the start of the game
         }
         $this->tiles->moveItem($top, Constants::LOCATION_BOX);
     }

@@ -76,6 +76,18 @@ interface CarlVonLinneGamedatas extends Gamedatas<CarlVonLinnePlayer> {
     /** Taken one-time reward spaces: location name => {space => player id}; 0 = setup card dummy marker. */
     oneTimeRewards: Record<string, Record<string, number>>;
     pieces: Record<string, PlayerPieces>;
+    /** Face-up top turn order tile (microscope tokens go on it), null after round 4. */
+    turnOrderTile: Tile | null;
+    /** Reward per space of turnOrderTile (null = none). */
+    turnOrderRewards: (Reward | null)[];
+    /** ComponentData::universityTracks: per track the last space, bonuses and multipliers. */
+    universityTracks: Record<string, { spaces: number, bonuses: Record<string, Reward>, multipliers: Record<string, number> }>;
+}
+
+/** A reward icon (Actions/Game/Rewards vocabulary). */
+interface Reward {
+    type: string;
+    amount: number;
 }
 
 /** UtilsTrait::getScoreObject per player: one entry per scoring category, plus Total and Aux (tiebreaker). */

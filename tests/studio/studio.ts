@@ -249,8 +249,16 @@ export async function takeOneStep(game: Frame) {
     const {actionType} = await readState(game);
     const {action} = await stateArgs(game);
     switch (actionType) {
-        case 'ExampleAction': // placeholder game
-            return performInput(game, {points: action.actionArgs.points[0]});
+        case 'ChooseLensAction': // the first usable lens on the first free instrument (wild lens: explore)
+            return performInput(game, {tileId: action.actionArgs.tileIds[0], instrument: action.actionArgs.instruments[0], wildAction: 1});
+        case 'GainRewardAction':
+            return performInput(game, {option: action.actionArgs.options[0].type});
+        case 'GainLensAction':
+            return performInput(game, {tileId: action.actionArgs.tileIds[0]});
+        case 'TurnOrderTokenAction':
+            return performInput(game, {space: action.actionArgs.spaces[0].space});
+        case 'DiscardLensesAction':
+            return performInput(game, {tileIds: action.actionArgs.tileIds.slice(0, action.actionArgs.count)});
         case 'Choose1Action':
         case 'Choose2Action':
             return performInput(game, {actionId: action.actionArgs.actions.find((a: any) => !a.disabled).id});
@@ -271,8 +279,12 @@ export async function snapshot(page: Page): Promise<{game: Frame, data: unknown}
     const game = await reload(page);
     const data = await game.evaluate(() => {
         const d = (window as any).gameui.gamedatas;
+        const counters = ['containers', 'tools', 'coins', 'taxonomy', 'lecture_green', 'lecture_orange', 'lecture_purple'];
         return {
-            players: Object.values(d.players).map((p: any) => ({id: p.id, score: p.score})),
+            players: Object.values(d.players).map((p: any) => ({id: p.id, score: p.score, ...Object.fromEntries(counters.map(c => [c, p[c]]))})),
+            tiles: d.tiles.map((t: any) => `${t.id}:${t.location}:${t.locationArg}:${t.position}`).sort(),
+            nextTurnOrder: d.nextTurnOrder,
+            decks: d.decks,
         };
     });
     return {game, data};

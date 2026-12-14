@@ -9,6 +9,7 @@ class Constants
      ****************************/
     const int ST_PLAYER_TURN_START = 10;
     const int ST_PLAYER_TURN_NEXT = 20;
+    const int ST_INCOME = 30;
     const int ST_FINAL_SCORING = 90;
 
     // GAME OPTIONS (see gameoptions.jsonc)
@@ -72,6 +73,7 @@ class Constants
     const string LOCATION_UNWRITTEN_BOOKS = 'unwrittenBooks';
     const string LOCATION_VOYAGES = 'voyages';
     const string LOCATION_HAND = 'hand';                 // written letters (private)
+    const string LOCATION_DISCARDED_LENSES = 'discardedLenses'; // centre of the taxonomy track (income phase, p.22)
 
     // WORK TABLE (position of a lens in LOCATION_WORK_TABLE)
     const string INSTRUMENT_GLASSES = 'glasses';         // 1x, +3 taxonomy
@@ -97,7 +99,7 @@ class Constants
     const string COUNTER_CONTAINERS = 'containers';
     const string COUNTER_TOOLS = 'tools';
     const string COUNTER_COINS = 'coins';
-    const string COUNTER_TAXONOMY = 'taxonomy';         // position on the taxonomy track (0 = top)
+    const string COUNTER_TAXONOMY = 'taxonomy';         // steps taken on the taxonomy track (space = value % TrackRules::TAXONOMY_SPACES, 0 = top)
     const string COUNTER_LECTURE_ = 'lecture_';         // + track: speech token position (0 = leftmost)
     const string COUNTER_KNOWLEDGE_ = 'knowledge_';     // + knowledge type: 0-2 markers
 
@@ -122,8 +124,10 @@ class Constants
     const string PIECES = 'PIECES';
     /** The player whose turn it is (other players can act during it, e.g. after a ChangeActivePlayerAction). */
     const string TURN_PLAYER_ID = 'TURN_PLAYER_ID';
-    /** Placeholder game: the once-per-turn ExampleBonusAction free action was used. */
-    const string EXAMPLE_BONUS_USED = 'EXAMPLE_BONUS_USED';
+    /** Turns taken in the current round's action phase (0 .. 3 x players); the player = TURN_ORDER[index % players]. */
+    const string TURN_INDEX = 'TURN_INDEX';
+    /** Income phase: player ids still to resolve the current step (lens discards), in turn order. */
+    const string INCOME_PENDING = 'INCOME_PENDING';
 
     /****************************
      * FRAMEWORK

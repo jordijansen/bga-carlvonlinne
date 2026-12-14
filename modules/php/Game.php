@@ -24,6 +24,8 @@ use Bga\GameFramework\Components\Counters\TableCounter;
 use Bga\GameFramework\Components\ItemManager\ItemLocation;
 use Bga\GameFramework\Components\ItemManager\ItemManager;
 use Bga\Games\carlvonlinne\Objects\Card;
+use Bga\Games\carlvonlinne\Objects\ComponentData;
+use Bga\Games\carlvonlinne\Objects\RoundRules;
 use Bga\Games\carlvonlinne\Objects\Tile;
 
 use Bga\Games\carlvonlinne\Actions\ActionManager;
@@ -74,7 +76,7 @@ class Game extends Table
                 Constants::LOCATION_POND, Constants::LOCATION_EXOTIC_DISPLAY, Constants::LOCATION_LENS_DISPLAY,
                 Constants::LOCATION_UNIVERSITY, Constants::LOCATION_ACHIEVEMENT, Constants::LOCATION_GARDEN_REWARD,
                 Constants::LOCATION_GARDEN, Constants::LOCATION_LIBRARY, Constants::LOCATION_LENS_POOL,
-                Constants::LOCATION_WORK_TABLE, Constants::LOCATION_FLOWER_SUPPLY,
+                Constants::LOCATION_WORK_TABLE, Constants::LOCATION_FLOWER_SUPPLY, Constants::LOCATION_DISCARDED_LENSES,
             ]),
         ]);
         $this->cards = $this->bga->itemManagerFactory->createItemManager(Card::class, locations: [
@@ -110,7 +112,10 @@ class Game extends Table
 
     public function getGameProgression()
     {
-        return 0;
+        $players = max(1, count((array)$this->globals->get(Constants::TURN_ORDER, [1])));
+        $turns = RoundRules::turnsInRound($players);
+        $done = (max(1, $this->round->get()) - 1) * $turns + (int)$this->globals->get(Constants::TURN_INDEX, 0);
+        return (int)floor(100 * $done / (RoundRules::ROUNDS * $turns));
     }
 
     public function upgradeTableDb($from_version)
@@ -134,6 +139,7 @@ class Game extends Table
             Constants::LOCATION_EXOTIC_DISPLAY, Constants::LOCATION_LENS_DISPLAY, Constants::LOCATION_UNIVERSITY,
             Constants::LOCATION_ACHIEVEMENT, Constants::LOCATION_GARDEN_REWARD, Constants::LOCATION_GARDEN,
             Constants::LOCATION_LIBRARY, Constants::LOCATION_LENS_POOL, Constants::LOCATION_WORK_TABLE, Constants::LOCATION_FLOWER_SUPPLY,
+            Constants::LOCATION_DISCARDED_LENSES,
         ];
         $result['tiles'] = [];
         foreach ($tileLocations as $location) {
@@ -150,14 +156,12 @@ class Game extends Table
         // written letters are private (p.14: kept in hand); others only see the count
         array_push($result['cards'], ...array_values($this->cards->getItemsInLocation([Constants::LOCATION_HAND, (string)$currentPlayerId])->getArrayCopy()));
 
-        $result['decks'] = [];
-        foreach ([Constants::LOCATION_SAMPLE_DECK, Constants::LOCATION_SKETCH_DECK, Constants::LOCATION_EXOTIC_DECK,
-                     Constants::LOCATION_LENS_SUPPLY, Constants::LOCATION_TURN_ORDER_STACK] as $deck) {
-            $result['decks'][$deck] = $this->tiles->countItemsInLocation($deck);
-        }
-        foreach ([Constants::LOCATION_VOYAGE_DECK, Constants::LOCATION_LETTER_DECK, Constants::LOCATION_BOOK_DECK] as $deck) {
-            $result['decks'][$deck] = $this->cards->countItemsInLocation($deck);
-        }
+        $result['decks'] = $this->getDeckCounts();
+        $topTurnOrder = $this->tiles->getItemOnTop(Constants::LOCATION_TURN_ORDER_STACK);
+        // the top turn order tile lies face up: the microscope's turn order tokens go on it
+        $result['turnOrderTile'] = $topTurnOrder;
+        $result['turnOrderRewards'] = $topTurnOrder ? (ComponentData::turnOrderTiles()[$topTurnOrder->typeArg] ?? []) : [];
+        $result['universityTracks'] = ComponentData::universityTracks();
 
         foreach ($this->playerCounters as $counter) {
             $counter->fillResult($result);
