@@ -1,5 +1,5 @@
 import {Game} from "../Game";
-import {cardSprite, pieceSprite, PieceKind, sprite, tileSprite} from "./Sprite";
+import {cardSprite, pieceSprite, PieceKind, singlePieceSprite, sprite, tileSprite} from "./Sprite";
 import {SLOTS} from "../SlotData";
 import {SHEETS} from "../SpriteData";
 
@@ -12,8 +12,6 @@ type Box = [number, number, number, number];
 
 /** gameinfos.jsonc player_colors (yellow, red, blue, purple, rulebook p.3 order) = column of the colour in cvl-pieces. [VERIFY] column order of cvl-basic-lenses. */
 export const PLAYER_COLOURS = ['eba30d', 'e62a28', '23b5cc', '6a2381'];
-/** Colour of the setup card's dummy markers / flowers (2-3 players): an unused grey. */
-const DUMMY_COLOUR = '9e9e9e';
 /** The board is cropped (score track removed) and split in 3 sheets, left to right; each is a slot host with the same id. */
 const BOARD_SECTIONS = ['cvl-board-map', 'cvl-board-garden', 'cvl-board-rest'];
 /** px per sprite px of the board sections: the map (1330 px sprite) is 740 px wide (_Table.scss --board-scale). */
@@ -44,15 +42,20 @@ export class Table {
         return this.game.gamedatas;
     }
 
-    private colourIndex = (playerId: number) => Math.max(0, PLAYER_COLOURS.indexOf(this.data.players[playerId]?.color));
+    /**
+     * Colour column (gameinfos order) of a player's pieces. Player id 0 = the setup card's dummy pieces (2-3 players):
+     * "one set of unused player markers" (rulebook p.7), so the first colour no player has.
+     */
+    private colourIndex = (playerId: number) => {
+        if (!playerId) {
+            const used = Object.values(this.data.players).map(p => p.color);
+            return Math.max(0, PLAYER_COLOURS.findIndex(c => !used.includes(c)));
+        }
+        return Math.max(0, PLAYER_COLOURS.indexOf(this.data.players[playerId]?.color));
+    };
 
-    /** Piece colour column; player id 0 = the setup card's dummy colour (-1). */
     private pieceColour(playerId: number) {
-        return playerId ? this.colourIndex(playerId) : -1;
-    }
-
-    private colourOf(playerId: number) {
-        return playerId ? `#${this.data.players[playerId]?.color ?? DUMMY_COLOUR}` : `#${DUMMY_COLOUR}`;
+        return this.colourIndex(playerId);
     }
 
     private tilesIn(location: string, locationArg?: string | null): Tile[] {
@@ -167,11 +170,7 @@ export class Table {
         // garden flowers (setup card dummies at 2-3 players; players' flowers later)
         const garden = this.slots('cvl-board', 'garden');
         for (const tile of this.tilesIn('garden')) {
-            const div = t(tile);
-            div.style.setProperty('--player-color', this.colourOf(tile.owner ?? 0));
-            if (!tile.owner) {
-                div.classList.add('cvl-dummy');
-            }
+            const div = t(tile); // the flower token sprite is in its owner's colour (dummies: the unused colour)
             const slot = garden?.[arg(tile)];
             slot && this.onBoard(slot, slot.box, div, 'cvl-slot-garden');
         }
@@ -206,6 +205,14 @@ export class Table {
         const letterDeck = this.slots('cvl-board', 'letterDeck')?.[0];
         if (letterDeck) {
             this.deck(letterDeck, 'cvl-letter-deck', 'cvl-letters', this.data.decks['letterDeck'] ?? 0, 'cvl-slot-letter-deck');
+        }
+
+        // rudder in its cut-out, turned one segment per rudder step (6 segments, rulebook p.23 "Turn the rudder")
+        const rudder = this.slots('cvl-board', 'rudder')?.[0];
+        if (rudder) {
+            const div = singlePieceSprite('rudder');
+            div.style.rotate = `${(this.data.rudder ?? 0) * 60}deg`;
+            this.onBoard(rudder, rudder.box, div, 'cvl-slot-rudder');
         }
 
         // explorers in Lund (start location); [VERIFY] Lund position (slot group `lund`)

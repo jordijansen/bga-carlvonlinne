@@ -353,97 +353,73 @@ def build_punchboard(index, only):
     return sheets
 
 
-def build_rulebook_pieces(index, only):
-    """Wooden pieces + flower tiles from the rulebook component overview (sheets.json rulebookPieces)."""
-    import colorsys
+def build_wooden_pieces(index, only):
+    """Wooden pieces + flower tokens from the manufacturer's wooden components PDF (sheets.json woodenPieces)."""
     from scipy import ndimage
-    cfg = CFG['rulebookPieces']
+    cfg = CFG['woodenPieces']
     doc = pymupdf.open(ASSETS / cfg['file'])
-    page = doc[cfg['page'] - 1]
-    page.delete_image(cfg['backgroundXref'])
     scale = cfg['scale']
-    colours = cfg['colours']
-    target_hues = {n: colorsys.rgb_to_hsv(*(int(c[i:i + 2], 16) / 255 for i in (0, 2, 4))) for n, c in colours.items()}
+    rows = cfg['rows']
 
-    def render(clip):
+    def render(page, clip):
         pix = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), clip=pymupdf.Rect(*clip), alpha=True)
         return np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.h, pix.w, 4).copy()
 
-    def colour_of(px):
-        """Nearest player colour by hue of the saturated pixels."""
-        hsv = np.array([colorsys.rgb_to_hsv(*(c / 255)) for c in px[::7]])
-        hsv = hsv[(hsv[:, 1] > 0.4) & (hsv[:, 2] > 0.25)]
-        if not len(hsv):
+    def biggest(a):
+        """The largest opaque shape in a render, cropped to it (labels / stray marks dropped)."""
+        lab, n = ndimage.label(a[..., 3] > 20)
+        if not n:
             return None
-        h = float(np.median(hsv[:, 0]))
-        dist = lambda t: min(abs(h - t[0]), 1 - abs(h - t[0]))
-        return min(target_hues, key=lambda n: dist(target_hues[n]))
+        sizes = ndimage.sum(np.ones(lab.shape), lab, range(1, n + 1))
+        i = int(np.argmax(sizes)) + 1
+        sl = ndimage.find_objects(lab)[i - 1]
+        crop = a[sl].copy()
+        crop[..., 3] = np.where(lab[sl] == i, crop[..., 3], 0)
+        return Image.fromarray(crop, 'RGBA')
 
-    def recolour(img, src, dst):
-        """Map the hue / saturation of `src` onto `dst`, keeping the wood shading (value ratio)."""
-        a = np.asarray(img).astype(np.float32) / 255
-        sh, ss, sv = target_hues[src]
-        dh, ds, dv = target_hues[dst]
-        out = a.copy()
-        flat = a[..., :3].reshape(-1, 3)
-        res = np.array([colorsys.hsv_to_rgb(dh, min(1, s * ds / max(ss, 1e-3)), min(1, v * dv / max(sv, 1e-3)))
-                        if s > 0.3 else (r, g, b)
-                        for (r, g, b), (h, s, v) in zip(flat, (colorsys.rgb_to_hsv(*c) for c in flat))])
-        out[..., :3] = res.reshape(a.shape[0], a.shape[1], 3)
-        return Image.fromarray((out * 255).astype(np.uint8), 'RGBA')
+    def meta(name, n, extra):
+        return {'file': f'img/{name}.webp', 'fronts': n, 'backs': 0, 'backOf': [], 'sources': f"{cfg['file']}", **extra}
 
     sheets = {}
-    for kind, kcfg in cfg['kinds'].items():
+    page = doc[0]
+    H = page.rect.height
+    # rows: split the page height between the colour rows by the pieces' vertical positions
+    row_bands = [(40, 140), (140, 235), (235, 325), (325, 420)]
+    for kind, (x0, x1) in cfg['kinds'].items():
         name = f'cvl-piece-{kind}'
         if only and name not in only:
             continue
-        a = render(kcfg['clip'])
-        lab, _ = ndimage.label(a[..., 3] > 40)
-        found = {}
-        for i, sl in enumerate(ndimage.find_objects(lab), 1):
-            mask = lab[sl] == i
-            if mask.sum() < 400:
-                continue
-            crop = a[sl].copy()
-            crop[..., 3] = np.where(mask, crop[..., 3], 0)  # only this piece (neighbours may overlap the box)
-            parts = [crop]
-            if kcfg.get('splitHalves'):  # two touching tokens printed as one shape: split down the middle
-                mid = crop.shape[1] // 2
-                parts = [crop[:, :mid], crop[:, mid:]]
-            for part in parts:
-                ys, xs = np.nonzero(part[..., 3] > 40)
-                part = part[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-                colour = colour_of(part[part[..., 3] > 40][:, :3])
-                if colour and colour not in found:
-                    found[colour] = Image.fromarray(np.ascontiguousarray(part), 'RGBA')
-        src = kcfg.get('recolourFrom')
-        derived = []
-        for colour in colours:
-            if colour not in found and src in found:
-                found[colour] = recolour(found[src], src, colour)
-                derived.append(colour)
-        missing = [c for c in colours if c not in found]
-        if missing:
-            raise SystemExit(f'{name}: no piece found for {missing}')
-        sheet, meta = build_sheet(name, [found[c] for c in colours], len(colours))
-        meta.update({'file': f'img/{name}.webp', 'fronts': len(colours), 'backs': 0, 'backOf': [],
-                     'colours': list(colours), 'recoloured': derived, 'sources': f"{cfg['file']}#p{cfg['page']}"})
-        index[name] = meta
+        imgs = []
+        for (y0, y1) in row_bands:
+            img = biggest(render(page, (x0, y0, x1, y1)))
+            if img is None:
+                raise SystemExit(f'{name}: no piece in band {y0}-{y1}')
+            imgs.append(img)
+        sheet, m = build_sheet(name, imgs, len(imgs))
+        m.update(meta(name, len(imgs), {'colours': rows}))
+        index[name] = m
+        sheets[name] = sheet
+    for kind, box in cfg['extras'].items():
+        name = f'cvl-piece-{kind}'
+        if only and name not in only:
+            continue
+        sheet, m = build_sheet(name, [biggest(render(page, box))], 1)
+        m.update(meta(name, 1, {}))
+        index[name] = m
         sheets[name] = sheet
 
-    fcfg = cfg['flowers']
+    f = cfg['flowers']
     if not only or 'cvl-flowers' in only:
-        a = render(fcfg['clip'])
-        x0 = fcfg['clip'][0]
-        tiles = []
-        for left, right in zip(fcfg['splitX'], fcfg['splitX'][1:]):
-            crop = a[:, int((left - x0) * scale):int((right - x0) * scale)]
-            ys = np.nonzero(crop[..., 3].max(axis=1) > 40)[0]
-            tiles.append(Image.fromarray(crop[ys.min():ys.max() + 1], 'RGBA'))
-        sheet, meta = build_sheet('cvl-flowers', tiles, len(tiles))
-        meta.update({'file': 'img/cvl-flowers.webp', 'fronts': len(tiles), 'backs': 0, 'backOf': [],
-                     'note': fcfg['note'], 'sources': f"{cfg['file']}#p{cfg['page']}"})
-        index['cvl-flowers'] = meta
+        fp = doc[f['page'] - 1]
+        s = f['size']
+        imgs = []
+        for y in f['rowsY']:
+            for x in f['frontsX'] + f['backsX']:
+                imgs.append(Image.fromarray(render(fp, (x, y, x + s, y + s)), 'RGBA'))
+        sheet, m = build_sheet('cvl-flowers', imgs, 6)
+        m.update(meta('cvl-flowers', len(imgs), {'colours': rows, 'layout': 'colour * 6 + (cultivated ? 3 : 0) + (light-side blooms - 1)',
+                                                  'note': f['note']}))
+        index['cvl-flowers'] = m
         sheets['cvl-flowers'] = sheet
     return sheets
 
@@ -467,7 +443,7 @@ def main():
                 index.pop(old)  # a sectioned board replaces its old whole-board sheet
             sheets.update(build_board(name, spec, index))
     sheets.update(build_punchboard(index, only))
-    sheets.update(build_rulebook_pieces(index, only))
+    sheets.update(build_wooden_pieces(index, only))
     for name, sheet in sheets.items():
         webp = save_webp(name, sheet, CFG.get('quality', {}).get(name, 82))
         index[name]['bytes'] = webp.stat().st_size

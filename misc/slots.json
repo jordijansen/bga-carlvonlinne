@@ -2243,6 +2243,31 @@
     }
    ]
   },
+  "rudder": {
+   "confidence": "medium",
+   "verified": false,
+   "note": "Rudder cut-out in the lower-left corner of the map (detected ring); the rudder token centred on it.",
+   "slots": [
+    {
+     "id": 0,
+     "box": [
+      3.75,
+      71.91,
+      5.1,
+      17.13
+     ],
+     "detected": {
+      "circle": [
+       3.04,
+       69.52,
+       6.53,
+       21.91
+      ],
+      "score": 171.6
+     }
+    }
+   ]
+  },
   "lund": {
    "confidence": "low",
    "verified": false,

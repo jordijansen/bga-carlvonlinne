@@ -60,7 +60,7 @@ export function addSampleName(div: HTMLElement, sheet: string, index: number, na
 export function tileSprite(tile: Tile, playerColourIndex: (playerId: number) => number, width?: string): HTMLDivElement {
     const sheet = TILE_SHEETS[tile.type];
     if (!sheet) {
-        return flower(tile, width);
+        return flower(tile, playerColourIndex(tile.owner ?? 0), width);
     }
     // basic lenses: one sprite per lens type (identical for every colour, deduplicated); the owner is a coloured ring.
     // [VERIFY] which sprite is which lens type (LENS_* order: explore, research, correspond, grow, sail, wild)
@@ -78,30 +78,28 @@ export function tileSprite(tile: Tile, playerColourIndex: (playerId: number) => 
 }
 
 /** Wooden piece kinds = sheets cvl-piece-<kind> (rulebook p.3), one column per colour in gameinfos order. */
-export type PieceKind = 'speech' | 'turn-order' | 'marker' | 'score' | 'ship' | 'explorer' | 'researcher';
+/** Wooden pieces in the player colours: sheets cvl-piece-<kind> (wooden components PDF), one sprite per colour. */
+export type PieceKind = 'speech' | 'turn-order' | 'marker' | 'ship' | 'explorer' | 'researcher';
 
-/**
- * A wooden piece sprite. `colourIndex` = index of the player colour in gameinfos player_colors;
- * -1 = the setup card's dummy colour (marker drawn greyscale).
- */
+/** A wooden piece sprite. `colourIndex` = index of the colour in gameinfos player_colors (yellow, red, blue, purple). */
 export function pieceSprite(kind: PieceKind, colourIndex: number, classes = ''): HTMLDivElement {
-    const div = sprite(`cvl-piece-${kind}`, Math.max(0, colourIndex), {classes: `cvl-piece cvl-piece-${kind} ${classes}`});
-    if (colourIndex < 0) {
-        div.classList.add('cvl-dummy');
-    }
-    return div;
+    return sprite(`cvl-piece-${kind}`, Math.max(0, colourIndex), {classes: `cvl-piece cvl-piece-${kind} ${classes}`});
+}
+
+/** Single wooden pieces (one sprite): the rudder, Linné's sample markers, Baret's ship (advanced game). */
+export function singlePieceSprite(kind: 'rudder' | 'linne-marker' | 'baret-ship', classes = ''): HTMLDivElement {
+    return sprite(`cvl-piece-${kind}`, 0, {classes: `cvl-piece cvl-piece-${kind} ${classes}`});
 }
 
 /**
- * Flower tiles (rulebook p.3 art, one colour only): sprite 0 = light side, 1 = dark (cultivated) side [VERIFY];
- * the owner's colour is a ring (--player-color) and the bloom count a badge.
+ * Flower tokens (wooden components PDF): per colour 6 sprites, the light-side fronts with 1, 2, 3 blooms, then the
+ * cultivated backs with 2, 3, 4 blooms (misc/sprites.json cvl-flowers layout). typeArg = light-side blooms.
  */
-function flower(tile: Tile, width?: string): HTMLDivElement {
-    const blooms = tile.typeArg + (tile.side ? 1 : 0);
-    const div = sprite('cvl-flowers', tile.side ? 1 : 0, {id: `cvl-tile-${tile.id}`, classes: 'cvl-tile cvl-flower', width});
-    div.dataset.blooms = `${blooms}`;
+function flower(tile: Tile, colourIndex: number, width?: string): HTMLDivElement {
+    const index = Math.max(0, colourIndex) * 6 + (tile.side ? 3 : 0) + (tile.typeArg - 1);
+    const div = sprite('cvl-flowers', index, {id: `cvl-tile-${tile.id}`, classes: 'cvl-tile cvl-flower', width});
+    div.dataset.blooms = `${tile.typeArg + (tile.side ? 1 : 0)}`;
     div.dataset.side = `${tile.side}`;
-    div.insertAdjacentHTML('beforeend', `<span class="cvl-flower-blooms">${blooms}</span>`);
     return div;
 }
 

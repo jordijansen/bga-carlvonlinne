@@ -635,21 +635,28 @@
   "sha1": "fa4ccb5aef6b"
  },
  "cvl-flowers": {
-  "cols": 4,
-  "rows": 1,
+  "cols": 6,
+  "rows": 4,
   "sprite": [
-   160,
-   129
+   232,
+   232
   ],
-  "count": 4,
+  "count": 24,
   "file": "img/cvl-flowers.webp",
-  "fronts": 4,
+  "fronts": 24,
   "backs": 0,
   "backOf": [],
-  "note": "4 touching tiles as printed on p.3, one colour only. Guess from brightness: 0 and 2 = light side, 1 and 3 = dark (cultivated) side; the client uses 0 (light) / 1 (dark) with the bloom count as a badge and the player colour as a ring. [VERIFY] which tile is which bloom count / side, and whether flower tiles differ per player colour",
-  "sources": "Carl von Linne  Rulebook v11.pdf#p3",
-  "bytes": 22558,
-  "sha1": "83cf2928c39a"
+  "sources": "Linne - Wooden components 7.pdf",
+  "colours": [
+   "yellow",
+   "red",
+   "blue",
+   "purple"
+  ],
+  "layout": "colour * 6 + (cultivated ? 3 : 0) + (light-side blooms - 1)",
+  "note": "fronts left to right = 1, 2, 3 blooms; backs left to right = cultivated 2, 3, 4 [VERIFY order of the backs]",
+  "bytes": 316886,
+  "sha1": "bbab27428363"
  },
  "cvl-garden-reward-tiles": {
   "cols": 5,
@@ -813,166 +820,185 @@
   "bytes": 7058,
   "sha1": "c71bf10a06af"
  },
+ "cvl-piece-baret-ship": {
+  "cols": 1,
+  "rows": 1,
+  "sprite": [
+   171,
+   188
+  ],
+  "count": 1,
+  "file": "img/cvl-piece-baret-ship.webp",
+  "fronts": 1,
+  "backs": 0,
+  "backOf": [],
+  "sources": "Linne - Wooden components 7.pdf",
+  "bytes": 6174,
+  "sha1": "0519b40defc1"
+ },
  "cvl-piece-explorer": {
   "cols": 4,
   "rows": 1,
   "sprite": [
-   169,
-   208
+   237,
+   295
   ],
   "count": 4,
   "file": "img/cvl-piece-explorer.webp",
   "fronts": 4,
   "backs": 0,
   "backOf": [],
+  "sources": "Linne - Wooden components 7.pdf",
   "colours": [
    "yellow",
    "red",
    "blue",
    "purple"
   ],
-  "recoloured": [],
-  "sources": "Carl von Linne  Rulebook v11.pdf#p3",
-  "bytes": 31660,
-  "sha1": "6bb54435aa06"
+  "bytes": 40484,
+  "sha1": "89b4a9b4f669"
+ },
+ "cvl-piece-linne-marker": {
+  "cols": 1,
+  "rows": 1,
+  "sprite": [
+   101,
+   100
+  ],
+  "count": 1,
+  "file": "img/cvl-piece-linne-marker.webp",
+  "fronts": 1,
+  "backs": 0,
+  "backOf": [],
+  "sources": "Linne - Wooden components 7.pdf",
+  "bytes": 936,
+  "sha1": "3b43988f88d6"
  },
  "cvl-piece-marker": {
   "cols": 4,
   "rows": 1,
   "sprite": [
-   96,
-   95
+   100,
+   100
   ],
   "count": 4,
   "file": "img/cvl-piece-marker.webp",
   "fronts": 4,
   "backs": 0,
   "backOf": [],
+  "sources": "Linne - Wooden components 7.pdf",
   "colours": [
    "yellow",
    "red",
    "blue",
    "purple"
   ],
-  "recoloured": [],
-  "sources": "Carl von Linne  Rulebook v11.pdf#p3",
-  "bytes": 5228,
-  "sha1": "d3c77dbb7a50"
+  "bytes": 3322,
+  "sha1": "8d038441b275"
  },
  "cvl-piece-researcher": {
   "cols": 4,
   "rows": 1,
   "sprite": [
-   105,
-   195
+   160,
+   307
   ],
   "count": 4,
   "file": "img/cvl-piece-researcher.webp",
   "fronts": 4,
   "backs": 0,
   "backOf": [],
+  "sources": "Linne - Wooden components 7.pdf",
   "colours": [
    "yellow",
    "red",
    "blue",
    "purple"
   ],
-  "recoloured": [],
-  "sources": "Carl von Linne  Rulebook v11.pdf#p3",
-  "bytes": 19774,
-  "sha1": "84af8e07d8b0"
+  "bytes": 30200,
+  "sha1": "b10460a52ee7"
  },
- "cvl-piece-score": {
-  "cols": 4,
+ "cvl-piece-rudder": {
+  "cols": 1,
   "rows": 1,
   "sprite": [
-   138,
-   140
+   545,
+   545
   ],
-  "count": 4,
-  "file": "img/cvl-piece-score.webp",
-  "fronts": 4,
+  "count": 1,
+  "file": "img/cvl-piece-rudder.webp",
+  "fronts": 1,
   "backs": 0,
   "backOf": [],
-  "colours": [
-   "yellow",
-   "red",
-   "blue",
-   "purple"
-  ],
-  "recoloured": [],
-  "sources": "Carl von Linne  Rulebook v11.pdf#p3",
-  "bytes": 19812,
-  "sha1": "e162e1556ad2"
+  "sources": "Linne - Wooden components 7.pdf",
+  "bytes": 33186,
+  "sha1": "f7596e63f824"
  },
  "cvl-piece-ship": {
   "cols": 4,
   "rows": 1,
   "sprite": [
-   154,
-   170
+   171,
+   188
   ],
   "count": 4,
   "file": "img/cvl-piece-ship.webp",
   "fronts": 4,
   "backs": 0,
   "backOf": [],
+  "sources": "Linne - Wooden components 7.pdf",
   "colours": [
    "yellow",
    "red",
    "blue",
    "purple"
   ],
-  "recoloured": [],
-  "sources": "Carl von Linne  Rulebook v11.pdf#p3",
-  "bytes": 27002,
-  "sha1": "3828d589b8a3"
+  "bytes": 26608,
+  "sha1": "dd4bbef16eeb"
  },
  "cvl-piece-speech": {
   "cols": 4,
   "rows": 1,
   "sprite": [
-   126,
-   114
+   136,
+   126
   ],
   "count": 4,
   "file": "img/cvl-piece-speech.webp",
   "fronts": 4,
   "backs": 0,
   "backOf": [],
+  "sources": "Linne - Wooden components 7.pdf",
   "colours": [
    "yellow",
    "red",
    "blue",
    "purple"
   ],
-  "recoloured": [],
-  "sources": "Carl von Linne  Rulebook v11.pdf#p3",
-  "bytes": 15620,
-  "sha1": "ccf17b306fd0"
+  "bytes": 13944,
+  "sha1": "0000aeb050be"
  },
  "cvl-piece-turn-order": {
   "cols": 4,
   "rows": 1,
   "sprite": [
-   136,
-   135
+   148,
+   148
   ],
   "count": 4,
   "file": "img/cvl-piece-turn-order.webp",
   "fronts": 4,
   "backs": 0,
   "backOf": [],
+  "sources": "Linne - Wooden components 7.pdf",
   "colours": [
    "yellow",
    "red",
    "blue",
    "purple"
   ],
-  "recoloured": [],
-  "sources": "Carl von Linne  Rulebook v11.pdf#p3",
-  "bytes": 17406,
-  "sha1": "6a7098451612"
+  "bytes": 17834,
+  "sha1": "d5d549636911"
  },
  "cvl-player-board-a": {
   "cols": 1,

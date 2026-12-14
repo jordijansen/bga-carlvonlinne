@@ -163,12 +163,32 @@
 
 .cvl-sprite[data-sheet="cvl-flowers"] {
   background-image: url("img/cvl-flowers.webp");
-  background-size: 400% 100%;
-  aspect-ratio: 160 / 129;
+  background-size: 600% 400%;
+  aspect-ratio: 232 / 232;
   &[data-index="0"] { background-position: 0.0000% 0.0000%; }
-  &[data-index="1"] { background-position: 33.3333% 0.0000%; }
-  &[data-index="2"] { background-position: 66.6667% 0.0000%; }
-  &[data-index="3"] { background-position: 100.0000% 0.0000%; }
+  &[data-index="1"] { background-position: 20.0000% 0.0000%; }
+  &[data-index="2"] { background-position: 40.0000% 0.0000%; }
+  &[data-index="3"] { background-position: 60.0000% 0.0000%; }
+  &[data-index="4"] { background-position: 80.0000% 0.0000%; }
+  &[data-index="5"] { background-position: 100.0000% 0.0000%; }
+  &[data-index="6"] { background-position: 0.0000% 33.3333%; }
+  &[data-index="7"] { background-position: 20.0000% 33.3333%; }
+  &[data-index="8"] { background-position: 40.0000% 33.3333%; }
+  &[data-index="9"] { background-position: 60.0000% 33.3333%; }
+  &[data-index="10"] { background-position: 80.0000% 33.3333%; }
+  &[data-index="11"] { background-position: 100.0000% 33.3333%; }
+  &[data-index="12"] { background-position: 0.0000% 66.6667%; }
+  &[data-index="13"] { background-position: 20.0000% 66.6667%; }
+  &[data-index="14"] { background-position: 40.0000% 66.6667%; }
+  &[data-index="15"] { background-position: 60.0000% 66.6667%; }
+  &[data-index="16"] { background-position: 80.0000% 66.6667%; }
+  &[data-index="17"] { background-position: 100.0000% 66.6667%; }
+  &[data-index="18"] { background-position: 0.0000% 100.0000%; }
+  &[data-index="19"] { background-position: 20.0000% 100.0000%; }
+  &[data-index="20"] { background-position: 40.0000% 100.0000%; }
+  &[data-index="21"] { background-position: 60.0000% 100.0000%; }
+  &[data-index="22"] { background-position: 80.0000% 100.0000%; }
+  &[data-index="23"] { background-position: 100.0000% 100.0000%; }
 }
 
 .cvl-sprite[data-sheet="cvl-garden-reward-tiles"] {
@@ -265,20 +285,34 @@
   &[data-index="6"] { background-position: 0.0000% 100.0000%; }
 }
 
+.cvl-sprite[data-sheet="cvl-piece-baret-ship"] {
+  background-image: url("img/cvl-piece-baret-ship.webp");
+  background-size: 100% 100%;
+  aspect-ratio: 171 / 188;
+  &[data-index="0"] { background-position: 0.0000% 0.0000%; }
+}
+
 .cvl-sprite[data-sheet="cvl-piece-explorer"] {
   background-image: url("img/cvl-piece-explorer.webp");
   background-size: 400% 100%;
-  aspect-ratio: 169 / 208;
+  aspect-ratio: 237 / 295;
   &[data-index="0"] { background-position: 0.0000% 0.0000%; }
   &[data-index="1"] { background-position: 33.3333% 0.0000%; }
   &[data-index="2"] { background-position: 66.6667% 0.0000%; }
   &[data-index="3"] { background-position: 100.0000% 0.0000%; }
 }
 
+.cvl-sprite[data-sheet="cvl-piece-linne-marker"] {
+  background-image: url("img/cvl-piece-linne-marker.webp");
+  background-size: 100% 100%;
+  aspect-ratio: 101 / 100;
+  &[data-index="0"] { background-position: 0.0000% 0.0000%; }
+}
+
 .cvl-sprite[data-sheet="cvl-piece-marker"] {
   background-image: url("img/cvl-piece-marker.webp");
   background-size: 400% 100%;
-  aspect-ratio: 96 / 95;
+  aspect-ratio: 100 / 100;
   &[data-index="0"] { background-position: 0.0000% 0.0000%; }
   &[data-index="1"] { background-position: 33.3333% 0.0000%; }
   &[data-index="2"] { background-position: 66.6667% 0.0000%; }
@@ -288,27 +322,24 @@
 .cvl-sprite[data-sheet="cvl-piece-researcher"] {
   background-image: url("img/cvl-piece-researcher.webp");
   background-size: 400% 100%;
-  aspect-ratio: 105 / 195;
+  aspect-ratio: 160 / 307;
   &[data-index="0"] { background-position: 0.0000% 0.0000%; }
   &[data-index="1"] { background-position: 33.3333% 0.0000%; }
   &[data-index="2"] { background-position: 66.6667% 0.0000%; }
   &[data-index="3"] { background-position: 100.0000% 0.0000%; }
 }
 
-.cvl-sprite[data-sheet="cvl-piece-score"] {
-  background-image: url("img/cvl-piece-score.webp");
-  background-size: 400% 100%;
-  aspect-ratio: 138 / 140;
+.cvl-sprite[data-sheet="cvl-piece-rudder"] {
+  background-image: url("img/cvl-piece-rudder.webp");
+  background-size: 100% 100%;
+  aspect-ratio: 545 / 545;
   &[data-index="0"] { background-position: 0.0000% 0.0000%; }
-  &[data-index="1"] { background-position: 33.3333% 0.0000%; }
-  &[data-index="2"] { background-position: 66.6667% 0.0000%; }
-  &[data-index="3"] { background-position: 100.0000% 0.0000%; }
 }
 
 .cvl-sprite[data-sheet="cvl-piece-ship"] {
   background-image: url("img/cvl-piece-ship.webp");
   background-size: 400% 100%;
-  aspect-ratio: 154 / 170;
+  aspect-ratio: 171 / 188;
   &[data-index="0"] { background-position: 0.0000% 0.0000%; }
   &[data-index="1"] { background-position: 33.3333% 0.0000%; }
   &[data-index="2"] { background-position: 66.6667% 0.0000%; }
@@ -318,7 +349,7 @@
 .cvl-sprite[data-sheet="cvl-piece-speech"] {
   background-image: url("img/cvl-piece-speech.webp");
   background-size: 400% 100%;
-  aspect-ratio: 126 / 114;
+  aspect-ratio: 136 / 126;
   &[data-index="0"] { background-position: 0.0000% 0.0000%; }
   &[data-index="1"] { background-position: 33.3333% 0.0000%; }
   &[data-index="2"] { background-position: 66.6667% 0.0000%; }
@@ -328,7 +359,7 @@
 .cvl-sprite[data-sheet="cvl-piece-turn-order"] {
   background-image: url("img/cvl-piece-turn-order.webp");
   background-size: 400% 100%;
-  aspect-ratio: 136 / 135;
+  aspect-ratio: 148 / 148;
   &[data-index="0"] { background-position: 0.0000% 0.0000%; }
   &[data-index="1"] { background-position: 33.3333% 0.0000%; }
   &[data-index="2"] { background-position: 66.6667% 0.0000%; }

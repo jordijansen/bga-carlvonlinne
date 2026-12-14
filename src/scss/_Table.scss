@@ -63,17 +63,12 @@
   }
 }
 
-// wooden pieces: sprites cut from the rulebook component overview (p.3), sheets cvl-piece-<kind>
-.cvl-piece {
-  // setup card dummy colour (2-3 players): greyscale version of a player's piece
-  &.cvl-dummy {
-    filter: grayscale(1) brightness(1.15) Base.$component-shadow;
-  }
-}
+// wooden pieces: sheets cvl-piece-<kind> from the wooden components PDF (vector art, no baked shadow: the
+// Base.component shadow above applies). Setup card dummies use the unused player colour (rulebook p.7).
 
 // sizes outside slots (slots size their content to the slot box)
 .cvl-piece-marker { width: 22px; }
-.cvl-piece-speech, .cvl-piece-score { width: 26px; }
+.cvl-piece-speech { width: 26px; }
 .cvl-piece-ship { width: 30px; }
 .cvl-piece-explorer { width: 26px; }
 .cvl-piece-researcher { width: 16px; }
@@ -191,31 +186,15 @@
   overflow: hidden;
 }
 
-// flower tiles: rulebook p.3 art (cvl-flowers, light / dark side); owner = coloured ring, blooms = badge
+// flower tokens: cvl-flowers, in the owner's colour with the blooms printed (fronts 1-3, cultivated backs 2-4)
 .cvl-flower {
   width: 40px;
-  border-radius: 4px;
-  outline: 2px solid var(--player-color, #888);
+  border-radius: 8%;
+}
 
-  &.cvl-dummy {
-    outline-color: #9e9e9e;
-    filter: grayscale(0.6) Base.$component-shadow;
-  }
-
-  .cvl-flower-blooms {
-    position: absolute;
-    right: -4px;
-    bottom: -4px;
-    min-width: 14px;
-    padding: 0 2px;
-    border-radius: 7px;
-    background: var(--player-color, #888);
-    color: white;
-    font-size: 10px;
-    font-weight: bold;
-    line-height: 14px;
-    text-align: center;
-  }
+// the rudder sits in its board cut-out (slot `rudder`) and turns one segment per round
+.cvl-slot-rudder > .cvl-piece-rudder {
+  transition: rotate 0.5s ease-in-out;
 }
 
 .cvl-player-area {

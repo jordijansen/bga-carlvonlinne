@@ -47,3 +47,26 @@ test('decks fill their slot, card and counter fit the deck', async ({page}) => {
     }
     expectNoGameErrors(errors);
 });
+
+/** Wooden pieces (wooden components PDF): the rudder sits on its cut-out; every piece sprite has art (non-zero size). */
+test('wooden pieces are drawn', async ({page}) => {
+    const {game, errors} = await openTable(page, tableId());
+    const res = await game.evaluate(() => {
+        const box = (e: Element | null) => {
+            if (!e) return null;
+            const b = e.getBoundingClientRect();
+            return {w: b.width, h: b.height, cx: b.x + b.width / 2, cy: b.y + b.height / 2};
+        };
+        const rudder = document.querySelector('.cvl-piece-rudder');
+        const pieces = [...document.querySelectorAll('.cvl-piece')].map(p => ({cls: p.className, ...box(p)!,
+            bg: getComputedStyle(p).backgroundImage}));
+        return {rudder: box(rudder), rudderSlot: box(rudder?.parentElement ?? null), pieces};
+    });
+    console.log(`rudder ${JSON.stringify(res.rudder)} slot ${JSON.stringify(res.rudderSlot)}; ${res.pieces.length} pieces`);
+    expect(res.rudder, 'rudder drawn').not.toBeNull();
+    expect(Math.abs(res.rudder!.cx - res.rudderSlot!.cx) <= 2 && Math.abs(res.rudder!.cy - res.rudderSlot!.cy) <= 2, 'rudder centred on its cut-out').toBe(true);
+    for (const p of res.pieces) {
+        expect(p.w > 4 && p.h > 4 && p.bg.includes('cvl-piece-'), `piece drawn: ${JSON.stringify(p)}`).toBe(true);
+    }
+    expectNoGameErrors(errors);
+});

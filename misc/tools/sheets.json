@@ -112,93 +112,82 @@
       "scale": 1.2
     }
   },
-  "rulebookPieces": {
-    "_doc": "Wooden pieces and flower tiles from the rulebook component overview (p.3), page background removed. One sheet per kind (cvl-piece-<kind>), columns = colours in gameinfos order (yellow, red, blue, purple). Pieces are cut out by their alpha outline and identified by hue. Colours missing in the rulebook picture are recoloured from `recolourFrom`.",
-    "file": "Carl von Linne  Rulebook v11.pdf",
-    "page": 3,
-    "backgroundXref": 1266,
+  "woodenPieces": {
+    "_doc": "Wooden pieces from the manufacturer's sheet (vector art, transparent background, no baked shadow). Page 1: one row per colour (yellow, red, blue, purple, top to bottom = gameinfos order), one column per piece kind (x range in pt). Extras: single pieces by box. Page 2: flower tokens, 4 colour rows x (3 fronts | 3 backs). Sheets: cvl-piece-<kind> (one sprite per colour), cvl-flowers (colour x 6: fronts 1-3 blooms, then cultivated backs 2-4).",
+    "file": "Linne - Wooden components 7.pdf",
     "scale": 4,
-    "colours": {
-      "yellow": "eba30d",
-      "red": "e62a28",
-      "blue": "23b5cc",
-      "purple": "6a2381"
-    },
+    "rows": [
+      "yellow",
+      "red",
+      "blue",
+      "purple"
+    ],
     "kinds": {
-      "speech": {
-        "clip": [
-          60,
-          280,
-          150,
-          365
-        ]
-      },
-      "turn-order": {
-        "clip": [
-          165,
-          278,
-          255,
-          365
-        ],
-        "_note": "printed as two touching tokens per shape (yellow+red, blue+purple): split in half, one token per colour",
-        "splitHalves": true
-      },
-      "marker": {
-        "clip": [
-          275,
-          290,
-          350,
-          362
-        ]
-      },
-      "score": {
-        "clip": [
-          362,
-          276,
-          452,
-          366
-        ]
-      },
-      "ship": {
-        "clip": [
-          478,
-          274,
-          575,
-          376
-        ]
-      },
-      "explorer": {
-        "clip": [
-          70,
-          424,
-          256,
-          490
-        ]
-      },
-      "researcher": {
-        "clip": [
-          280,
-          425,
-          408,
-          487
-        ]
-      }
+      "speech": [
+        20,
+        70
+      ],
+      "turn-order": [
+        100,
+        150
+      ],
+      "marker": [
+        180,
+        220
+      ],
+      "ship": [
+        415,
+        472
+      ],
+      "explorer": [
+        508,
+        580
+      ],
+      "researcher": [
+        625,
+        677
+      ]
+    },
+    "extras": {
+      "rudder": [
+        735,
+        50,
+        880,
+        195
+      ],
+      "linne-marker": [
+        776,
+        240,
+        810,
+        275
+      ],
+      "baret-ship": [
+        770,
+        305,
+        825,
+        362
+      ]
     },
     "flowers": {
-      "clip": [
-        428,
-        438,
-        585,
-        476
+      "page": 2,
+      "rowsY": [
+        60,
+        156,
+        250,
+        344
       ],
-      "splitX": [
-        428,
-        467,
-        506,
-        545,
-        585
+      "frontsX": [
+        714,
+        791,
+        868
       ],
-      "note": "4 touching tiles as printed on p.3, one colour only. Guess from brightness: 0 and 2 = light side, 1 and 3 = dark (cultivated) side; the client uses 0 (light) / 1 (dark) with the bloom count as a badge and the player colour as a ring. [VERIFY] which tile is which bloom count / side, and whether flower tiles differ per player colour"
+      "backsX": [
+        984,
+        1060,
+        1138
+      ],
+      "size": 58,
+      "note": "fronts left to right = 1, 2, 3 blooms; backs left to right = cultivated 2, 3, 4 [VERIFY order of the backs]"
     }
   },
   "punchboard": {

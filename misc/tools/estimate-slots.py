@@ -308,6 +308,13 @@ def board():
                                                                         round(LETTER_PT[0] / W * 100, 2), round(LETTER_PT[1] / H * 100, 2)],
                                                           'detected': {'frame': list(f[1:5]), 'score': f[0]}}],
                                 f'Letter deck: detected card frame right of the display (edge score {f[0]:.0f}).')
+    # rudder: the circular cut-out in the lower-left corner of the map (rulebook p.6 step 4), detected (~164 pt ring);
+    # the wooden rudder (48 mm = 136 pt) is centred on it
+    rud = shapes.circles(range(150, 176, 6), (2, 12), (65, 95), 1, 20, step=2)
+    if rud:
+        g['rudder'] = group('rudder', 'medium' if rud[0][0] > 120 else 'low',
+                            [{'id': 0, 'box': centred(rud[0], 136, 136), 'detected': {'circle': list(rud[0][1:5]), 'score': rud[0][0]}}],
+                            'Rudder cut-out in the lower-left corner of the map (detected ring); the rudder token centred on it.')
     g['lund'] = group('lund', 'low', [{'id': 0, 'box': [36.5, 52.0, 3.0, 6.0]}],
                       'NOT FOUND: explorers start in Lund (rightmost map location); placeholder.')
     g['exoticDisplay'] = group('exoticDisplay', 'low', [{'id': i, 'box': [2.5 + i * 0, 0, 0, 0]} for i in range(4)],
