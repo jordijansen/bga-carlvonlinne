@@ -3,87 +3,159 @@
   "mapSamples": {
    "confidence": "high",
    "verified": false,
-   "note": "Sample tile on each location; centred on the location name.",
+   "note": "Sample tile centred on the printed square outline (detected: edge strength along a ~140 pt square near the location name).",
    "slots": [
     {
      "id": 0,
      "name": "Borlänge",
      "box": [
-      27.18,
-      72.17,
+      26.5,
+      72.45,
       5.44,
       18.27
-     ]
+     ],
+     "detected": {
+      "square": [
+       26.57,
+       72.7,
+       5.29,
+       17.76
+      ],
+      "score": 308
+     }
     },
     {
      "id": 1,
      "name": "Jokkmokk",
      "box": [
-      5.04,
-      48.09,
+      4.39,
+      48.25,
       5.44,
       18.27
-     ]
+     ],
+     "detected": {
+      "square": [
+       4.47,
+       48.51,
+       5.29,
+       17.76
+      ],
+      "score": 306
+     }
     },
     {
      "id": 2,
      "name": "Umeå",
      "box": [
-      24.84,
-      18.74,
+      24.13,
+      18.14,
       5.44,
       18.27
-     ]
+     ],
+     "detected": {
+      "square": [
+       24.21,
+       18.39,
+       5.29,
+       17.76
+      ],
+      "score": 341
+     }
     },
     {
      "id": 3,
      "name": "Tärnaby",
      "box": [
-      12.14,
-      64.19,
+      11.45,
+      64.51,
       5.44,
       18.27
-     ]
+     ],
+     "detected": {
+      "square": [
+       11.52,
+       64.76,
+       5.29,
+       17.76
+      ],
+      "score": 309
+     }
     },
     {
      "id": 4,
      "name": "Boden",
      "box": [
-      17.77,
-      9.23,
+      17.11,
+      8.57,
       5.44,
       18.27
-     ]
+     ],
+     "detected": {
+      "square": [
+       17.19,
+       8.82,
+       5.29,
+       17.76
+      ],
+      "score": 334
+     }
     },
     {
      "id": 5,
      "name": "Gällivare",
      "box": [
-      4.66,
-      9.2,
+      3.94,
+      8.57,
       5.44,
       18.27
-     ]
+     ],
+     "detected": {
+      "square": [
+       4.02,
+       8.82,
+       5.29,
+       17.76
+      ],
+      "score": 337
+     }
     },
     {
      "id": 6,
      "name": "Uppsala",
      "box": [
-      32.41,
-      19.26,
+      31.71,
+      18.65,
       5.44,
       18.27
-     ]
+     ],
+     "detected": {
+      "square": [
+       31.79,
+       18.9,
+       5.29,
+       17.76
+      ],
+      "score": 328
+     }
     },
     {
      "id": 7,
      "name": "Åre",
      "box": [
-      19.49,
-      72.5,
+      18.82,
+      72.51,
       5.44,
       18.27
-     ]
+     ],
+     "detected": {
+      "square": [
+       18.88,
+       72.7,
+       5.33,
+       17.89
+      ],
+      "score": 327
+     }
     }
    ]
   },

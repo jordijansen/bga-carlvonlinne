@@ -43,6 +43,32 @@ def images(page):
     return res
 
 
+def detect_square(page, near, size_range=(136, 160), search=(-130, 30, -230, 90)):
+    """The printed square outline (sample space) near a point: maximises edge strength along a square's border.
+    `near` = (x, y) in pt (page coordinates); search window (dx0, dx1, dy0, dy1) relative to it. Returns (Rect, score)."""
+    import numpy as np
+    from scipy import ndimage
+    t = page.trimbox
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(1, 1), clip=t)
+    a = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.h, pix.w, pix.n)[..., :3].mean(axis=2)
+    cv = np.cumsum(np.abs(ndimage.sobel(a, 1)), axis=0)  # vertical edges, summed down columns
+    ch = np.cumsum(np.abs(ndimage.sobel(a, 0)), axis=1)  # horizontal edges, summed along rows
+    H, W = a.shape
+    nx, ny = near[0] - t.x0, near[1] - t.y0
+
+    def score(x, y, s):
+        if x < 0 or y < 0 or x + s >= W or y + s >= H:
+            return -1
+        return (cv[y + s, x] - cv[y, x] + cv[y + s, x + s] - cv[y, x + s] + ch[y, x + s] - ch[y, x] + ch[y + s, x + s] - ch[y + s, x]) / (4 * s)
+
+    best = max(((score(x, y, s), x, y, s) for s in range(size_range[0], size_range[1], 2)
+                for y in range(int(ny + search[2]), int(ny + search[3]), 2) for x in range(int(nx + search[0]), int(nx + search[1]), 2)))
+    _, bx, by, bs = best  # refine at 1 pt
+    best = max(((score(x, y, s), x, y, s) for s in range(bs - 2, bs + 3) for y in range(by - 2, by + 3) for x in range(bx - 2, bx + 3)))
+    sc, x, y, s = best
+    return pymupdf.Rect(t.x0 + x, t.y0 + y, t.x0 + x + s, t.y0 + y + s), float(sc)
+
+
 def group(name, confidence, slots, note=''):
     return {'confidence': confidence, 'verified': False, 'note': note, 'slots': slots}
 
@@ -61,19 +87,22 @@ def board():
     # one-time reward spaces = the column of small icons just left of the tile
     names = {s['text'].strip(): s for s in sp if s['font'].startswith('Alegreya')}
     tiles, rewards = [], []
-    upper = {'Gällivare', 'Boden', 'Umeå', 'Uppsala'}
     order = ['Borlänge', 'Jokkmokk', 'Umeå', 'Tärnaby', 'Boden', 'Gällivare', 'Uppsala', 'Åre']  # Constants::MAP_LOCATIONS
     for i, n in enumerate(order):
         s = names[n]
-        cx = (s['bbox'][0] + s['bbox'][2]) / 2
-        top = s['bbox'][1] - SAMPLE_PT - 2 if n in upper else s['bbox'][3] + 5
-        r = pymupdf.Rect(cx - SAMPLE_PT / 2, top, cx + SAMPLE_PT / 2, top + SAMPLE_PT)
-        tiles.append({'id': i, 'name': n, 'box': box(t, r.x0, r.y0, r.width, r.height)})
+        # the printed sample space: a square outline above (upper row) or below the name, detected in the art;
+        # the tile (145 pt) is centred on it
+        square, sc = detect_square(page, ((s['bbox'][0] + s['bbox'][2]) / 2, (s['bbox'][1] + s['bbox'][3]) / 2))
+        cx, cy = (square.x0 + square.x1) / 2, (square.y0 + square.y1) / 2
+        r = pymupdf.Rect(cx - SAMPLE_PT / 2, cy - SAMPLE_PT / 2, cx + SAMPLE_PT / 2, cy + SAMPLE_PT / 2)
+        tiles.append({'id': i, 'name': n, 'box': box(t, r.x0, r.y0, r.width, r.height),
+                      'detected': {'square': box(t, square.x0, square.y0, square.width, square.height), 'score': round(sc)}})
         col = sorted([im for im in imgs if 18 < im['rect'].width < 36 and r.x0 - 55 < im['rect'].x0 < r.x0 - 5
                       and r.y0 - 10 < im['rect'].y0 < r.y1], key=lambda im: im['rect'].y0)
         for j, im in enumerate(col):
             rewards.append({'id': f'{i}-{j}', 'location': n, 'space': j, 'box': im['pct']})
-    g['mapSamples'] = group('mapSamples', 'high', tiles, 'Sample tile on each location; centred on the location name.')
+    g['mapSamples'] = group('mapSamples', 'high', tiles,
+                            'Sample tile centred on the printed square outline (detected: edge strength along a ~140 pt square near the location name).')
     g['mapOneTimeRewards'] = group('mapOneTimeRewards', 'medium', rewards,
                                    'Icon column left of each sample tile, top to bottom (space 0 = top). Setup cards block the top / bottom ones.')
 

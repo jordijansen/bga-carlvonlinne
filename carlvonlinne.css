@@ -2053,6 +2053,8 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
 
 .cvl-tile-Sample, .cvl-tile-ExoticSample, .cvl-tile-StartingSample {
   width: 90px;
+  border-radius: var(--cvl-sample-radius, 9%);
+  overflow: hidden;
 }
 
 .cvl-tile-Sketch, .cvl-tile-Pond {

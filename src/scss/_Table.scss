@@ -130,7 +130,12 @@
 
 // default display sizes (sprites keep their aspect ratio)
 .cvl-tile { width: 60px; }
-.cvl-tile-Sample, .cvl-tile-ExoticSample, .cvl-tile-StartingSample { width: 90px; }
+.cvl-tile-Sample, .cvl-tile-ExoticSample, .cvl-tile-StartingSample {
+  width: 90px;
+  // the die-cut corner is only ~3 % (4.3 of 145 pt, already transparent in the sprite); rounder on screen
+  border-radius: var(--cvl-sample-radius, 9%);
+  overflow: hidden;
+}
 .cvl-tile-Sketch, .cvl-tile-Pond { width: 45px; }
 .cvl-tile-BasicLens, .cvl-tile-UpgradedLens, .cvl-tile-Scoring { width: 50px; }
 .cvl-tile-TurnOrder { width: 120px; }
