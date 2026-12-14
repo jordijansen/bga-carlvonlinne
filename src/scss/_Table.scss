@@ -36,15 +36,21 @@
   #cvl-board-map { width: calc(1330 * var(--board-scale)); }
   #cvl-board-garden { width: calc(940 * var(--board-scale)); }
   #cvl-board-rest { width: calc(1278 * var(--board-scale)); }
+
+  // supplies / displays: next to the 3rd board section while they fit (then the rows stack in a column); on a row
+  // of their own (narrow screens) they get the full width and the rows sit side by side
+  #cvl-displays {
+    flex: 1 1 240px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    column-gap: 16px;
+    padding: 0 8px;
+  }
 }
 
-// basic lenses are the same art for every colour: the owner is a coloured ring
-.cvl-tile-BasicLens[data-colour] {
+.cvl-tile-BasicLens {
   border-radius: 50%;
-  &[data-colour="0"] { box-shadow: 0 0 0 2px #eba30d; }
-  &[data-colour="1"] { box-shadow: 0 0 0 2px #e62a28; }
-  &[data-colour="2"] { box-shadow: 0 0 0 2px #23b5cc; }
-  &[data-colour="3"] { box-shadow: 0 0 0 2px #6a2381; }
 }
 
 // components placed on board / player board slots (misc/slots.json, % of the host sprite)
@@ -115,6 +121,7 @@
   align-items: flex-start;
   gap: 6px;
   margin: 6px 0;
+  flex: 0 1 auto;
 
   .cvl-row-label {
     align-self: flex-start;
@@ -163,7 +170,7 @@
 .cvl-tile-TurnOrder { width: 120px; }
 .cvl-tile-GardenReward { width: 70px; }
 .cvl-card { width: 90px; }
-.cvl-card-Voyage { width: 80px; }
+.cvl-card-Voyage { width: 90px; } // as wide as books and samples
 .cvl-card-Letter { width: 100px; }
 .cvl-turn-order-stack { width: 120px; }
 
@@ -192,6 +199,12 @@
   border-radius: 8%;
 }
 
+// player board flower piles (bga-cards AllVisibleDeck, sized by the manager: Table.ts FLOWER_PX)
+.cvl-slot-flowers > .cvl-flower-pile {
+  width: auto !important;
+  .cvl-flower { width: 100%; height: 100%; }
+}
+
 // the rudder sits in its board cut-out (slot `rudder`) and turns one segment per round
 .cvl-slot-rudder > .cvl-piece-rudder {
   transition: rotate 0.5s ease-in-out;
@@ -215,8 +228,19 @@
     flex-wrap: wrap;
   }
 
-  .cvl-character-board { width: 110px; }
-  .cvl-player-board { width: 420px; }
+  // character board + player board flush, same height, together as wide as the 740 px game width minus the area's
+  // border and padding (2 x (3 + 8) px). Width shares from the sprite ratios: 320/852 and 1089/681.
+  .cvl-player-boards {
+    --cvl-character-share: calc((320 / 852) / (320 / 852 + 1089 / 681));
+    display: flex;
+    width: calc(740px - 2 * (3px + 8px));
+    max-width: 100%;
+    flex-shrink: 0;
+
+    .cvl-character-column { width: calc(100% * var(--cvl-character-share)); }
+    .cvl-player-board-column { width: calc(100% * (1 - var(--cvl-character-share))); }
+    .cvl-character-board, .cvl-player-board { width: 100%; }
+  }
 
   .cvl-player-side {
     flex: 1;

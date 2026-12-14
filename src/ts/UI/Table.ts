@@ -1,5 +1,6 @@
 import {Game} from "../Game";
-import {cardSprite, pieceSprite, PieceKind, singlePieceSprite, sprite, tileSprite} from "./Sprite";
+import {cardSprite, flowerIndex, pieceSprite, PieceKind, singlePieceSprite, sprite, tileSprite} from "./Sprite";
+import {BgaCards} from "../libs";
 import {SLOTS} from "../SlotData";
 import {SHEETS} from "../SpriteData";
 
@@ -18,6 +19,11 @@ const BOARD_SECTIONS = ['cvl-board-map', 'cvl-board-garden', 'cvl-board-rest'];
 const BOARD_SCALE = 740 / 1330;
 /** Width in px of a deck shown in a display row. */
 const ROW_DECK_WIDTH = 60;
+/**
+ * Flower tile size in px on the player board's flower supply sections: the player board is 740 - 22 px (area border +
+ * padding) minus the character board share (_Table.scss .cvl-player-boards) = ~581 px wide; a section is 7.54 % of it.
+ */
+const FLOWER_PX = 36;
 /** Deck location (gamedatas.decks) => sprite sheet whose back the pile shows. */
 const DECK_SHEETS: Record<string, string> = {
     sampleDeck: 'cvl-samples', sketchDeck: 'cvl-sketches', exoticDeck: 'cvl-exotic-samples', lensSupply: 'cvl-upgraded-lenses',
@@ -56,13 +62,29 @@ export function nearestColour(code: string | undefined): number {
 }
 
 export class Table {
+    /** Flower tiles in the player board's supply piles (bga-cards AllVisibleDeck per section). */
+    private flowerManager: InstanceType<typeof BgaCards.Manager<Tile>>;
+
     constructor(private game: Game) {
+        this.flowerManager = new BgaCards.Manager<Tile>({
+            type: 'cvl-flower-card',
+            animationManager: this.game.animationManager,
+            cardWidth: FLOWER_PX,
+            cardHeight: FLOWER_PX,
+            getId: (tile) => `cvl-tile-${tile.id}`,
+            isCardVisible: () => true,
+            setupFrontDiv: (tile, div) => {
+                div.classList.add('cvl-sprite', 'cvl-flower');
+                div.dataset.sheet = 'cvl-flowers';
+                div.dataset.index = `${flowerIndex(tile, this.colourIndex(tile.owner ?? 0))}`;
+            },
+        });
         document.getElementById('cvl-game')!.insertAdjacentHTML('beforeend', `
             <div id="cvl-table">
                 <div id="cvl-board-area">
                     ${BOARD_SECTIONS.map(s => `<div id="${s}" class="cvl-board-section cvl-sprite cvl-slot-host" data-sheet="${s}" data-index="0"></div>`).join('')}
+                    <div id="cvl-displays"></div>
                 </div>
-                <div id="cvl-displays"></div>
                 <div id="cvl-player-areas"></div>
             </div>
         `);
@@ -340,17 +362,20 @@ export class Table {
         area.innerHTML = `
             <div class="cvl-player-name"></div>
             <div class="cvl-player-columns">
-                <div class="cvl-character-column"></div>
-                <div class="cvl-player-board-column">
-                    <div id="cvl-player-board-${playerId}" class="cvl-player-board cvl-sprite cvl-slot-host" data-sheet="cvl-player-board" data-index="0"></div>
+                <div class="cvl-player-boards">
+                    <div class="cvl-character-column"></div>
+                    <div class="cvl-player-board-column">
+                        <div id="cvl-player-board-${playerId}" class="cvl-player-board cvl-sprite cvl-slot-host" data-sheet="cvl-player-board" data-index="0"></div>
+                    </div>
                 </div>
                 <div class="cvl-player-side"></div>
             </div>`;
         (area.querySelector('.cvl-player-name') as HTMLElement).innerText = player.name;
         document.getElementById('cvl-player-areas')!.appendChild(area);
 
-        // character board: base side (rulebook p.5 step 2); [VERIFY] which sprite is which character / side
-        area.querySelector('.cvl-character-column')!.appendChild(sprite('cvl-character-boards', this.colourIndex(playerId), {back: true, classes: 'cvl-character-board'}));
+        // character board: starter side, marked S (rulebook p.5 step 2) = the punchboard front; the base game
+        // character doesn't matter (the advanced side is the back)
+        area.querySelector('.cvl-character-column')!.appendChild(sprite('cvl-character-boards', this.colourIndex(playerId), {classes: 'cvl-character-board'}));
 
         const board = area.querySelector('.cvl-player-board') as HTMLElement;
         const t = (tile: Tile) => tileSprite(tile, this.colourIndex);
@@ -396,13 +421,21 @@ export class Table {
             }
             return div;
         }));
-        // pieces not yet on the table: remaining ships, player marker supply
-        const shipsUsed = Object.keys(this.data.pieces[pid]?.ships ?? {}).length;
-        this.row(side, `cvl-supply-${playerId}`, _('Supply'), [
-            ...Array.from({length: Math.max(0, 5 - shipsUsed)}, () => this.piece(playerId, 'ship')),
-            this.piece(playerId, 'marker'),
-        ]);
-        this.row(side, `cvl-flowers-${playerId}`, _('Flowers'), this.tilesIn('flowerSupply', pid).map(t));
+        // ships are unlimited: one is only created when it is placed on a voyage card
+        this.row(side, `cvl-supply-${playerId}`, _('Supply'), [this.piece(playerId, 'marker')]);
+
+        // flower tiles: a pile per bloom count on the player board sections with 1, 2, 3 dots
+        for (const section of slots('flowerSupply')) {
+            const element = document.createElement('div');
+            element.id = `cvl-flowers-${playerId}-${section.id}`;
+            element.classList.add('cvl-flower-pile');
+            this.place(board, section.box, element, 'cvl-slot-flowers');
+            const deck = new BgaCards.AllVisibleDeck<Tile>(this.flowerManager, element, {
+                shift: '3px',
+                counter: {show: true, position: 'top-right', extraClasses: 'round'},
+            });
+            deck.addCards(this.tilesIn('flowerSupply', pid).filter(tile => tile.typeArg === Number(section.id)));
+        }
         const r = (key: keyof CarlVonLinnePlayer, label: string) => `<span class="cvl-res" data-res="${String(key)}">${label}: ${player[key]}</span>`;
         side.insertAdjacentHTML('beforeend', `<div class="cvl-resources">
             ${r('containers', _('Containers'))} ${r('tools', _('Tools'))} ${r('coins', _('Coins'))} ${r('taxonomy', _('Taxonomy'))}</div>`);

@@ -463,6 +463,12 @@ def player_board():
         pair = marks[k * 2:k * 2 + 2]
         know.append({'id': order[k], 'markers': [box(t, r.x0, r.y0, r.width, r.height) for r in pair]})
     g['notebook'] = group('notebook', 'medium', know, '2 marker spaces per knowledge; column = realm (red, green, blue), row = phylum, guessed from the rulebook icon list.')
+    # flower supply: the wide cut-out at the top, split in 3 equal sections marked with 1, 2, 3 dots (left to right)
+    fl = [r for r in cuts if round(r.width) == 205 and round(r.height) == 59]
+    if fl:
+        r = fl[0]
+        g['flowerSupply'] = group('flowerSupply', 'high', [{'id': i + 1, 'box': box(t, r.x0 + i * r.width / 3, r.y0, r.width / 3, r.height)} for i in range(3)],
+                                  'Flower tile piles by light-side blooms (1, 2, 3 dots).')
     # available lenses: no printed outlines found (circle scores ~15-30 vs 300+ on the board); the rulebook puts the
     # turn reminder "just above your lenses", so a row of 6 under that strip (icon images end at ~85 %)
     lw, lh = 71 / t.width * 100, 71 / t.height * 100

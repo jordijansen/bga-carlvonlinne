@@ -95,9 +95,12 @@ export function singlePieceSprite(kind: 'rudder' | 'linne-marker' | 'baret-ship'
  * Flower tokens (wooden components PDF): per colour 6 sprites, the light-side fronts with 1, 2, 3 blooms, then the
  * cultivated backs with 2, 3, 4 blooms (misc/sprites.json cvl-flowers layout). typeArg = light-side blooms.
  */
+export function flowerIndex(tile: Tile, colourIndex: number): number {
+    return Math.max(0, colourIndex) * 6 + (tile.side ? 3 : 0) + (tile.typeArg - 1);
+}
+
 function flower(tile: Tile, colourIndex: number, width?: string): HTMLDivElement {
-    const index = Math.max(0, colourIndex) * 6 + (tile.side ? 3 : 0) + (tile.typeArg - 1);
-    const div = sprite('cvl-flowers', index, {id: `cvl-tile-${tile.id}`, classes: 'cvl-tile cvl-flower', width});
+    const div = sprite('cvl-flowers', flowerIndex(tile, colourIndex), {id: `cvl-tile-${tile.id}`, classes: 'cvl-tile cvl-flower', width});
     div.dataset.blooms = `${tile.typeArg + (tile.side ? 1 : 0)}`;
     div.dataset.side = `${tile.side}`;
     return div;

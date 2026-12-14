@@ -2031,21 +2031,17 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
 #cvl-board-area #cvl-board-rest {
   width: calc(1278 * var(--board-scale));
 }
+#cvl-board-area #cvl-displays {
+  flex: 1 1 240px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  column-gap: 16px;
+  padding: 0 8px;
+}
 
-.cvl-tile-BasicLens[data-colour] {
+.cvl-tile-BasicLens {
   border-radius: 50%;
-}
-.cvl-tile-BasicLens[data-colour][data-colour="0"] {
-  box-shadow: 0 0 0 2px #eba30d;
-}
-.cvl-tile-BasicLens[data-colour][data-colour="1"] {
-  box-shadow: 0 0 0 2px #e62a28;
-}
-.cvl-tile-BasicLens[data-colour][data-colour="2"] {
-  box-shadow: 0 0 0 2px #23b5cc;
-}
-.cvl-tile-BasicLens[data-colour][data-colour="3"] {
-  box-shadow: 0 0 0 2px #6a2381;
 }
 
 .cvl-slot-host {
@@ -2134,6 +2130,7 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   align-items: flex-start;
   gap: 6px;
   margin: 6px 0;
+  flex: 0 1 auto;
 }
 .cvl-row .cvl-row-label {
   align-self: flex-start;
@@ -2189,7 +2186,7 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
 }
 
 .cvl-card-Voyage {
-  width: 80px;
+  width: 90px;
 }
 
 .cvl-card-Letter {
@@ -2223,6 +2220,14 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   border-radius: 8%;
 }
 
+.cvl-slot-flowers > .cvl-flower-pile {
+  width: auto !important;
+}
+.cvl-slot-flowers > .cvl-flower-pile .cvl-flower {
+  width: 100%;
+  height: 100%;
+}
+
 .cvl-slot-rudder > .cvl-piece-rudder {
   transition: rotate 0.5s ease-in-out;
 }
@@ -2243,11 +2248,21 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   align-items: flex-start;
   flex-wrap: wrap;
 }
-.cvl-player-area .cvl-character-board {
-  width: 110px;
+.cvl-player-area .cvl-player-boards {
+  --cvl-character-share: calc((320 / 852) / (320 / 852 + 1089 / 681));
+  display: flex;
+  width: 718px;
+  max-width: 100%;
+  flex-shrink: 0;
 }
-.cvl-player-area .cvl-player-board {
-  width: 420px;
+.cvl-player-area .cvl-player-boards .cvl-character-column {
+  width: calc(100% * var(--cvl-character-share));
+}
+.cvl-player-area .cvl-player-boards .cvl-player-board-column {
+  width: calc(100% * (1 - var(--cvl-character-share)));
+}
+.cvl-player-area .cvl-player-boards .cvl-character-board, .cvl-player-area .cvl-player-boards .cvl-player-board {
+  width: 100%;
 }
 .cvl-player-area .cvl-player-side {
   flex: 1;
