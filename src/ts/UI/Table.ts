@@ -1,6 +1,7 @@
 import {Game} from "../Game";
 import {cardSprite, pieceSprite, PieceKind, sprite, tileSprite} from "./Sprite";
 import {SLOTS} from "../SlotData";
+import {SHEETS} from "../SpriteData";
 
 /**
  * Static rendering of the whole setup (no interaction, no animations yet).
@@ -15,6 +16,10 @@ export const PLAYER_COLOURS = ['eba30d', 'e62a28', '23b5cc', '6a2381'];
 const DUMMY_COLOUR = '9e9e9e';
 /** The board is cropped (score track removed) and split in 3 sheets, left to right; each is a slot host with the same id. */
 const BOARD_SECTIONS = ['cvl-board-map', 'cvl-board-garden', 'cvl-board-rest'];
+/** px per sprite px of the board sections: the map (1330 px sprite) is 740 px wide (_Table.scss --board-scale). */
+const BOARD_SCALE = 740 / 1330;
+/** Width in px of a deck shown in a display row. */
+const ROW_DECK_WIDTH = 60;
 /** Deck location (gamedatas.decks) => sprite sheet whose back the pile shows. */
 const DECK_SHEETS: Record<string, string> = {
     sampleDeck: 'cvl-samples', sketchDeck: 'cvl-sketches', exoticDeck: 'cvl-exotic-samples', lensSupply: 'cvl-upgraded-lenses',
@@ -237,12 +242,19 @@ export class Table {
         d.insertAdjacentHTML('beforeend', `<div class="cvl-row"><div class="cvl-row-label">${_('Round')} ${this.data.round} / 5</div></div>`);
     }
 
-    /** A face-down deck on a board slot: a bga-cards Deck (built-in counter), sized to the slot. */
+    /** Size in px (before zoom) of a board slot box: sections are drawn at BOARD_SCALE x their sprite size. */
+    private slotPx(slot: any, box: Box): [number, number] {
+        const size = SHEETS[slot.section ?? BOARD_SECTIONS[0]]?.size ?? [1, 1];
+        return [box[2] / 100 * size[0] * BOARD_SCALE, box[3] / 100 * size[1] * BOARD_SCALE];
+    }
+
+    /** A face-down deck on a board slot: a bga-cards Deck (built-in counter) drawn at the slot's size. */
     private deck(slot: any, id: string, sheet: string, count: number, classes: string) {
         const element = document.createElement('div');
         element.id = id;
         this.onBoard(slot, slot.box, element, classes);
-        this.game.pileManager.createDeck(element, sheet, count);
+        const [w, h] = this.slotPx(slot, slot.box);
+        this.game.pileManager.createDeck(element, sheet, count, w, h);
     }
 
     /** A face-down deck in a row (displays without a board position): a bga-cards Deck with its counter. */
@@ -250,9 +262,7 @@ export class Table {
         const element = document.createElement('div');
         element.id = id;
         element.classList.add('cvl-row-deck');
-        element.dataset.sheet = sheet;
-        // the Deck is created once the element is in the DOM (bga-cards measures it)
-        queueMicrotask(() => this.game.pileManager.createDeck(element, sheet, count));
+        this.game.pileManager.createDeck(element, sheet, count, ROW_DECK_WIDTH);
         return element;
     }
 

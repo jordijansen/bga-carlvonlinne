@@ -2069,28 +2069,14 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
 }
 
 .cvl-pile-deck {
-  width: 100% !important;
-  height: auto !important;
-}
-.cvl-pile-deck .cvl-pile {
-  width: 100% !important;
-  height: 100% !important;
-  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.5));
-  transition: scale ease-in-out 100ms;
-}
-.cvl-pile-deck .cvl-pile:hover {
-  scale: 1.05;
-  z-index: 1;
+  flex-shrink: 0;
 }
 .cvl-pile-deck .bga-cards_card-side.cvl-sprite {
-  width: 100%;
-  height: 100%;
   aspect-ratio: auto;
 }
 
-.cvl-row-deck {
-  width: 60px;
-  flex-shrink: 0;
+.cvl-slot > .cvl-pile-deck {
+  margin: 0;
 }
 
 .cvl-tile-Sketch, .cvl-tile-Pond {

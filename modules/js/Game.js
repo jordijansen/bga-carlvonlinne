@@ -321,19 +321,29 @@ const SHEETS = { "cvl-baret-destinations": { "fronts": 8, "backOf": [0, 1, 0, 0,
 /** Sample name box per front sprite: [left, top, width, height] in % of the tile. */
 const NAME_BOXES = { "cvl-exotic-samples": [[39.5, 5.6, 40.9, 8.2], [33.5, 5.6, 52.9, 8.2], [40.3, 5.6, 39.2, 8.2], [40.1, 5.6, 39.7, 8.2], [36.5, 5.6, 46.7, 8.2], [29.9, 5.5, 60.3, 8.2], [34.6, 5.5, 47.6, 8.2], [34.6, 5.5, 47.4, 8.2], [27.5, 5.5, 61.7, 8.2], [33.9, 5.5, 48.8, 8.2], [39.0, 5.6, 38.8, 8.2], [42.9, 5.6, 30.9, 8.2], [38.3, 5.6, 40.2, 8.2], [26.3, 5.6, 65.5, 6.4], [26.3, 5.6, 64.1, 7.3], [27.2, 5.7, 62.4, 8.2], [44.5, 5.7, 27.7, 8.2], [28.9, 5.7, 59.0, 8.2]], "cvl-samples": [[33.0, 5.5, 34.0, 8.2], [36.7, 5.5, 26.6, 8.2], [31.7, 5.5, 36.8, 8.2], [36.2, 5.5, 27.8, 8.2], [22.3, 5.5, 55.3, 7.8], [38.3, 5.5, 23.4, 8.2], [32.9, 5.5, 34.3, 8.2], [29.9, 5.5, 40.4, 8.2], [24.7, 5.5, 50.9, 8.2], [25.9, 5.5, 47.9, 8.2], [24.9, 5.6, 50.1, 8.2], [26.9, 5.6, 46.3, 8.2], [25.5, 5.6, 49.1, 7.8], [23.1, 5.6, 54.0, 7.8], [34.9, 5.6, 30.0, 7.8], [34.2, 5.6, 31.6, 8.2], [25.3, 5.6, 49.4, 8.2], [35.3, 5.6, 29.3, 8.2], [30.3, 5.6, 39.3, 8.2], [29.9, 5.6, 40.0, 8.2], [36.9, 5.6, 26.3, 8.2], [30.9, 5.6, 38.1, 8.2], [22.8, 5.6, 54.3, 8.2], [43.3, 5.6, 13.3, 8.0], [22.1, 5.6, 55.7, 8.2], [41.6, 5.5, 16.9, 8.2], [24.0, 5.5, 52.0, 8.2], [27.6, 5.4, 44.7, 8.2], [23.0, 5.5, 53.9, 8.0], [32.4, 5.5, 35.0, 8.2], [24.2, 5.6, 51.7, 8.2], [22.0, 5.6, 56.0, 6.4], [35.7, 5.6, 28.6, 8.2], [23.0, 5.6, 54.1, 7.8], [31.8, 5.6, 36.5, 8.2], [26.1, 5.7, 47.9, 8.2], [22.1, 5.7, 55.8, 7.1], [23.3, 5.7, 53.4, 8.0], [21.9, 5.7, 56.2, 7.3], [29.6, 5.7, 40.9, 8.2], [27.4, 5.5, 45.2, 8.2], [29.9, 5.5, 40.3, 8.2], [23.6, 5.5, 52.8, 8.2], [21.9, 5.5, 56.2, 7.3], [23.2, 5.5, 53.7, 8.2]], "cvl-starting-samples": [[37.1, 5.5, 25.6, 8.2], [33.9, 5.5, 32.0, 8.2], [35.2, 5.5, 29.9, 8.2], [33.5, 5.5, 33.0, 8.2], [22.0, 5.5, 55.8, 7.8], [22.6, 5.5, 55.6, 7.3]] };
 
+/** Deck counter diameter in px (smaller on small piles). */
+const COUNTER_PX = 22;
 /**
  * Face-down decks (sketches, letters, turn order tiles, ...) as bga-cards `Deck` stocks, so they get the built-in
- * deck counter, thickness and shuffle animation. One manager for every kind of pile: a pile's top card is a fake card
- * whose back is the back sprite of its sheet. The pile takes the size of its container (a board slot or a row cell).
+ * deck counter, thickness and shuffle animation.
+ * bga-cards sizes a Deck and its cards from the manager's `cardWidth` / `cardHeight` (px), so there is one bga-cards
+ * manager per pile size: the deck is drawn at exactly that size (never stretched by CSS). A pile's top card is a fake
+ * card whose back is the back sprite of its sheet.
  */
-class PileManager extends BgaCards.Manager {
+class PileManager {
     constructor(game) {
-        super({
+        this.game = game;
+        this.managers = {};
+        this.sheets = {};
+    }
+    manager(width, height) {
+        var _a;
+        const key = `${width}x${height}`;
+        return (_a = this.managers)[key] ?? (_a[key] = new BgaCards.Manager({
             type: 'cvl-pile',
-            animationManager: game.animationManager,
-            // nominal size: the real size comes from the container (CSS, .cvl-pile)
-            cardWidth: 100,
-            cardHeight: 100,
+            animationManager: this.game.animationManager,
+            cardWidth: width,
+            cardHeight: height,
             getId: (card) => card.id,
             isCardVisible: () => false,
             setupBackDiv: (card, div) => {
@@ -343,25 +353,25 @@ class PileManager extends BgaCards.Manager {
                 div.dataset.index = `${(data?.fronts ?? 0) + (data?.backOf?.[0] ?? 0)}`;
             },
             fakeCardGenerator: (deckId) => ({ id: `${deckId}-top`, sheet: this.sheets[deckId] }),
-        });
-        this.sheets = {};
+        }));
     }
     /**
-     * Turn `element` (empty, with an id) into a face-down deck of `count` cards of `sheet`, with the bga-cards counter.
-     * Empty decks show nothing (counter hidden).
+     * Turn `element` (empty, with an id, in the DOM) into a face-down deck of `count` cards of `sheet`, drawn at
+     * `width` px (height from the sheet's proportions, or `height`), with the bga-cards counter (hidden when empty).
      */
-    createDeck(element, sheet, count) {
+    createDeck(element, sheet, count, width, height) {
+        const size = SHEETS[sheet]?.size ?? [1, 1];
+        const w = Math.round(width);
+        const h = Math.round(height ?? width * size[1] / size[0]);
         this.sheets[element.id] = sheet;
-        const size = SHEETS[sheet]?.size;
-        if (size) {
-            element.style.aspectRatio = `${size[0]} / ${size[1]}`; // the deck takes the component's proportions
-        }
         element.classList.add('cvl-pile-deck'); // not `cvl-pile`: that is the class bga-cards puts on the card elements
         element.dataset.sheet = sheet;
-        return new BgaCards.Deck(this, element, {
+        // counter diameter: bga-cards makes it `size` % of (width + height); aim for ~22 px, at most 45 % of the short side
+        const counterPx = Math.min(COUNTER_PX, Math.min(w, h) * 0.45);
+        return new BgaCards.Deck(this.manager(w, h), element, {
             cardNumber: count,
             autoUpdateCardNumber: true,
-            counter: { show: true, position: 'center', extraClasses: 'round', hideWhenEmpty: true, size: 30 },
+            counter: { show: true, position: 'center', extraClasses: 'round', hideWhenEmpty: true, size: counterPx / (w + h) * 100 },
         });
     }
 }
@@ -524,6 +534,10 @@ const PLAYER_COLOURS = ['eba30d', 'e62a28', '23b5cc', '6a2381'];
 const DUMMY_COLOUR = '9e9e9e';
 /** The board is cropped (score track removed) and split in 3 sheets, left to right; each is a slot host with the same id. */
 const BOARD_SECTIONS = ['cvl-board-map', 'cvl-board-garden', 'cvl-board-rest'];
+/** px per sprite px of the board sections: the map (1330 px sprite) is 740 px wide (_Table.scss --board-scale). */
+const BOARD_SCALE = 740 / 1330;
+/** Width in px of a deck shown in a display row. */
+const ROW_DECK_WIDTH = 60;
 /** Deck location (gamedatas.decks) => sprite sheet whose back the pile shows. */
 const DECK_SHEETS = {
     sampleDeck: 'cvl-samples', sketchDeck: 'cvl-sketches', exoticDeck: 'cvl-exotic-samples', lensSupply: 'cvl-upgraded-lenses',
@@ -723,21 +737,25 @@ class Table {
         this.row(d, 'cvl-book-display', _('Books'), this.cardsIn('bookDisplay').map(c), 'bookDeck');
         d.insertAdjacentHTML('beforeend', `<div class="cvl-row"><div class="cvl-row-label">${_('Round')} ${this.data.round} / 5</div></div>`);
     }
-    /** A face-down deck on a board slot: a bga-cards Deck (built-in counter), sized to the slot. */
+    /** Size in px (before zoom) of a board slot box: sections are drawn at BOARD_SCALE x their sprite size. */
+    slotPx(slot, box) {
+        const size = SHEETS[slot.section ?? BOARD_SECTIONS[0]]?.size ?? [1, 1];
+        return [box[2] / 100 * size[0] * BOARD_SCALE, box[3] / 100 * size[1] * BOARD_SCALE];
+    }
+    /** A face-down deck on a board slot: a bga-cards Deck (built-in counter) drawn at the slot's size. */
     deck(slot, id, sheet, count, classes) {
         const element = document.createElement('div');
         element.id = id;
         this.onBoard(slot, slot.box, element, classes);
-        this.game.pileManager.createDeck(element, sheet, count);
+        const [w, h] = this.slotPx(slot, slot.box);
+        this.game.pileManager.createDeck(element, sheet, count, w, h);
     }
     /** A face-down deck in a row (displays without a board position): a bga-cards Deck with its counter. */
     rowDeck(id, sheet, count) {
         const element = document.createElement('div');
         element.id = id;
         element.classList.add('cvl-row-deck');
-        element.dataset.sheet = sheet;
-        // the Deck is created once the element is in the DOM (bga-cards measures it)
-        queueMicrotask(() => this.game.pileManager.createDeck(element, sheet, count));
+        this.game.pileManager.createDeck(element, sheet, count, ROW_DECK_WIDTH);
         return element;
     }
     /** Player marker (wooden disc); player id 0 = setup card dummy. */

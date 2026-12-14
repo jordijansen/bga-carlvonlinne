@@ -9,21 +9,32 @@ export interface PileCard {
     sheet: string;
 }
 
+type PileDeck = InstanceType<typeof BgaCards.Deck<PileCard>>;
+
+/** Deck counter diameter in px (smaller on small piles). */
+const COUNTER_PX = 22;
+
 /**
  * Face-down decks (sketches, letters, turn order tiles, ...) as bga-cards `Deck` stocks, so they get the built-in
- * deck counter, thickness and shuffle animation. One manager for every kind of pile: a pile's top card is a fake card
- * whose back is the back sprite of its sheet. The pile takes the size of its container (a board slot or a row cell).
+ * deck counter, thickness and shuffle animation.
+ * bga-cards sizes a Deck and its cards from the manager's `cardWidth` / `cardHeight` (px), so there is one bga-cards
+ * manager per pile size: the deck is drawn at exactly that size (never stretched by CSS). A pile's top card is a fake
+ * card whose back is the back sprite of its sheet.
  */
-export class PileManager extends BgaCards.Manager<PileCard> {
+export class PileManager {
+    private managers: Record<string, InstanceType<typeof BgaCards.Manager<PileCard>>> = {};
     private sheets: Record<string, string> = {};
 
-    constructor(game: Game) {
-        super({
+    constructor(private game: Game) {
+    }
+
+    private manager(width: number, height: number) {
+        const key = `${width}x${height}`;
+        return this.managers[key] ??= new BgaCards.Manager<PileCard>({
             type: 'cvl-pile',
-            animationManager: game.animationManager,
-            // nominal size: the real size comes from the container (CSS, .cvl-pile)
-            cardWidth: 100,
-            cardHeight: 100,
+            animationManager: this.game.animationManager,
+            cardWidth: width,
+            cardHeight: height,
             getId: (card) => card.id,
             isCardVisible: () => false,
             setupBackDiv: (card, div) => {
@@ -37,21 +48,22 @@ export class PileManager extends BgaCards.Manager<PileCard> {
     }
 
     /**
-     * Turn `element` (empty, with an id) into a face-down deck of `count` cards of `sheet`, with the bga-cards counter.
-     * Empty decks show nothing (counter hidden).
+     * Turn `element` (empty, with an id, in the DOM) into a face-down deck of `count` cards of `sheet`, drawn at
+     * `width` px (height from the sheet's proportions, or `height`), with the bga-cards counter (hidden when empty).
      */
-    public createDeck(element: HTMLElement, sheet: string, count: number): InstanceType<typeof BgaCards.Deck<PileCard>> {
+    public createDeck(element: HTMLElement, sheet: string, count: number, width: number, height?: number): PileDeck {
+        const size = SHEETS[sheet]?.size ?? [1, 1];
+        const w = Math.round(width);
+        const h = Math.round(height ?? width * size[1] / size[0]);
         this.sheets[element.id] = sheet;
-        const size = SHEETS[sheet]?.size;
-        if (size) {
-            element.style.aspectRatio = `${size[0]} / ${size[1]}`; // the deck takes the component's proportions
-        }
         element.classList.add('cvl-pile-deck'); // not `cvl-pile`: that is the class bga-cards puts on the card elements
         element.dataset.sheet = sheet;
-        return new BgaCards.Deck<PileCard>(this, element, {
+        // counter diameter: bga-cards makes it `size` % of (width + height); aim for ~22 px, at most 45 % of the short side
+        const counterPx = Math.min(COUNTER_PX, Math.min(w, h) * 0.45);
+        return new BgaCards.Deck<PileCard>(this.manager(w, h), element, {
             cardNumber: count,
             autoUpdateCardNumber: true,
-            counter: {show: true, position: 'center', extraClasses: 'round', hideWhenEmpty: true, size: 30},
+            counter: {show: true, position: 'center', extraClasses: 'round', hideWhenEmpty: true, size: counterPx / (w + h) * 100},
         });
     }
 }

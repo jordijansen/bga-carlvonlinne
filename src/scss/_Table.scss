@@ -144,26 +144,19 @@
 }
 // face-down decks: bga-cards Deck stocks (PileManager) with the built-in counter and thickness.
 // The deck fills its container (a board slot, or a fixed width in a row); its card fills the deck.
+// bga-cards sizes the deck and its card from the manager's cardWidth / cardHeight (PileManager: one manager per pile
+// size, drawn at the slot's px size); never override width / height here. The back sprite fills the card side.
 .cvl-pile-deck {
-  width: 100% !important;
-  height: auto !important;
-
-  .cvl-pile {
-    width: 100% !important;
-    height: 100% !important;
-    @include Base.component();
-  }
+  flex-shrink: 0;
 
   .bga-cards_card-side.cvl-sprite {
-    width: 100%;
-    height: 100%;
     aspect-ratio: auto;
   }
 }
 
-.cvl-row-deck {
-  width: 60px;
-  flex-shrink: 0;
+// on a board slot the deck sits exactly on the slot (no extra margin for the thickness shadow)
+.cvl-slot > .cvl-pile-deck {
+  margin: 0;
 }
 
 .cvl-tile-Sketch, .cvl-tile-Pond {
