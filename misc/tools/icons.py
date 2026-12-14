@@ -59,6 +59,41 @@ class IconMatcher:
         return best[0], round(best[1], 1)
 
 
+class RasterLegend:
+    """Matches embedded raster icons (same art as the rulebook legend, p.36) by their image data: much more
+    reliable than IconMatcher for icons placed as images. Labels are taken from the text centred on the icon's row."""
+    TYPES = [('Gain coin', 'coin'), ('Container', 'container'), ('Tools', 'tool'), ('Gain point', 'points'),
+             ('Taxonomy', 'taxonomy'), ('Lens token', 'lens'), ('Green track', 'lecture_green'),
+             ('Orange track', 'lecture_orange'), ('Fixity', 'lecture_purple'), ('Purple track', 'lecture_purple')]
+
+    def __init__(self):
+        self.doc = pymupdf.open(A / 'Carl von Linne  Rulebook v11.pdf')
+        page = self.doc[35]
+        sp = spans(page)
+        self.legend = []
+        for im in page.get_image_info(xrefs=True):
+            b = im['bbox']
+            if not im['xref']:
+                continue
+            cy = (b[1] + b[3]) / 2
+            labels = [s['text'].strip() for s in sp if b[2] - 2 <= s['bbox'][0] < b[2] + 15 and abs((s['bbox'][1] + s['bbox'][3]) / 2 - cy) < 8]
+            if labels:
+                self.legend.append((labels[0], self.pixels(self.doc, im['xref'])))
+
+    @staticmethod
+    def pixels(doc, xref):
+        import io
+        data = doc.extract_image(xref)['image']
+        return np.asarray(Image.open(io.BytesIO(data)).convert('RGBA').resize((32, 32)), dtype=np.float32)
+
+    def match(self, doc, xref):
+        """-> (reward type or None, label, distance); distance < ~15 is a good match."""
+        f = self.pixels(doc, xref)
+        label, dist = min(((l, float(np.abs(f - g).mean())) for l, g in self.legend), key=lambda x: x[1])
+        rtype = next((t for k, t in self.TYPES if k in label), None)
+        return rtype, label, round(dist, 1)
+
+
 if __name__ == '__main__':
     m = IconMatcher()
     print(len(m.legend), 'legend icons:', [l for l, _ in m.legend])

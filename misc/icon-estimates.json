@@ -7,7 +7,7 @@
     {
      "space": 0,
      "reward": null,
-     "confidence": "medium",
+     "confidence": "high",
      "source": "no icon on the leftmost space"
     },
     {
@@ -17,25 +17,25 @@
       "amount": 1
      },
      "confidence": "high",
-     "source": "rulebook p.9 example (icon match \"Gain point(s)\", distance 51.8)"
+     "source": "raster match \"Gain point(s) -> coin (rulebook p.9 example)\" distance 27.1"
     },
     {
      "space": 2,
      "reward": {
-      "type": "Voyage card",
+      "type": "tool",
       "amount": 1
      },
-     "confidence": "low",
-     "source": "icon match distance 48.5"
+     "confidence": "high",
+     "source": "raster match \"Tools\" distance 11.7"
     },
     {
      "space": 3,
      "reward": {
-      "type": "Sample – any",
+      "type": "container",
       "amount": 1
      },
-     "confidence": "low",
-     "source": "icon match distance 48.4"
+     "confidence": "high",
+     "source": "raster match \"Container\" distance 13.0"
     }
    ]
   },
@@ -45,7 +45,7 @@
     {
      "space": 0,
      "reward": null,
-     "confidence": "medium",
+     "confidence": "high",
      "source": "no icon on the leftmost space"
     },
     {
@@ -54,26 +54,26 @@
       "type": "coin",
       "amount": 1
      },
-     "confidence": "medium",
-     "source": "rulebook p.9 example (icon match \"Gain point(s)\", distance 51.8)"
+     "confidence": "high",
+     "source": "raster match \"Gain point(s) -> coin (rulebook p.9 example)\" distance 27.1"
     },
     {
      "space": 2,
      "reward": {
-      "type": "Green track lecture (Binomial nomenclature",
+      "type": "lecture_green",
       "amount": 1
      },
-     "confidence": "low",
-     "source": "icon match distance 56.4"
+     "confidence": "high",
+     "source": "raster match \"Green track lecture\" distance 0.9"
     },
     {
      "space": 3,
      "reward": {
-      "type": "Voyage card",
+      "type": "tool",
       "amount": 1
      },
-     "confidence": "low",
-     "source": "icon match distance 48.3"
+     "confidence": "high",
+     "source": "raster match \"Tools\" distance 11.7"
     }
    ]
   },
@@ -83,7 +83,7 @@
     {
      "space": 0,
      "reward": null,
-     "confidence": "medium",
+     "confidence": "high",
      "source": "no icon on the leftmost space"
     },
     {
@@ -92,26 +92,26 @@
       "type": "coin",
       "amount": 1
      },
-     "confidence": "medium",
-     "source": "rulebook p.9 example (icon match \"Gain point(s)\", distance 51.8)"
+     "confidence": "high",
+     "source": "raster match \"Gain point(s) -> coin (rulebook p.9 example)\" distance 27.1"
     },
     {
      "space": 2,
      "reward": {
-      "type": "Immediately buy any visited location's sample tile",
+      "type": "lecture_purple",
       "amount": 1
      },
-     "confidence": "low",
-     "source": "icon match distance 56.3"
+     "confidence": "high",
+     "source": "raster match \"(Fixity of species)\" distance 0.9"
     },
     {
      "space": 3,
      "reward": {
-      "type": "Sample – any",
+      "type": "container",
       "amount": 1
      },
-     "confidence": "low",
-     "source": "icon match distance 48.5"
+     "confidence": "high",
+     "source": "raster match \"Container\" distance 13.0"
     }
    ]
   },
@@ -121,7 +121,7 @@
     {
      "space": 0,
      "reward": null,
-     "confidence": "medium",
+     "confidence": "high",
      "source": "no icon on the leftmost space"
     },
     {
@@ -130,26 +130,26 @@
       "type": "coin",
       "amount": 1
      },
-     "confidence": "medium",
-     "source": "rulebook p.9 example (icon match \"Gain point(s)\", distance 51.8)"
+     "confidence": "high",
+     "source": "raster match \"Gain point(s) -> coin (rulebook p.9 example)\" distance 27.1"
     },
     {
      "space": 2,
      "reward": {
-      "type": "Gain point(s)",
+      "type": "lecture_orange",
       "amount": 1
      },
-     "confidence": "low",
-     "source": "icon match distance 59.5"
+     "confidence": "high",
+     "source": "raster match \"Orange track lecture\" distance 0.8"
     },
     {
      "space": 3,
      "reward": {
-      "type": "Voyage card",
+      "type": "tool",
       "amount": 1
      },
-     "confidence": "low",
-     "source": "icon match distance 48.3"
+     "confidence": "high",
+     "source": "raster match \"Tools\" distance 11.7"
     }
    ]
   },
@@ -159,7 +159,7 @@
     {
      "space": 0,
      "reward": null,
-     "confidence": "medium",
+     "confidence": "high",
      "source": "no icon on the leftmost space"
     },
     {
@@ -168,28 +168,153 @@
       "type": "coin",
       "amount": 1
      },
-     "confidence": "medium",
-     "source": "rulebook p.9 example (icon match \"Gain point(s)\", distance 51.8)"
+     "confidence": "high",
+     "source": "raster match \"Gain point(s) -> coin (rulebook p.9 example)\" distance 27.1"
     },
     {
      "space": 2,
      "reward": {
-      "type": "Voyage card",
+      "type": "taxonomy",
       "amount": 1
      },
-     "confidence": "low",
-     "source": "icon match distance 47.4"
+     "confidence": "high",
+     "source": "raster match \"Taxonomy step(s)\" distance 7.0"
     },
     {
      "space": 3,
      "reward": {
-      "type": "Sample – any",
+      "type": "container",
       "amount": 1
      },
-     "confidence": "low",
-     "source": "icon match distance 48.5"
+     "confidence": "high",
+     "source": "raster match \"Container\" distance 13.0"
     }
    ]
+  }
+ ],
+ "universityTracks": [
+  {
+   "track": "green",
+   "spaces": 16,
+   "bonuses": [
+    {
+     "space": 3,
+     "reward": {
+      "type": "coin",
+      "amount": 2
+     },
+     "confidence": "medium",
+     "source": "raster match \"same art as the turn order coin\" distance 0.0"
+    },
+    {
+     "space": 9,
+     "reward": {
+      "type": "tool",
+      "amount": 1
+     },
+     "confidence": "medium",
+     "source": "raster match \"Tools\" distance 12.3"
+    },
+    {
+     "space": 14,
+     "reward": {
+      "type": "container",
+      "amount": 1
+     },
+     "confidence": "medium",
+     "source": "raster match \"Container\" distance 13.4"
+    }
+   ],
+   "multipliers": {
+    "1": 1,
+    "7": 2,
+    "13": 3,
+    "16": 4
+   },
+   "confidence": "medium",
+   "source": "multiplier labels (1x-4x) mapped to the nearest space; the last space is the exclusive 4x space (rulebook p.9). Coin amount 2 matches the rulebook p.9 example (3 green lectures -> 2 coins)"
+  },
+  {
+   "track": "orange",
+   "spaces": 16,
+   "bonuses": [
+    {
+     "space": 3,
+     "reward": {
+      "type": "container",
+      "amount": 1
+     },
+     "confidence": "medium",
+     "source": "raster match \"Container\" distance 13.4"
+    },
+    {
+     "space": 9,
+     "reward": {
+      "type": "coin",
+      "amount": 2
+     },
+     "confidence": "medium",
+     "source": "raster match \"same art as the turn order coin\" distance 0.0"
+    },
+    {
+     "space": 14,
+     "reward": {
+      "type": "tool",
+      "amount": 1
+     },
+     "confidence": "medium",
+     "source": "raster match \"Tools\" distance 12.3"
+    }
+   ],
+   "multipliers": {
+    "1": 1,
+    "7": 2,
+    "13": 3,
+    "16": 4
+   },
+   "confidence": "medium",
+   "source": "multiplier labels (1x-4x) mapped to the nearest space; the last space is the exclusive 4x space (rulebook p.9). Coin amount 2 matches the rulebook p.9 example (3 green lectures -> 2 coins)"
+  },
+  {
+   "track": "purple",
+   "spaces": 16,
+   "bonuses": [
+    {
+     "space": 3,
+     "reward": {
+      "type": "tool",
+      "amount": 1
+     },
+     "confidence": "medium",
+     "source": "raster match \"Tools\" distance 12.3"
+    },
+    {
+     "space": 9,
+     "reward": {
+      "type": "container",
+      "amount": 1
+     },
+     "confidence": "medium",
+     "source": "raster match \"Container\" distance 13.4"
+    },
+    {
+     "space": 14,
+     "reward": {
+      "type": "coin",
+      "amount": 2
+     },
+     "confidence": "medium",
+     "source": "raster match \"same art as the turn order coin\" distance 0.0"
+    }
+   ],
+   "multipliers": {
+    "1": 1,
+    "7": 2,
+    "13": 3,
+    "16": 4
+   },
+   "confidence": "medium",
+   "source": "multiplier labels (1x-4x) mapped to the nearest space; the last space is the exclusive 4x space (rulebook p.9). Coin amount 2 matches the rulebook p.9 example (3 green lectures -> 2 coins)"
   }
  ],
  "setupCards": [

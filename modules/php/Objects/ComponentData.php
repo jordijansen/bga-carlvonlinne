@@ -694,52 +694,128 @@ class ComponentData
                     'type' => 'coin',
                     'amount' => 1,
                 ], [
-                    'type' => 'Voyage card',
+                    'type' => 'tool',
                     'amount' => 1,
                 ], [
-                    'type' => 'Sample – any',
+                    'type' => 'container',
                     'amount' => 1,
                 ]],
             2 => [null, [
                     'type' => 'coin',
                     'amount' => 1,
                 ], [
-                    'type' => 'Green track lecture (Binomial nomenclature',
+                    'type' => 'lecture_green',
                     'amount' => 1,
                 ], [
-                    'type' => 'Voyage card',
+                    'type' => 'tool',
                     'amount' => 1,
                 ]],
             3 => [null, [
                     'type' => 'coin',
                     'amount' => 1,
                 ], [
-                    'type' => 'Immediately buy any visited location\'s sample tile',
+                    'type' => 'lecture_purple',
                     'amount' => 1,
                 ], [
-                    'type' => 'Sample – any',
+                    'type' => 'container',
                     'amount' => 1,
                 ]],
             4 => [null, [
                     'type' => 'coin',
                     'amount' => 1,
                 ], [
-                    'type' => 'Gain point(s)',
+                    'type' => 'lecture_orange',
                     'amount' => 1,
                 ], [
-                    'type' => 'Voyage card',
+                    'type' => 'tool',
                     'amount' => 1,
                 ]],
             5 => [null, [
                     'type' => 'coin',
                     'amount' => 1,
                 ], [
-                    'type' => 'Voyage card',
+                    'type' => 'taxonomy',
                     'amount' => 1,
                 ], [
-                    'type' => 'Sample – any',
+                    'type' => 'container',
                     'amount' => 1,
                 ]],
+        ];
+    }
+
+    /** track => {spaces: last space index (0 = start), bonuses: {space: reward}, multipliers: {space: multiplier from that space on}}. [VERIFY] estimates. */
+    public static function universityTracks(): array
+    {
+        return [
+            'green' => [
+                'spaces' => 16,
+                'bonuses' => [
+                    '3' => [
+                        'type' => 'coin',
+                        'amount' => 2,
+                    ],
+                    '9' => [
+                        'type' => 'tool',
+                        'amount' => 1,
+                    ],
+                    '14' => [
+                        'type' => 'container',
+                        'amount' => 1,
+                    ],
+                ],
+                'multipliers' => [
+                    '1' => 1,
+                    '7' => 2,
+                    '13' => 3,
+                    '16' => 4,
+                ],
+            ],
+            'orange' => [
+                'spaces' => 16,
+                'bonuses' => [
+                    '3' => [
+                        'type' => 'container',
+                        'amount' => 1,
+                    ],
+                    '9' => [
+                        'type' => 'coin',
+                        'amount' => 2,
+                    ],
+                    '14' => [
+                        'type' => 'tool',
+                        'amount' => 1,
+                    ],
+                ],
+                'multipliers' => [
+                    '1' => 1,
+                    '7' => 2,
+                    '13' => 3,
+                    '16' => 4,
+                ],
+            ],
+            'purple' => [
+                'spaces' => 16,
+                'bonuses' => [
+                    '3' => [
+                        'type' => 'tool',
+                        'amount' => 1,
+                    ],
+                    '9' => [
+                        'type' => 'container',
+                        'amount' => 1,
+                    ],
+                    '14' => [
+                        'type' => 'coin',
+                        'amount' => 2,
+                    ],
+                ],
+                'multipliers' => [
+                    '1' => 1,
+                    '7' => 2,
+                    '13' => 3,
+                    '16' => 4,
+                ],
+            ],
         ];
     }
 }
