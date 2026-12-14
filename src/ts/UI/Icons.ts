@@ -40,6 +40,14 @@ export function iconHtml(key: string | number): string {
     if (name === null) {
         return `${key}`;
     }
-    const knowledge = `${key}`.startsWith('knowledge_') && `${key}` !== 'knowledge_any' ? ` (${_(`${key}`.substring(10))})` : '';
+    // literal strings, so translation extraction finds them
+    const knowledgeNames: Record<string, string> = {
+        anatomy: _('anatomy'), behavior: _('behavior'), environment: _('environment'),
+        structure: _('structure'), growth: _('growth'), soil: _('soil'),
+        morphology: _('morphology'), development: _('development'), nutrition: _('nutrition'),
+        vertebrate: _('vertebrate'), plant: _('plant'), invertebrate: _('invertebrate'),
+    };
+    const type = `${key}`.startsWith('knowledge_') ? `${key}`.substring(10) : null;
+    const knowledge = type && knowledgeNames[type] ? ` (${knowledgeNames[type]})` : '';
     return `<span class="cvl-sprite cvl-icon" data-sheet="cvl-icons" data-index="${ICONS.indexOf(name)}" title="${iconTitle(name)}"></span>${knowledge}`;
 }
