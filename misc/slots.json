@@ -2292,17 +2292,17 @@
    ]
   },
   "lund": {
-   "confidence": "low",
+   "confidence": "medium",
    "verified": false,
-   "note": "NOT FOUND: explorers start in Lund (rightmost map location); placeholder.",
+   "note": "The map's rightmost location (rulebook p.6 step 10: the starting space is Lund): the 70 x 72 pt image (board PDF xref 28).",
    "slots": [
     {
      "id": 0,
      "box": [
-      36.5,
-      52.0,
-      3.0,
-      6.0
+      34.44,
+      68.85,
+      2.62,
+      9.02
      ]
     }
    ]

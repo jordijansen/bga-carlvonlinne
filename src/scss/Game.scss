@@ -91,6 +91,18 @@ html, .mode_3d #game_play_area_background {
   color: #231f20;
 }
 
+// status bar (title + action buttons) and the game's buttons in the rulebook font
+#page-title, #pagemaintitletext, #gameaction_status, #generalactions, #jj-free-actions,
+#game_play_area .bgabutton, #page-title .bgabutton {
+  font-family: Fonts.$body;
+}
+#pagemaintitletext, #gameaction_status {
+  font-size: 1.1em;
+}
+#generalactions .bgabutton, #jj-free-actions .bgabutton, #game_play_area .bgabutton {
+  font-weight: 700;
+}
+
 // rulebook section title: Alegreya ExtraBold on the title banner. The banner's right end (the swallowtail cut, the
 // last ~21 % of the image) keeps its shape via border-image; only the straight part stretches with the text.
 @mixin banner-title($variant: dark) {

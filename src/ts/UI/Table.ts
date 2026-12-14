@@ -22,9 +22,11 @@ const ROW_DECK_WIDTH = 60;
 /**
  * Flower tile size in px in the player board's tray compartments: the player board is 740 - 22 px (area border +
  * padding) minus the character board share (_Table.scss .cvl-player-boards) = ~581 x 364 px; a compartment is
- * 6.1 x 9.2 % (~35 x 33 px), which holds a 27 px tile plus the pile's 2 px shift per tile.
+ * 6.1 x 9.2 % (~35 x 33 px): the square tiles fill its height, flush (DiscardDeck without shift).
  */
-const FLOWER_PX = 27;
+const FLOWER_PX = 33;
+/** Flower pile counter diameter in px (bga-cards sizes it in % of the card's width + height). */
+const FLOWER_COUNTER_PX = 18;
 /** Deck location (gamedatas.decks) => sprite sheet whose back the pile shows. */
 const DECK_SHEETS: Record<string, string> = {
     sampleDeck: 'cvl-samples', sketchDeck: 'cvl-sketches', exoticDeck: 'cvl-exotic-samples', lensSupply: 'cvl-upgraded-lenses',
@@ -370,6 +372,17 @@ export class Table {
         return pieceSprite(kind, this.pieceColour(playerId));
     }
 
+    /**
+     * A box (% of the player board) for a piece `widthPct` wide (% of the board width), keeping the sprite's
+     * proportions; `anchorY` = which part of the piece sits on `y` (0.5 = its centre, 1 = its bottom).
+     */
+    private pieceBox(sheet: string, x: number, y: number, widthPct: number, anchorY: number): Box {
+        const [sw, sh] = SHEETS[sheet]?.size ?? [1, 1];
+        const [bw, bh] = SHEETS['cvl-player-board']?.size ?? [1, 1];
+        const heightPct = widthPct * (sh / sw) * (bw / bh);
+        return [x - widthPct / 2, y - heightPct * anchorY, widthPct, heightPct];
+    }
+
     /** Several pieces sharing one slot (e.g. score tokens on the same space), slightly offset. */
     private stack(host: HTMLElement, box: Box, pieces: HTMLElement[], classes: string) {
         pieces.forEach((piece, i) => {
@@ -421,18 +434,22 @@ export class Table {
             const slot = slots('librarySpaces').find(s => s.id === tile.position);
             slot && this.place(board, slot.box, t(tile), 'cvl-slot-sample');
         }
+        // researcher: twice the old size (1.1 x the globe width), standing on its globe (feet just below the centre)
         const researcher = slots('researcherNodes').find(s => s.id === this.data.pieces[pid]?.researcher);
-        researcher && this.place(board, researcher.box, this.piece(playerId, 'researcher'), 'cvl-slot-piece');
+        if (researcher) {
+            const [x, y, w, h] = researcher.box;
+            this.place(board, this.pieceBox('cvl-piece-researcher', x + w / 2, y + h * 0.7, w * 1.1, 1), this.piece(playerId, 'researcher'), 'cvl-slot-researcher');
+        }
         // notebook: knowledge markers
         for (const k of slots('notebook')) {
             const count = Number(player[`knowledge_${k.id}`] ?? 0);
             k.markers.slice(0, count).forEach((box: Box) => this.place(board, box, this.marker(playerId), 'cvl-slot-marker'));
         }
 
-        // turn order token on the microscope (p.5 step 6) while no lens covers it
-        const microscope = slots('instruments').find(s => s.id === 'microscope');
-        if (microscope && !this.tilesIn('workTable', pid).some(t => t.position === 'microscope')) {
-            this.place(board, microscope.box, this.piece(playerId, 'turn-order'), 'cvl-slot-turn-order-token');
+        // turn order token on the microscope (p.5 step 6) while no lens covers it: centred in the lens hole (measured
+        // on img/cvl-player-board.jpg: centre 35.5 / 37.3 %), below the printed 3× (y 27.8-30.7 %)
+        if (!this.tilesIn('workTable', pid).some(t => t.position === 'microscope')) {
+            this.place(board, this.pieceBox('cvl-piece-turn-order', 35.5, 37.3, 4.6, 0.5), this.piece(playerId, 'turn-order'), 'cvl-slot-turn-order-token');
         }
 
         const side = area.querySelector('.cvl-player-side') as HTMLElement;
@@ -455,9 +472,12 @@ export class Table {
             element.id = `cvl-flowers-${playerId}-${section.id}`;
             element.classList.add('cvl-flower-pile');
             this.place(board, section.box, element, 'cvl-slot-flowers');
-            const deck = new BgaCards.AllVisibleDeck<Tile>(this.flowerManager, element, {
-                shift: '2px',
-                counter: {show: true, position: 'top-right', extraClasses: 'round'},
+            // a pile that sits flush in its compartment (no random shift / rotation), with a readable counter
+            const deck = new BgaCards.DiscardDeck<Tile>(this.flowerManager, element, {
+                maxHorizontalShift: 0,
+                maxVerticalShift: 0,
+                maxRotation: 0,
+                counter: {show: true, position: 'top-right', extraClasses: 'round', size: FLOWER_COUNTER_PX / (2 * FLOWER_PX) * 100},
             });
             deck.addCards(this.tilesIn('flowerSupply', pid).filter(tile => tile.typeArg === Number(section.id)));
         }

@@ -119,18 +119,17 @@
 .cvl-piece-turn-order { width: 44px; }
 
 .cvl-slot > .cvl-piece-marker { width: 80% !important; }
-// turn order token on the microscope (before a lens is placed): small and low, so the printed 3× stays visible
-.cvl-slot-turn-order-token {
-  align-items: flex-end;
-  padding-bottom: 8%;
-  box-sizing: border-box;
-  > .cvl-piece-turn-order { width: 55% !important; }
+// pieces with an exact box on the player board (Table.ts pieceBox): the piece fills its slot
+.cvl-slot-turn-order-token > .cvl-piece, .cvl-slot-researcher > .cvl-piece {
+  width: 100% !important;
 }
-.cvl-slot > .cvl-piece-researcher { width: 55% !important; }
 
+// explorers on Lund (slot `lund` = the location's art): up to 4 in a 2 x 2 group, centred on it
 .cvl-explorers {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
   gap: 2px;
   width: 100%;
 
@@ -244,9 +243,11 @@
   border-radius: 8%;
 }
 
-// player board flower piles (bga-cards AllVisibleDeck, sized by the manager: Table.ts FLOWER_PX)
+// player board flower piles (bga-cards DiscardDeck, sized by the manager: Table.ts FLOWER_PX), centred in the
+// tray compartment
 .cvl-slot-flowers > .cvl-flower-pile {
   width: auto !important;
+  margin: 0;
   .cvl-flower { width: 100%; height: 100%; }
 }
 
