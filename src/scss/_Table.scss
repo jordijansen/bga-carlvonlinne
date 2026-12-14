@@ -90,7 +90,13 @@
 }
 
 // ship on its voyage card's harbour (route positions follow in P5)
-.cvl-card { position: relative; }
+.cvl-card {
+  position: relative;
+  // print cards have no corner path in the PDFs: a rounded card corner on screen (~4 mm on a 70 mm card)
+  border-radius: 6% / calc(6% * var(--cvl-card-ratio, 1));
+}
+.cvl-card-Letter { --cvl-card-ratio: 1.54; }   // 179 x 116 pt
+.cvl-card-Voyage { --cvl-card-ratio: 0.58; }   // 198 x 340 pt
 .cvl-ship-on-card {
   position: absolute;
   left: 8%;
@@ -136,7 +142,31 @@
   border-radius: var(--cvl-sample-radius, 9%);
   overflow: hidden;
 }
-.cvl-tile-Sketch, .cvl-tile-Pond { width: 45px; }
+// face-down decks on the board: a slight stack shadow and a count badge
+.cvl-deck {
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35), 4px 4px 0 rgba(0, 0, 0, 0.2);
+
+  .cvl-deck-badge {
+    position: absolute;
+    right: 4%;
+    bottom: 4%;
+    min-width: 1.4em;
+    padding: 0 0.25em;
+    border-radius: 0.7em;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1.4em;
+    text-align: center;
+  }
+}
+
+.cvl-tile-Sketch, .cvl-tile-Pond {
+  width: 45px;
+  border-radius: 6%;
+  overflow: hidden;
+}
 .cvl-tile-BasicLens, .cvl-tile-UpgradedLens, .cvl-tile-Scoring { width: 50px; }
 .cvl-tile-TurnOrder { width: 120px; }
 .cvl-tile-GardenReward { width: 70px; }

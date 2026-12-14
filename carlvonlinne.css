@@ -2012,6 +2012,15 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
 
 .cvl-card {
   position: relative;
+  border-radius: 6%/calc(6% * var(--cvl-card-ratio, 1));
+}
+
+.cvl-card-Letter {
+  --cvl-card-ratio: 1.54;
+}
+
+.cvl-card-Voyage {
+  --cvl-card-ratio: 0.58;
 }
 
 .cvl-ship-on-card {
@@ -2057,8 +2066,28 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   overflow: hidden;
 }
 
+.cvl-deck {
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35), 4px 4px 0 rgba(0, 0, 0, 0.2);
+}
+.cvl-deck .cvl-deck-badge {
+  position: absolute;
+  right: 4%;
+  bottom: 4%;
+  min-width: 1.4em;
+  padding: 0 0.25em;
+  border-radius: 0.7em;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 1.4em;
+  text-align: center;
+}
+
 .cvl-tile-Sketch, .cvl-tile-Pond {
   width: 45px;
+  border-radius: 6%;
+  overflow: hidden;
 }
 
 .cvl-tile-BasicLens, .cvl-tile-UpgradedLens, .cvl-tile-Scoring {

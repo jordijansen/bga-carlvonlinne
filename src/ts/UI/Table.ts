@@ -176,9 +176,21 @@ export class Table {
             const slot = toSlots[space];
             slot && this.onBoard(slot, slot.box, this.marker(Number(playerId)), 'cvl-slot-marker');
         }
+        // decks on their printed spaces (backs + count): turn order tiles, sketches (3 piles, rulebook p.6 step 8), letters
         const toTile = this.slots('cvl-board', 'turnOrderTile')?.[0];
-        if (toTile && this.data.decks['turnOrderStack'] > 0) {
-            this.onBoard(toTile, toTile.box, sprite('cvl-turn-order-tiles', 0, {back: true}), 'cvl-slot-turn-order');
+        if (toTile) {
+            this.deck(toTile, sprite('cvl-turn-order-tiles', 0, {back: true, classes: 'cvl-tile cvl-tile-TurnOrder'}), this.data.decks['turnOrderStack'], 'cvl-slot-turn-order');
+        }
+        const sketchDecks = this.slots('cvl-board', 'sketchDecks') ?? [];
+        const sketchCount = this.data.decks['sketchDeck'] ?? 0;
+        sketchDecks.forEach((slot, i) => {
+            // one shared deck in the rules engine, shown as 3 piles: split the count as evenly as possible
+            const pile = Math.floor(sketchCount / sketchDecks.length) + (i < sketchCount % sketchDecks.length ? 1 : 0);
+            this.deck(slot, sprite('cvl-sketches', 0, {back: true, classes: 'cvl-tile cvl-tile-Sketch'}), pile, 'cvl-slot-sketch-deck');
+        });
+        const letterDeck = this.slots('cvl-board', 'letterDeck')?.[0];
+        if (letterDeck) {
+            this.deck(letterDeck, sprite('cvl-letters', 0, {back: true, classes: 'cvl-card cvl-card-Letter'}), this.data.decks['letterDeck'], 'cvl-slot-letter-deck');
         }
 
         // explorers in Lund (start location); [VERIFY] Lund position (slot group `lund`)
@@ -213,6 +225,17 @@ export class Table {
         this.row(d, 'cvl-voyage-display', _('Voyage cards'), this.cardsIn('voyageDisplay').map(c), this.data.decks['voyageDeck']);
         this.row(d, 'cvl-book-display', _('Books'), this.cardsIn('bookDisplay').map(c), this.data.decks['bookDeck']);
         d.insertAdjacentHTML('beforeend', `<div class="cvl-row"><div class="cvl-row-label">${_('Round')} ${this.data.round} / 5</div></div>`);
+    }
+
+    /** A face-down deck on a board slot: the back sprite with a count badge; empty decks show nothing. */
+    private deck(slot: any, back: HTMLElement, count: number, classes: string) {
+        if (!count) {
+            return;
+        }
+        back.classList.add('cvl-deck');
+        back.dataset.count = `${count}`;
+        back.insertAdjacentHTML('beforeend', `<span class="cvl-deck-badge">${count}</span>`);
+        this.onBoard(slot, slot.box, back, classes);
     }
 
     /** Player marker (wooden disc); player id 0 = setup card dummy. */

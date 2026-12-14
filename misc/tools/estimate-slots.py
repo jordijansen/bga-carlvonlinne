@@ -8,6 +8,7 @@ and `verified: false` until the user checks misc/previews/slots-*.jpg and correc
 Re-running never overwrites a group already marked verified.
 """
 import json, pathlib, sys
+import numpy as np
 import pymupdf
 from PIL import Image, ImageDraw, ImageFont
 
@@ -115,9 +116,6 @@ def board():
         paths.append({'id': len(paths), 'cost': int(n['text']), 'between': None, 'box': im['pct']})
     g['mapPathCosts'] = group('mapPathCosts', 'medium', paths, 'Coin icons on map paths with the printed cost. `between` (the two locations) still to fill in.')
 
-    # sketch decks: 3 slots at the top of the map
-    decks = sorted([im for im in imgs if im['xref'] == 43 and im['rect'].y0 < H * 0.2], key=lambda im: im['rect'].x0)
-    g['sketchDecks'] = group('sketchDecks', 'medium', [{'id': i, 'box': im['pct']} for i, im in enumerate(decks)], '3 sketch deck slots, top of the map.')
     # detected shapes (misc/tools/shapes.py): squares / circles by edge strength along their outline
     from shapes import Page as ShapePage
     shapes = ShapePage(A / 'Linne - Board V34.pdf')
@@ -126,6 +124,12 @@ def board():
         """A component box (w x h pt) centred on a detected shape (x%, y%, w%, h%)."""
         cx, cy = found[1] + found[3] / 2, found[2] + found[4] / 2
         return [round(cx - w_pt / W * 100 / 2, 2), round(cy - h_pt / H * 100 / 2, 2), round(w_pt / W * 100, 2), round(h_pt / H * 100, 2)]
+
+    # sketch decks: 3 framed squares (~66 pt) at the top right of the map (rulebook p.6 step 8)
+    sd = sorted([r for r in shapes.squares(range(58, 70, 2), (27, 36), (5, 20), 3, 30) if r[0] > 200], key=lambda r: r[1])
+    g['sketchDecks'] = group('sketchDecks', 'medium' if len(sd) == 3 else 'low',
+                             [{'id': i, 'box': centred(r, SKETCH_PT, SKETCH_PT), 'detected': {'square': list(r[1:5]), 'score': r[0]}} for i, r in enumerate(sd)],
+                             'Detected 3 framed squares at the top of the map; deck backs centred on them.')
 
     # map sketch spaces: the 4 plain framed squares (~62 pt) with near-identical art, outside the sample tiles
     excl = [s['box'] for s in tiles] + [[28.5, 6.5, 8.5, 6.5]]
@@ -202,6 +206,31 @@ def board():
         tracks.append({'id': i, 'track': ['green', 'orange', 'purple'][i], 'spaces': [[round(64.0 + k * 2.8, 2), round(yy - 1.2, 2), 1.3, 4.3] for k in range(9)],
                        'multipliers': {'1x': 68.2, '2x': 76.6, '3x': 85.0, '4x': 89.3},
                        'scoringTile': [90.2, round(yy - 3.0, 2), SCORING_PT / W * 100, SCORING_PT / H * 100]})
+    # track spaces: each row is a start circle (~28 pt, very strong edge) followed by evenly spaced circles (~38 pt).
+    # Detected circles are fitted to a regular pitch (least squares), so spaces hidden by art are filled in.
+    for i, tr in enumerate(tracks):
+        yc = 23.1 + i * 17.55
+        found = [r for r in shapes.circles(range(26, 44, 2), (63.3, 90.5), (yc - 4, yc - 1), 40, 10, step=1) if r[0] > 150]
+        pts = sorted((r[1] + r[3] / 2, r[2] + r[4] / 2, r[0]) for r in found)
+        start = max((p for p in pts if p[0] < 67), key=lambda p: p[2], default=None)
+        rest = [p for p in pts if p[0] > 67.5]
+        if not start or len(rest) < 8:
+            continue
+        pitch, x1 = 1.39, rest[0][0]
+        for _ in range(3):  # assign each detection to a space index, refit x1 / pitch
+            ks = [round((p[0] - x1) / pitch) for p in rest]
+            design = np.array([[1, k] for k in ks], dtype=float)
+            x1, pitch = np.linalg.lstsq(design, np.array([p[0] for p in rest]), rcond=None)[0]
+        while x1 - pitch > start[0] + 1.5:  # spaces between the start circle and the first detection (hidden by art)
+            x1 -= pitch
+        n = int(round((89.35 - x1) / pitch)) + 1  # last space under the 4x multiplier (x 89.35 %)
+        ys = float(np.median([p[1] for p in rest]))
+        dw, dh = 38 / W * 100, 38 / H * 100
+        tr['spaces'] = [[round(start[0] - dw / 2, 2), round(start[1] - dh / 2, 2), round(dw, 2), round(dh, 2)]] + \
+                       [[round(x1 + k * pitch - dw / 2, 2), round(ys - dh / 2, 2), round(dw, 2), round(dh, 2)] for k in range(n)]
+        tr['detected'] = {'start': [round(start[0], 2), round(start[1], 2)], 'pitch': round(float(pitch), 3), 'spaces': n,
+                          'circles': len(rest), 'residual': round(float(np.max([abs(p[0] - (x1 + round((p[0] - x1) / pitch) * pitch)) for p in rest])), 2)}
+
     # scoring tile at the end of each track: the strongest ~62 pt square near x 90.8 %, rows evenly spaced like the tracks
     ends = []
     for i, tr in enumerate(tracks):
@@ -210,8 +239,11 @@ def board():
         if found and found[0][0] > 150:
             tr['scoringTile'] = centred(found[0], SCORING_PT, SCORING_PT)
             ends.append(found[0][0])
-    g['universityTracks'] = group('universityTracks', 'low', tracks,
-                                  f'Rows from the 1x/2x/3x texts; space count and colour order guessed. Scoring tile: '
+    fitted = [tr['detected']['spaces'] + 1 for tr in tracks if tr.get('detected')]
+    g['universityTracks'] = group('universityTracks', 'medium' if len(fitted) == 3 else 'low', tracks,
+                                  f'Spaces: start circle + circles fitted to a regular pitch (~37 pt) up to the 4x multiplier; '
+                                  f'{fitted} spaces per track (index 0 = start). Spaces hidden by art are filled in by the pitch. '
+                                  f'Colour order (green, orange, purple top to bottom) [VERIFY]. Scoring tile: '
                                   f'{len(ends)} of 3 track-end squares detected (scores {[round(e) for e in ends]}).')
 
     # achievements: 4 rows x 3 claim spaces (6 / 3 / 1 points, SpecialRulings R5)
@@ -233,7 +265,12 @@ def board():
                 key=lambda s: s['bbox'][0])
     g['turnOrderSpaces'] = group('turnOrderSpaces', 'medium', [{'id': i, 'box': box(t, s['bbox'][0] - 6, s['bbox'][1] - 2, 22, 22)} for i, s in enumerate(to)],
                                  'Marker spaces above the turn order tile (printed 1-4).')
-    g['turnOrderTile'] = group('turnOrderTile', 'low', [{'id': 0, 'box': [42.5, 78.0, 163 / W * 100, 51 / H * 100]}], 'Turn order tile stack under the marker spaces.')
+    tot = shapes.rects([(w, h) for w in range(150, 176, 4) for h in range(44, 60, 2)], (38.5, 50), (74, 92), 1, 20)
+    if tot and tot[0][0] > 250:
+        g['turnOrderTile'] = group('turnOrderTile', 'medium', [{'id': 0, 'box': centred(tot[0], 163, 51), 'detected': {'frame': list(tot[0][1:5]), 'score': tot[0][0]}}],
+                                   f'Turn order tile stack: detected frame under the marker spaces (edge score {tot[0][0]:.0f}).')
+    else:
+        g['turnOrderTile'] = group('turnOrderTile', 'low', [{'id': 0, 'box': [42.5, 78.0, 163 / W * 100, 51 / H * 100]}], 'Turn order tile stack under the marker spaces.')
     # upgraded lens display: 4 circular spaces (~76 pt) at the bottom of the garden section, detected
     lens = sorted(shapes.circles(range(70, 86, 2), (45, 63.3), (72, 91.7), 4, 40), key=lambda r: r[1])
     ok = len(lens) == 4 and max(r[2] for r in lens) - min(r[2] for r in lens) < 1.5 and min(r[0] for r in lens) > 150
@@ -262,6 +299,15 @@ def board():
     g['letterDisplay'] = group('letterDisplay', 'medium' if len(scores) == 3 else 'low', letters,
                                f'{len(arches[:3])} arch rewards read from the text; card frames detected under {len(scores)} of them '
                                f'(edge scores {scores}); letter cards centred on the frames.')
+    # letter deck: the card frame right of the 3 display frames (rulebook p.7 step 19)
+    ld = shapes.rects([(w, h) for w in range(170, 190, 2) for h in range(108, 122, 2)], (84, 95), (70, 82), 1, 30)
+    if ld and ld[0][0] > 150:
+        f = ld[0]
+        fx, fy = f[1] + f[3] / 2, f[2] + f[4] / 2
+        g['letterDeck'] = group('letterDeck', 'medium', [{'id': 0, 'box': [round(fx - LETTER_PT[0] / W * 50, 2), round(fy - LETTER_PT[1] / H * 50, 2),
+                                                                        round(LETTER_PT[0] / W * 100, 2), round(LETTER_PT[1] / H * 100, 2)],
+                                                          'detected': {'frame': list(f[1:5]), 'score': f[0]}}],
+                                f'Letter deck: detected card frame right of the display (edge score {f[0]:.0f}).')
     g['lund'] = group('lund', 'low', [{'id': 0, 'box': [36.5, 52.0, 3.0, 6.0]}],
                       'NOT FOUND: explorers start in Lund (rightmost map location); placeholder.')
     g['exoticDisplay'] = group('exoticDisplay', 'low', [{'id': i, 'box': [2.5 + i * 0, 0, 0, 0]} for i in range(4)],
