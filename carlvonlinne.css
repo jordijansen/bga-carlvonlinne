@@ -905,7 +905,7 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
 .cvl-sprite[data-sheet=cvl-icons] {
   background-image: url("img/cvl-icons.webp");
   background-size: 600% 300%;
-  aspect-ratio: 64/64;
+  aspect-ratio: 126/135;
 }
 .cvl-sprite[data-sheet=cvl-icons][data-index="0"] {
   background-position: 0% 0%;

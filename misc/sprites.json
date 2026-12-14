@@ -734,8 +734,8 @@
   "cols": 6,
   "rows": 3,
   "sprite": [
-   64,
-   64
+   126,
+   135
   ],
   "count": 18,
   "file": "img/cvl-icons.webp",
@@ -782,8 +782,8 @@
    "wild"
   ],
   "sources": "rulebook p.36 icon legend (raster images)",
-  "bytes": 15264,
-  "sha1": "d51904b820b1"
+  "bytes": 80838,
+  "sha1": "2b69d8d94f12"
  },
  "cvl-letters": {
   "cols": 8,

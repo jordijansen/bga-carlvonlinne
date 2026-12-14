@@ -445,14 +445,19 @@ ICONS = [
 def build_icons(index, only):
     if only and 'cvl-icons' not in only:
         return {}
-    import io
+    # Each icon is a CMYK JPEG with a separate soft mask (alpha) image: combine both and convert to RGB, at the
+    # embedded resolution (~120-170 px, the best the rulebook has). extract_image() alone drops the mask.
     doc = pymupdf.open(ASSETS / 'Carl von Linne  Rulebook v11.pdf')
-    size = 64
+    smasks = {x[0]: x[1] for page in doc for x in page.get_images(full=True)}
     images = []
     for _, xref in ICONS:
-        img = Image.open(io.BytesIO(doc.extract_image(xref)['image'])).convert('RGBA')
-        img.thumbnail((size, size), Image.LANCZOS)
-        images.append(img)
+        pix = pymupdf.Pixmap(doc, xref)
+        if pix.colorspace and pix.colorspace.n != 3:
+            pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+        if smasks.get(xref):
+            pix = pymupdf.Pixmap(pix, pymupdf.Pixmap(doc, smasks[xref]))
+        img = Image.frombytes('RGBA' if pix.alpha else 'RGB', (pix.width, pix.height), pix.samples).convert('RGBA')
+        images.append(img.crop(img.getbbox()) if img.getbbox() else img)
     sheet, meta = build_sheet('cvl-icons', images, cols=6)
     index['cvl-icons'] = {**meta, 'file': 'img/cvl-icons.webp', 'fronts': len(images), 'backs': 0, 'backOf': [None] * len(images),
                           'names': [], 'icons': [n for n, _ in ICONS], 'sources': 'rulebook p.36 icon legend (raster images)'}
