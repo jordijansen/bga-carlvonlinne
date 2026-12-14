@@ -133,8 +133,16 @@ def repeats_front(back, fronts):
     return any(same_art(back, f) or same_art(back.transpose(Image.FLIP_LEFT_RIGHT), f) for f in fronts)
 
 
+def check_not_hand_edited(path):
+    """Images in sheets.json `handEdited` are edited by the user by hand: never write them (ask the user for changes)."""
+    if pathlib.Path(path).name in CFG.get('handEdited', []):
+        raise SystemExit(f'{path} is hand-edited by the user (sheets.json handEdited): ask the user to change it, never overwrite it')
+
+
 def save_webp(name, sheet, quality=82):
     OUT.mkdir(exist_ok=True)
+    check_not_hand_edited(OUT / f'{name}.webp')
+    check_not_hand_edited(OUT / f'{name}.jpg')
     png = OUT / f'{name}.png'
     webp = OUT / f'{name}.webp'
     sheet.save(png)

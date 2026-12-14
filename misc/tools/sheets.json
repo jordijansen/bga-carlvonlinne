@@ -1,6 +1,10 @@
 {
   "_doc": "Sprite build config for misc/tools/render.py. Sources in assetsDir. Card PDFs: one page per card, cut to the trim box. Punchboard: die-cut shapes (magenta strokes) classified by the rules in 'punchboard.kinds' (page, size in pt, optional index range / colour / column). Mapping derived from counts in rulebook.md Components; items marked verify need a visual check (misc/previews/kinds-*.jpg).",
   "assetsDir": "/Users/jordijansen/work/bga/assets/Carl von Linne",
+  "handEdited": [
+    "cvl-player-board.jpg"
+  ],
+  "_handEditedDoc": "Images the user edits by hand (cvl-player-board.jpg: dual-layered player board with effects). Never write, regenerate or compress them; ask the user for any change.",
   "out": "img",
   "cards": {
     "cvl-books": {
