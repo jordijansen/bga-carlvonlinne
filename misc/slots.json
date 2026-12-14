@@ -670,120 +670,202 @@
    ]
   },
   "mapSketchSpaces": {
-   "confidence": "low",
+   "confidence": "medium",
    "verified": false,
-   "note": "NOT FOUND in the geometry: placeholder column. Please mark the 4 sketch locations.",
+   "note": "Detected: 4 plain framed ~62 pt squares on the map whose art is near-identical (thumbnail difference 9-22 vs 46+ for other frames). Order top to bottom; [VERIFY] which is which sketch location.",
    "slots": [
     {
      "id": 0,
      "box": [
-      36.0,
-      10,
-      2.2893027203321625,
-      7.6855155299555475
-     ]
+      12.11,
+      14.29,
+      2.29,
+      7.69
+     ],
+     "detected": {
+      "square": [
+       12.01,
+       13.98,
+       2.48,
+       8.31
+      ],
+      "score": 215.5
+     }
     },
     {
      "id": 1,
      "box": [
-      36.0,
-      30,
-      2.2893027203321625,
-      7.6855155299555475
-     ]
+      12.74,
+      37.98,
+      2.29,
+      7.69
+     ],
+     "detected": {
+      "square": [
+       12.76,
+       38.04,
+       2.25,
+       7.56
+      ],
+      "score": 199.3
+     }
     },
     {
      "id": 2,
      "box": [
-      36.0,
-      50,
-      2.2893027203321625,
-      7.6855155299555475
-     ]
+      18.3,
+      46.91,
+      2.29,
+      7.69
+     ],
+     "detected": {
+      "square": [
+       18.2,
+       46.6,
+       2.48,
+       8.31
+      ],
+      "score": 190.1
+     }
     },
     {
      "id": 3,
      "box": [
-      36.0,
-      70,
-      2.2893027203321625,
-      7.6855155299555475
-     ]
+      24.3,
+      48.29,
+      2.29,
+      7.69
+     ],
+     "detected": {
+      "square": [
+       24.2,
+       47.98,
+       2.48,
+       8.31
+      ],
+      "score": 206.9
+     }
     }
    ]
   },
   "ponds": {
    "confidence": "medium",
    "verified": false,
-   "note": "Pond tile per garden row (top part of the pond).",
+   "note": "Pond tile per garden row, centred on the detected square in the top part of the pond.",
    "slots": [
     {
      "id": 0,
      "box": [
-      60.87,
-      27.0,
+      59.69,
+      27.83,
       2.1,
       7.06
-     ]
+     ],
+     "detected": {
+      "square": [
+       59.62,
+       27.58,
+       2.25,
+       7.56
+      ],
+      "score": 189.0
+     }
     },
     {
      "id": 1,
      "box": [
-      60.87,
-      46.71,
+      59.69,
+      47.48,
       2.1,
       7.06
-     ]
+     ],
+     "detected": {
+      "square": [
+       59.62,
+       47.23,
+       2.25,
+       7.56
+      ],
+      "score": 174.0
+     }
     },
     {
      "id": 2,
      "box": [
-      60.87,
-      66.25,
+      59.69,
+      67.13,
       2.1,
       7.06
-     ]
+     ],
+     "detected": {
+      "square": [
+       59.62,
+       66.88,
+       2.25,
+       7.56
+      ],
+      "score": 0.0
+     }
     }
    ]
   },
   "pondSketches": {
    "confidence": "low",
    "verified": false,
-   "note": "Sketch under each pond (bottom part).",
+   "note": "Sketch under each pond (bottom part): detected square where found (score > 95), else the same offset from its pond.",
    "slots": [
     {
      "id": 0,
      "box": [
-      60.87,
-      34.56,
+      60.32,
+      35.2,
       2.29,
       7.69
-     ]
+     ],
+     "detected": {
+      "square": [
+       60.34,
+       35.26,
+       2.25,
+       7.56
+      ],
+      "score": 99.6
+     }
     },
     {
      "id": 1,
      "box": [
-      60.87,
-      54.27,
+      60.4,
+      55.61,
       2.29,
       7.69
-     ]
+     ],
+     "detected": {
+      "square": [
+       60.34,
+       55.42,
+       2.4,
+       8.06
+      ],
+      "score": 105.9
+     }
     },
     {
      "id": 2,
      "box": [
-      60.87,
-      73.81,
+      59.6,
+      74.5,
       2.29,
       7.69
-     ]
+     ],
+     "detected": null
     }
    ]
   },
   "garden": {
-   "confidence": "low",
+   "confidence": "medium",
    "verified": false,
-   "note": "36 spaces (3 rows x 12). Grid inferred from the reward icons; `bed` (which flower bed) and `reward` to fill in.",
+   "note": "36 spaces (3 rows x 12). Detected the reward icons on the spaces: 6 columns x 6 lines (pitch 81 x 78 pt); a flower tile (90 % of the pitch) is centred on each icon. `bed` (which flower bed) and `reward` to fill in.",
    "slots": [
     {
      "id": 0,
@@ -791,10 +873,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      42.6,
-      16.3,
-      2.4,
-      7.6
+      41.87,
+      14.42,
+      2.74,
+      8.87
      ]
     },
     {
@@ -803,10 +885,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      45.6,
-      16.3,
-      2.4,
-      7.6
+      44.76,
+      14.42,
+      2.74,
+      8.87
      ]
     },
     {
@@ -815,10 +897,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      48.8,
-      16.3,
-      2.4,
-      7.6
+      48.0,
+      14.42,
+      2.74,
+      8.87
      ]
     },
     {
@@ -827,10 +909,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      51.6,
-      16.3,
-      2.4,
-      7.6
+      50.82,
+      14.42,
+      2.74,
+      8.87
      ]
     },
     {
@@ -839,10 +921,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      54.7,
-      16.3,
-      2.4,
-      7.6
+      53.95,
+      14.42,
+      2.74,
+      8.87
      ]
     },
     {
@@ -851,10 +933,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      57.5,
-      16.3,
-      2.4,
-      7.6
+      57.09,
+      14.42,
+      2.74,
+      8.87
      ]
     },
     {
@@ -863,10 +945,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      42.6,
-      26.2,
-      2.4,
-      7.6
+      41.87,
+      24.31,
+      2.74,
+      8.87
      ]
     },
     {
@@ -875,10 +957,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      45.6,
-      26.2,
-      2.4,
-      7.6
+      44.76,
+      24.31,
+      2.74,
+      8.87
      ]
     },
     {
@@ -887,10 +969,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      48.8,
-      26.2,
-      2.4,
-      7.6
+      48.0,
+      24.31,
+      2.74,
+      8.87
      ]
     },
     {
@@ -899,10 +981,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      51.6,
-      26.2,
-      2.4,
-      7.6
+      50.82,
+      24.31,
+      2.74,
+      8.87
      ]
     },
     {
@@ -911,10 +993,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      54.7,
-      26.2,
-      2.4,
-      7.6
+      53.95,
+      24.31,
+      2.74,
+      8.87
      ]
     },
     {
@@ -923,10 +1005,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      57.5,
-      26.2,
-      2.4,
-      7.6
+      57.09,
+      24.31,
+      2.74,
+      8.87
      ]
     },
     {
@@ -935,10 +1017,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      42.6,
-      36.6,
-      2.4,
-      7.6
+      41.87,
+      34.65,
+      2.74,
+      8.87
      ]
     },
     {
@@ -947,10 +1029,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      45.6,
-      36.6,
-      2.4,
-      7.6
+      44.76,
+      34.65,
+      2.74,
+      8.87
      ]
     },
     {
@@ -959,10 +1041,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      48.8,
-      36.6,
-      2.4,
-      7.6
+      48.0,
+      34.65,
+      2.74,
+      8.87
      ]
     },
     {
@@ -971,10 +1053,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      51.6,
-      36.6,
-      2.4,
-      7.6
+      50.82,
+      34.65,
+      2.74,
+      8.87
      ]
     },
     {
@@ -983,10 +1065,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      54.7,
-      36.6,
-      2.4,
-      7.6
+      53.95,
+      34.65,
+      2.74,
+      8.87
      ]
     },
     {
@@ -995,10 +1077,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      57.5,
-      36.6,
-      2.4,
-      7.6
+      57.09,
+      34.65,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1007,10 +1089,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      42.6,
-      46.3,
-      2.4,
-      7.6
+      41.87,
+      43.84,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1019,10 +1101,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      45.6,
-      46.3,
-      2.4,
-      7.6
+      44.76,
+      43.84,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1031,10 +1113,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      48.8,
-      46.3,
-      2.4,
-      7.6
+      48.0,
+      43.84,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1043,10 +1125,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      51.6,
-      46.3,
-      2.4,
-      7.6
+      50.82,
+      43.84,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1055,10 +1137,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      54.7,
-      46.3,
-      2.4,
-      7.6
+      53.95,
+      43.84,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1067,10 +1149,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      57.5,
-      46.3,
-      2.4,
-      7.6
+      57.09,
+      43.84,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1079,10 +1161,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      42.6,
-      56.5,
-      2.4,
-      7.6
+      41.87,
+      53.52,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1091,10 +1173,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      45.6,
-      56.5,
-      2.4,
-      7.6
+      44.76,
+      53.52,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1103,10 +1185,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      48.8,
-      56.5,
-      2.4,
-      7.6
+      48.0,
+      53.52,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1115,10 +1197,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      51.6,
-      56.5,
-      2.4,
-      7.6
+      50.82,
+      53.52,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1127,10 +1209,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      54.7,
-      56.5,
-      2.4,
-      7.6
+      53.95,
+      53.52,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1139,10 +1221,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      57.5,
-      56.5,
-      2.4,
-      7.6
+      57.09,
+      53.52,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1151,10 +1233,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      42.6,
-      65.6,
-      2.4,
-      7.6
+      41.87,
+      63.69,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1163,10 +1245,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      45.6,
-      65.6,
-      2.4,
-      7.6
+      44.76,
+      63.69,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1175,10 +1257,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      48.8,
-      65.6,
-      2.4,
-      7.6
+      48.0,
+      63.69,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1187,10 +1269,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      51.6,
-      65.6,
-      2.4,
-      7.6
+      50.82,
+      63.69,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1199,10 +1281,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      54.7,
-      65.6,
-      2.4,
-      7.6
+      53.95,
+      63.69,
+      2.74,
+      8.87
      ]
     },
     {
@@ -1211,10 +1293,10 @@
      "bed": null,
      "reward": null,
      "box": [
-      57.5,
-      65.6,
-      2.4,
-      7.6
+      57.09,
+      63.69,
+      2.74,
+      8.87
      ]
     }
    ]
@@ -1698,45 +1780,81 @@
    ]
   },
   "lensDisplay": {
-   "confidence": "low",
+   "confidence": "medium",
    "verified": false,
-   "note": "NOT FOUND: 4 circular spaces at the bottom of the board, placeholder.",
+   "note": "Detected 4 circular spaces in one row (edge score 300-410); lens tokens centred on them.",
    "slots": [
     {
      "id": 0,
      "box": [
-      51.0,
-      80.0,
-      2.664598248255468,
-      8.945436108636784
-     ]
+      49.48,
+      80.16,
+      2.66,
+      8.95
+     ],
+     "detected": {
+      "circle": [
+       49.42,
+       79.97,
+       2.78,
+       9.32
+      ],
+      "score": 299.5
+     }
     },
     {
      "id": 1,
      "box": [
-      54.0,
-      80.0,
-      2.664598248255468,
-      8.945436108636784
-     ]
+      52.41,
+      80.42,
+      2.66,
+      8.95
+     ],
+     "detected": {
+      "circle": [
+       52.35,
+       80.23,
+       2.78,
+       9.32
+      ],
+      "score": 314.1
+     }
     },
     {
      "id": 2,
      "box": [
-      57.0,
-      80.0,
-      2.664598248255468,
-      8.945436108636784
-     ]
+      55.63,
+      80.16,
+      2.66,
+      8.95
+     ],
+     "detected": {
+      "circle": [
+       55.5,
+       79.72,
+       2.93,
+       9.82
+      ],
+      "score": 409.8
+     }
     },
     {
      "id": 3,
      "box": [
-      60.0,
-      80.0,
-      2.664598248255468,
-      8.945436108636784
-     ]
+      58.85,
+      80.16,
+      2.66,
+      8.95
+     ],
+     "detected": {
+      "circle": [
+       58.72,
+       79.72,
+       2.93,
+       9.82
+      ],
+      "score": 370.0
+     }
     }
    ]
   },
@@ -3097,60 +3215,60 @@
   "lensSlots": {
    "confidence": "low",
    "verified": false,
-   "note": "Available lenses at the bottom of the work table; placeholder row.",
+   "note": "NOT DETECTED (no outlines in the art): row of 6 under the turn-overview strip. Please mark the lens spaces.",
    "slots": [
     {
      "id": 0,
      "box": [
       2.5,
-      83.0,
-      7.8,
-      12.5
+      86.0,
+      7.83,
+      12.52
      ]
     },
     {
      "id": 1,
      "box": [
-      10.4,
-      83.0,
-      7.8,
-      12.5
+      10.83,
+      86.0,
+      7.83,
+      12.52
      ]
     },
     {
      "id": 2,
      "box": [
-      18.3,
-      83.0,
-      7.8,
-      12.5
+      19.15,
+      86.0,
+      7.83,
+      12.52
      ]
     },
     {
      "id": 3,
      "box": [
-      26.200000000000003,
-      83.0,
-      7.8,
-      12.5
+      27.48,
+      86.0,
+      7.83,
+      12.52
      ]
     },
     {
      "id": 4,
      "box": [
-      34.1,
-      83.0,
-      7.8,
-      12.5
+      35.81,
+      86.0,
+      7.83,
+      12.52
      ]
     },
     {
      "id": 5,
      "box": [
-      42.0,
-      83.0,
-      7.8,
-      12.5
+      44.14,
+      86.0,
+      7.83,
+      12.52
      ]
     }
    ]

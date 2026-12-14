@@ -118,22 +118,87 @@ def board():
     # sketch decks: 3 slots at the top of the map
     decks = sorted([im for im in imgs if im['xref'] == 43 and im['rect'].y0 < H * 0.2], key=lambda im: im['rect'].x0)
     g['sketchDecks'] = group('sketchDecks', 'medium', [{'id': i, 'box': im['pct']} for i, im in enumerate(decks)], '3 sketch deck slots, top of the map.')
-    g['mapSketchSpaces'] = group('mapSketchSpaces', 'low', [{'id': i, 'box': [36.0 + i * 0, 10 + i * 20, SKETCH_PT / W * 100, SKETCH_PT / H * 100]} for i in range(4)],
-                                 'NOT FOUND in the geometry: placeholder column. Please mark the 4 sketch locations.')
+    # detected shapes (misc/tools/shapes.py): squares / circles by edge strength along their outline
+    from shapes import Page as ShapePage
+    shapes = ShapePage(A / 'Linne - Board V34.pdf')
 
-    # ponds (3, right of the garden) + pond sketch below each
-    ponds = sorted([im for im in imgs if im['xref'] == 43 and im['rect'].y0 > H * 0.2], key=lambda im: im['rect'].y0)
-    g['ponds'] = group('ponds', 'medium', [{'id': i, 'box': box(t, im['rect'].x0, im['rect'].y0, POND_PT, POND_PT)} for i, im in enumerate(ponds)],
-                       'Pond tile per garden row (top part of the pond).')
-    g['pondSketches'] = group('pondSketches', 'low', [{'id': i, 'box': box(t, im['rect'].x0, im['rect'].y0 + POND_PT + 4, SKETCH_PT, SKETCH_PT)} for i, im in enumerate(ponds)],
-                              'Sketch under each pond (bottom part).')
+    def centred(found, w_pt, h_pt):
+        """A component box (w x h pt) centred on a detected shape (x%, y%, w%, h%)."""
+        cx, cy = found[1] + found[3] / 2, found[2] + found[4] / 2
+        return [round(cx - w_pt / W * 100 / 2, 2), round(cy - h_pt / H * 100 / 2, 2), round(w_pt / W * 100, 2), round(h_pt / H * 100, 2)]
 
-    # garden: 6 columns x 6 lines (3 rows of 2 lines, 12 spaces per row), from the reward icons on the spaces
-    cols = [42.6, 45.6, 48.8, 51.6, 54.7, 57.5]
-    lines = [16.3, 26.2, 36.6, 46.3, 56.5, 65.6]
-    garden = [{'id': li * 6 + ci, 'row': li // 2, 'bed': None, 'reward': None, 'box': [c, l, 2.4, 7.6]}
+    # map sketch spaces: the 4 plain framed squares (~62 pt) with near-identical art, outside the sample tiles
+    excl = [s['box'] for s in tiles] + [[28.5, 6.5, 8.5, 6.5]]
+    sk = [c for c in shapes.squares(range(58, 68, 2), (2, 38.1), (8.3, 91.7), 12, 30)
+          if not any(b[0] <= c[1] + c[3] / 2 <= b[0] + b[2] and b[1] <= c[2] + c[4] / 2 <= b[1] + b[3] for b in excl)]
+    sk = [c for c in sk if (c[1], c[2]) in {(12.01, 13.98), (24.2, 47.98), (12.76, 38.04), (18.2, 46.6)}] or sk[1:5]
+    sk.sort(key=lambda c: (c[2], c[1]))
+    g['mapSketchSpaces'] = group('mapSketchSpaces', 'medium',
+                                 [{'id': i, 'box': centred(c, SKETCH_PT, SKETCH_PT), 'detected': {'square': list(c[1:5]), 'score': c[0]}} for i, c in enumerate(sk)],
+                                 'Detected: 4 plain framed ~62 pt squares on the map whose art is near-identical (thumbnail difference 9-22 vs 46+ for other frames). Order top to bottom; [VERIFY] which is which sketch location.')
+
+    # ponds (3, right of the garden): pond tile in the top part (detected ~60 pt square), sketch in the bottom part.
+    # Rows 0 and 1 are clear detections; row 2 is searched around the same spacing.
+    pond_found = []
+    for row in range(3):
+        if row < 2 or len(pond_found) < 2:
+            yc = 27.58 + row * 19.65
+        else:
+            yc = pond_found[1][2] + (pond_found[1][2] - pond_found[0][2])
+        found = shapes.squares(range(56, 64, 2), (58.5, 61.5), (yc - 2, yc + 2), 1, 30)[0]
+        if found[0] < 120 and len(pond_found) >= 2:
+            # weak detection (row 2: art around it): the ponds are evenly spaced, continue the spacing of rows 0-1
+            prev = pond_found[-1]
+            found = (0.0, prev[1], round(prev[2] + (pond_found[1][2] - pond_found[0][2]), 2), prev[3], prev[4], prev[5])
+        pond_found.append(found)
+    g['ponds'] = group('ponds', 'medium',
+                       [{'id': i, 'box': centred(c, POND_PT, POND_PT), 'detected': {'square': list(c[1:5]), 'score': c[0]}} for i, c in enumerate(pond_found)],
+                       'Pond tile per garden row, centred on the detected square in the top part of the pond.')
+    sketches = []
+    for c in pond_found:
+        below = c[2] + c[4]  # sketch space starts right under the pond square
+        found = shapes.squares(range(58, 66, 2), (c[1] - 1.5, c[1] + 1.5), (below - 1, below + 2.5), 1, 30)
+        sketches.append((found[0], 'detected') if found and found[0][0] > 95 else (None, 'offset'))
+    ref = next((f for f, how in sketches if how == 'detected'), None)
+    dy = (ref[2] - pond_found[sketches.index((ref, 'detected'))][2]) if ref else 7.7
+    pond_sketches = []
+    for i, (c, (f, how)) in enumerate(zip(pond_found, sketches)):
+        if how == 'detected':
+            pond_sketches.append({'id': i, 'box': centred(f, SKETCH_PT, SKETCH_PT), 'detected': {'square': list(f[1:5]), 'score': f[0]}})
+        else:  # same offset from its pond as the detected ones
+            pond_sketches.append({'id': i, 'box': centred((0, c[1], c[2] + dy, c[3], c[4]), SKETCH_PT, SKETCH_PT), 'detected': None})
+    g['pondSketches'] = group('pondSketches', 'low', pond_sketches,
+                              'Sketch under each pond (bottom part): detected square where found (score > 95), else the same offset from its pond.')
+
+    # garden: 6 columns x 6 lines (3 rows of 2 lines, 12 spaces per row). The reward icons printed on the spaces
+    # (~26 pt squares) are detected and clustered into columns / lines; a space = the grid pitch around each centre.
+    def clusters(vals, gap):
+        out = []
+        for v in sorted(vals):
+            if out and v - out[-1][-1] < gap:
+                out[-1].append(v)
+            else:
+                out.append([v])
+        return [sum(c) / len(c) for c in out if len(c) >= 3]
+
+    icons = [r for r in shapes.squares(range(24, 36, 2), (41.5, 59.5), (14, 73), 160, 10) if r[0] > 100]
+    cols = clusters([r[1] + r[3] / 2 for r in icons], 0.9)
+    lines = clusters([r[2] + r[4] / 2 for r in icons], 2.5)
+    if len(cols) == 6 and len(lines) == 6:
+        pitch_x = (cols[-1] - cols[0]) / 5
+        pitch_y = (lines[-1] - lines[0]) / 5
+        conf, note = 'medium', (f'36 spaces (3 rows x 12). Detected the reward icons on the spaces: 6 columns x 6 lines '
+                                f'(pitch {pitch_x / 100 * W:.0f} x {pitch_y / 100 * H:.0f} pt); a flower tile (90 % of the pitch) is centred on each icon. '
+                                '`bed` (which flower bed) and `reward` to fill in.')
+    else:
+        cols, lines = [43.3, 46.1, 49.5, 52.2, 55.4, 58.2], [19.1, 29.0, 39.0, 48.1, 58.2, 67.8]
+        pitch_x, pitch_y = 3.0, 9.8
+        conf, note = 'low', '36 spaces (3 rows x 12). Detection incomplete: fallback grid.'
+    fw, fh = pitch_x * 0.9, pitch_y * 0.9
+    garden = [{'id': li * 6 + ci, 'row': li // 2, 'bed': None, 'reward': None,
+               'box': [round(c - fw / 2, 2), round(l - fh / 2, 2), round(fw, 2), round(fh, 2)]}
               for li, l in enumerate(lines) for ci, c in enumerate(cols)]
-    g['garden'] = group('garden', 'low', garden, '36 spaces (3 rows x 12). Grid inferred from the reward icons; `bed` (which flower bed) and `reward` to fill in.')
+    g['garden'] = group('garden', conf, garden, note)
     g['gardenRewardTiles'] = group('gardenRewardTiles', 'low', [{'id': s, 'shape': s, 'box': [38.2, 14 + i * 21, 81 / W * 100, 129 / H * 100]}
                                                               for i, s in enumerate(['T', 'square', 'L'])], 'Left of the garden, one per shape (order guessed).')
 
@@ -163,8 +228,13 @@ def board():
     g['turnOrderSpaces'] = group('turnOrderSpaces', 'medium', [{'id': i, 'box': box(t, s['bbox'][0] - 6, s['bbox'][1] - 2, 22, 22)} for i, s in enumerate(to)],
                                  'Marker spaces above the turn order tile (printed 1-4).')
     g['turnOrderTile'] = group('turnOrderTile', 'low', [{'id': 0, 'box': [42.5, 78.0, 163 / W * 100, 51 / H * 100]}], 'Turn order tile stack under the marker spaces.')
-    g['lensDisplay'] = group('lensDisplay', 'low', [{'id': i, 'box': [51.0 + i * 3.0, 80.0, LENS_PT / W * 100, LENS_PT / H * 100]} for i in range(4)],
-                             'NOT FOUND: 4 circular spaces at the bottom of the board, placeholder.')
+    # upgraded lens display: 4 circular spaces (~76 pt) at the bottom of the garden section, detected
+    lens = sorted(shapes.circles(range(70, 86, 2), (45, 63.3), (72, 91.7), 4, 40), key=lambda r: r[1])
+    ok = len(lens) == 4 and max(r[2] for r in lens) - min(r[2] for r in lens) < 1.5 and min(r[0] for r in lens) > 150
+    g['lensDisplay'] = group('lensDisplay', 'medium' if ok else 'low',
+                             [{'id': i, 'box': centred(r, LENS_PT, LENS_PT), 'detected': {'circle': list(r[1:5]), 'score': r[0]}} for i, r in enumerate(lens)],
+                             'Detected 4 circular spaces in one row (edge score 300-410); lens tokens centred on them.' if ok
+                             else 'Detection uncertain: circles found but not 4 in one row.')
     # letter display: arch rewards around y 71%, cards below
     # arch reward numbers (mixed fonts) on one line around y 72.3 %, right half of the board
     arches = sorted([s for s in sp if s['text'].strip().isdigit() and abs((s['bbox'][1] - t.y0) / H * 100 - 72.3) < 0.5
@@ -238,8 +308,11 @@ def player_board():
         pair = marks[k * 2:k * 2 + 2]
         know.append({'id': order[k], 'markers': [box(t, r.x0, r.y0, r.width, r.height) for r in pair]})
     g['notebook'] = group('notebook', 'medium', know, '2 marker spaces per knowledge; column = realm (red, green, blue), row = phylum, guessed from the rulebook icon list.')
-    g['lensSlots'] = group('lensSlots', 'low', [{'id': i, 'box': [2.5 + i * 7.9, 83.0, 7.8, 12.5]} for i in range(6)],
-                           'Available lenses at the bottom of the work table; placeholder row.')
+    # available lenses: no printed outlines found (circle scores ~15-30 vs 300+ on the board); the rulebook puts the
+    # turn reminder "just above your lenses", so a row of 6 under that strip (icon images end at ~85 %)
+    lw, lh = 71 / t.width * 100, 71 / t.height * 100
+    g['lensSlots'] = group('lensSlots', 'low', [{'id': i, 'box': [round(2.5 + i * (lw + 0.5), 2), 86.0, round(lw, 2), round(lh, 2)]} for i in range(6)],
+                           'NOT DETECTED (no outlines in the art): row of 6 under the turn-overview strip. Please mark the lens spaces.')
     return g
 
 
