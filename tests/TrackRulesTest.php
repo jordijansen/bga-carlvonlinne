@@ -22,7 +22,7 @@ check('advance', TrackRules::advanceLecture(2, 3, 16, false), 5);
 check('stop at the end', TrackRules::advanceLecture(14, 5, 16, false), 16);
 check('last space taken: stop one before', TrackRules::advanceLecture(14, 5, 16, true), 15);
 check('already one before the taken end: no move', TrackRules::advanceLecture(15, 2, 16, true), 15);
-check('p.9 example: 2 orange lectures pass the first multiplier', TrackRules::multiplier(ComponentData::universityTracks()['orange']['multipliers'], 2) >= 1, true);
+check('past the 1x space: 1x', TrackRules::multiplier(ComponentData::universityTracks()['orange']['multipliers'], 2), 1);
 check('start space: no multiplier', TrackRules::multiplier($green['multipliers'], 0), 0);
 check('last space: 4x', TrackRules::multiplier($green['multipliers'], 16), 4);
 

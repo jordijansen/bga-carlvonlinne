@@ -686,7 +686,7 @@ class ComponentData
         ];
     }
 
-    /** typeArg => reward per marker space (0 = leftmost), null = none. [VERIFY] estimates. */
+    /** typeArg => reward per marker space (0 = leftmost), null = none. Verified (misc/component-data-manual.json). */
     public static function turnOrderTiles(): array
     {
         return [
@@ -743,7 +743,7 @@ class ComponentData
         ];
     }
 
-    /** track => {spaces: last space index (0 = start), bonuses: {space: reward}, multipliers: {space: multiplier from that space on}}. [VERIFY] estimates. */
+    /** track => {spaces: last space index (0 = start), bonuses: {space: reward}, multipliers: {space: multiplier from that space on}}. Verified (misc/component-data-manual.json). */
     public static function universityTracks(): array
     {
         return [

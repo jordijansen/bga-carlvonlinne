@@ -1,0 +1,173 @@
+{
+ "_doc": "Icon data verified by the user; merged over the estimates by misc/tools/gen-php-data.py (this file wins).",
+ "_verified": {
+  "turnOrderTiles": "2026-12-14, user",
+  "universityTracks": "2026-12-14, user"
+ },
+ "turnOrderTiles": [
+  {
+   "typeArg": 1,
+   "spaces": [
+    null,
+    {
+     "type": "coin",
+     "amount": 1
+    },
+    {
+     "type": "tool",
+     "amount": 1
+    },
+    {
+     "type": "container",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "typeArg": 2,
+   "spaces": [
+    null,
+    {
+     "type": "coin",
+     "amount": 1
+    },
+    {
+     "type": "lecture_green",
+     "amount": 1
+    },
+    {
+     "type": "tool",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "typeArg": 3,
+   "spaces": [
+    null,
+    {
+     "type": "coin",
+     "amount": 1
+    },
+    {
+     "type": "lecture_purple",
+     "amount": 1
+    },
+    {
+     "type": "container",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "typeArg": 4,
+   "spaces": [
+    null,
+    {
+     "type": "coin",
+     "amount": 1
+    },
+    {
+     "type": "lecture_orange",
+     "amount": 1
+    },
+    {
+     "type": "tool",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "typeArg": 5,
+   "spaces": [
+    null,
+    {
+     "type": "coin",
+     "amount": 1
+    },
+    {
+     "type": "taxonomy",
+     "amount": 1
+    },
+    {
+     "type": "container",
+     "amount": 1
+    }
+   ]
+  }
+ ],
+ "universityTracks": [
+  {
+   "track": "green",
+   "spaces": 16,
+   "bonuses": {
+    "3": {
+     "type": "coin",
+     "amount": 2
+    },
+    "9": {
+     "type": "tool",
+     "amount": 1
+    },
+    "14": {
+     "type": "container",
+     "amount": 1
+    }
+   },
+   "multipliers": {
+    "1": 1,
+    "7": 2,
+    "13": 3,
+    "16": 4
+   }
+  },
+  {
+   "track": "orange",
+   "spaces": 16,
+   "bonuses": {
+    "3": {
+     "type": "container",
+     "amount": 1
+    },
+    "9": {
+     "type": "coin",
+     "amount": 2
+    },
+    "14": {
+     "type": "tool",
+     "amount": 1
+    }
+   },
+   "multipliers": {
+    "1": 1,
+    "7": 2,
+    "13": 3,
+    "16": 4
+   }
+  },
+  {
+   "track": "purple",
+   "spaces": 16,
+   "bonuses": {
+    "3": {
+     "type": "tool",
+     "amount": 1
+    },
+    "9": {
+     "type": "container",
+     "amount": 1
+    },
+    "14": {
+     "type": "coin",
+     "amount": 2
+    }
+   },
+   "multipliers": {
+    "1": 1,
+    "7": 2,
+    "13": 3,
+    "16": 4
+   }
+  }
+ ]
+}
