@@ -264,6 +264,8 @@ function addSampleName(div, sheet, index, name) {
     label.innerText = _(name);
     div.appendChild(label);
 }
+/** LENS_* typeArg => sprite index in cvl-basic-lenses (punchboard row order: wild, research, explore, correspond, grow, sail). */
+const BASIC_LENS_SPRITE = { 1: 2, 2: 1, 3: 3, 4: 4, 5: 5, 6: 0 };
 /** Tile => sprite (front), with the sample name overlay for sample tiles. */
 function tileSprite(tile, playerColourIndex, width) {
     const sheet = TILE_SHEETS[tile.type];
@@ -271,8 +273,9 @@ function tileSprite(tile, playerColourIndex, width) {
         return flower(tile, playerColourIndex(tile.owner ?? 0), width);
     }
     // basic lenses: one sprite per lens type (identical for every colour, deduplicated); the owner is a coloured ring.
-    // [VERIFY] which sprite is which lens type (LENS_* order: explore, research, correspond, grow, sail, wild)
-    const index = tile.typeArg - 1;
+    // The punchboard rows are wild, research, explore, correspond, grow, sail (matched against the rulebook's action
+    // icons); LENS_* typeArgs are explore 1, research 2, correspond 3, grow 4, sail 5, wild 6
+    const index = tile.type === 'BasicLens' ? BASIC_LENS_SPRITE[tile.typeArg] ?? 0 : tile.typeArg - 1;
     const div = sprite(sheet, index, { id: `cvl-tile-${tile.id}`, classes: `cvl-tile cvl-tile-${tile.type}`, width });
     div.dataset.typeArg = `${tile.typeArg}`;
     if (tile.type === 'BasicLens' && tile.owner) {

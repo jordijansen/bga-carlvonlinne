@@ -22,7 +22,13 @@ class ResearchAction extends Action
 {
     public function getActionDescription(): string
     {
-        return clienttranslate('research: move your researcher one space');
+        return clienttranslate('${lens}: move your researcher one space');
+    }
+
+    public function getActionDescriptionArgs(): array
+    {
+        // ${lens}: shown as the action icon by the client (Game.bgaFormatText)
+        return ['lens' => 'research'];
     }
 
     public function getActionArgs()
