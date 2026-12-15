@@ -67,7 +67,9 @@ class InvestigateAction extends Action
     public function canBeUndone(): bool
     {
         $space = MapRules::sketchSpace($this->node);
-        return $space === null || Game::$instance->tiles->countItemsInLocation([Constants::LOCATION_SKETCH_SPACE, (string)$space]) > 0;
+        $tiles = Game::$instance->tiles;
+        return $space === null || $tiles->countItemsInLocation([Constants::LOCATION_SKETCH_SPACE, (string)$space]) > 0
+            || $tiles->countItemsInLocation(Constants::LOCATION_SKETCH_DECK) === 0;
     }
 
     public function confirmationWarning()
@@ -127,7 +129,8 @@ class InvestigateAction extends Action
         if ($sketch) {
             Explore::gainSketch($this->playerId, $sketch->id);
         } else {
-            // SpecialRulings R12: no sketch there, a random one from the supply (not undoable: canBeUndone)
+            // SpecialRulings R12: no sketch there, a random one from the supply. A direct move (no command) is only
+            // allowed because this action can't be undone (canBeUndone() = false): don't copy into undoable actions
             $drawn = $game->tiles->pickItem(Constants::LOCATION_SKETCH_DECK, [Constants::LOCATION_SKETCHES, (string)$this->playerId]);
             if ($drawn) {
                 MoveTilesCommand::apply($this->playerId, [[$drawn->id, Constants::LOCATION_SKETCHES, (string)$this->playerId, null]],

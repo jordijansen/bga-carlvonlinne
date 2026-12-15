@@ -36,7 +36,7 @@ class ExploreAction extends Action
     /** SpecialRulings R14: an explore from Lund must move (unless no move is affordable). */
     private function canStay(): bool
     {
-        return $this->explorer() !== Constants::MAP_START || !$this->moves();
+        return MapRules::canStay($this->explorer(), count($this->moves()));
     }
 
     public function getActionDescription(): string

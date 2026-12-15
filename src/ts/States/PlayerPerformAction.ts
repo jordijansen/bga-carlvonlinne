@@ -259,20 +259,30 @@ export class PlayerPerformAction extends UndoGameState {
     }
 
     /** Investigate a sample location: the location reward, or pay containers for the sample (picked on the map). */
-    private initInvestigate(args: { reward: any, sampleTileId: number | null, cost: number, canTakeSample: boolean }) {
+    private initInvestigate(args: { reward: any, sampleTileId: number | null, cost: number, canTakeSample: boolean, sampleBlocked: string | null }) {
         const r = typeof args.reward === 'string' ? {type: args.reward, amount: 1} : args.reward;
         this.addActionButton(r ? `${_('Location reward')}: ${r.amount} ${iconHtml(r.type)}` : _('Location reward'),
             () => this.perform({choice: 'reward'}), {id: 'cvl-investigate-reward'});
-        if (args.canTakeSample && args.sampleTileId) {
-            this.addActionButton(`${_('Take the sample')} (${args.cost} ${iconHtml('container')})`, () => this.perform({choice: 'sample'}), {id: 'cvl-investigate-sample'});
+        if (!args.sampleTileId) {
+            return;
+        }
+        // the sample is always offered while a tile lies there; disabled with the reason when it can't be taken
+        const button = this.addActionButton(`${_('Take the sample')} (${args.cost} ${iconHtml('container')})`,
+            () => this.perform({choice: 'sample'}), {id: 'cvl-investigate-sample', disabled: !args.canTakeSample});
+        if (args.canTakeSample) {
             this.select([`cvl-tile-${args.sampleTileId}`], () => this.perform({choice: 'sample'}));
+        } else if (args.sampleBlocked) {
+            button.insertAdjacentHTML('afterbegin', `<i class="fa6 fa6-ban"></i> `);
+            this.game.tooltipManager.addCustomTooltip(button.id, `<i class="fa6 fa6-ban"></i> ${_(args.sampleBlocked)}`, {});
         }
     }
 
     /** Several rewards at once (SpecialRulings R13): the player picks which one resolves first. */
     private initResolveRewards(args: { rewards: Reward[] }) {
         args.rewards.forEach((reward, index) => {
-            this.addActionButton(`${reward.amount} ${iconHtml(reward.type)}`, () => this.perform({index}), {id: `cvl-resolve-${index}`});
+            // compound rewards (lecture pairs "a+b") show each icon
+            const icons = reward.type.split('+').map(t => iconHtml(t)).join(' ');
+            this.addActionButton(`${reward.amount} ${icons}`, () => this.perform({index}), {id: `cvl-resolve-${index}`});
         });
     }
 

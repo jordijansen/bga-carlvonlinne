@@ -39,3 +39,11 @@ check('two-digit sketch index', MapRules::sketchSpace('sketch12'), 12);
 check('input key: ASCII for a non-ASCII name', MapRules::inputKey('Borlänge'), 'loc0');
 check('input key round trip', MapRules::fromInputKey(MapRules::inputKey('Umeå')), 'Umeå');
 check('input key: sketch / Lund unchanged', [MapRules::inputKey('sketch2'), MapRules::fromInputKey('Lund')], ['sketch2', 'Lund']);
+
+// SpecialRulings R14: an explore from Lund must move; R11: the one-time reward needs no sample tile
+check('R14: no staying in Lund', MapRules::canStay('Lund', 2), false);
+check('R14: elsewhere staying is fine', MapRules::canStay('Umeå', 2), true);
+check('R14: no affordable move from Lund: stay (dead end guard)', MapRules::canStay('Lund', 0), true);
+check('R14: every path out of Lund is free', array_values(array_unique(MapRules::neighbours('Lund', ComponentData::mapPaths()))), [0]);
+check('R11: first visit, location without tile: one-time reward still due',
+    [MapRules::isSampleLocation('Åre'), MapRules::hasVisited([], 7), count(MapRules::freeOneTimeSpaces([])) > 0], [true, false, true]);

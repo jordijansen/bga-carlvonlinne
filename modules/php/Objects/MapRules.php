@@ -50,6 +50,15 @@ class MapRules
         return preg_match('/^loc(\d+)$/', $key, $m) ? (Constants::MAP_LOCATIONS[(int)$m[1]] ?? $key) : $key;
     }
 
+    /**
+     * SpecialRulings R14: an explore from Lund must move. Lund's paths are free (map data), so a move is always
+     * possible there; the fallback (no affordable move) only guards against a dead end.
+     */
+    public static function canStay(string $node, int $affordableMoves): bool
+    {
+        return $node !== Constants::MAP_START || $affordableMoves === 0;
+    }
+
     public static function isSampleLocation(string $node): bool
     {
         return in_array($node, Constants::MAP_LOCATIONS, true);
