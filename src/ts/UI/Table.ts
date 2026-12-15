@@ -445,7 +445,13 @@ export class Table {
         if (location === 'Lund') {
             return this.slots('cvl-board', 'lund')?.[0] ?? null;
         }
-        const sketch = /^sketch-?(\d)$/i.exec(location);
+        // the location's printed circle (slot group mapLocationRings, detected on the map art); without it the sample
+        // tile / sketch space as a fallback
+        const ring = this.slots('cvl-board', 'mapLocationRings')?.find(s => s.id === location.replace('sketch-', 'sketch'));
+        if (ring) {
+            return ring;
+        }
+        const sketch = /^sketch-?(\d+)$/i.exec(location);
         if (sketch) {
             return this.slots('cvl-board', 'mapSketchSpaces')?.[Number(sketch[1])] ?? null;
         }

@@ -3256,6 +3256,229 @@
      ]
     }
    ]
+  },
+  "mapLocationRings": {
+   "confidence": "medium",
+   "verified": false,
+   "note": "Explorer rings (where explorers stand): ring detection on img/cvl-board-map.webp (template = the Lund ring, r 56 px); sample locations matched to the ring nearest their printed name, sketch locations to the ring nearest their sketch space (greedy, one ring each). Preview misc/previews/slots-map-rings.jpg (green = near, red = far: check).",
+   "slots": [
+    {
+     "id": "Borlänge",
+     "box": [
+      29.555,
+      58.94,
+      3.001,
+      10.063
+     ],
+     "confidence": "medium",
+     "detected": {
+      "centre": [
+       1067,
+       620
+      ],
+      "score": 205,
+      "anchorDistance": 86
+     }
+    },
+    {
+     "id": "Jokkmokk",
+     "box": [
+      7.717,
+      43.576,
+      3.001,
+      10.063
+     ],
+     "confidence": "medium",
+     "detected": {
+      "centre": [
+       252,
+       449
+      ],
+      "score": 169,
+      "anchorDistance": 59
+     }
+    },
+    {
+     "id": "Umeå",
+     "box": [
+      25.241,
+      39.623,
+      3.001,
+      10.063
+     ],
+     "confidence": "medium",
+     "detected": {
+      "centre": [
+       906,
+       405
+      ],
+      "score": 200,
+      "anchorDistance": 78
+     }
+    },
+    {
+     "id": "Tärnaby",
+     "box": [
+      13.612,
+      55.436,
+      3.001,
+      10.063
+     ],
+     "confidence": "medium",
+     "detected": {
+      "centre": [
+       472,
+       581
+      ],
+      "score": 199,
+      "anchorDistance": 26
+     }
+    },
+    {
+     "id": "Boden",
+     "box": [
+      18.703,
+      28.841,
+      3.001,
+      10.063
+     ],
+     "confidence": "medium",
+     "detected": {
+      "centre": [
+       662,
+       285
+      ],
+      "score": 189,
+      "anchorDistance": 59
+     }
+    },
+    {
+     "id": "Gällivare",
+     "box": [
+      6.243,
+      28.302,
+      3.001,
+      10.063
+     ],
+     "confidence": "medium",
+     "detected": {
+      "centre": [
+       197,
+       279
+      ],
+      "score": 211,
+      "anchorDistance": 54
+     }
+    },
+    {
+     "id": "Uppsala",
+     "box": [
+      32.235,
+      35.669,
+      3.001,
+      10.063
+     ],
+     "confidence": "medium",
+     "detected": {
+      "centre": [
+       1167,
+       361
+      ],
+      "score": 171,
+      "anchorDistance": 57
+     }
+    },
+    {
+     "id": "Åre",
+     "box": [
+      19.802,
+      61.815,
+      3.001,
+      10.063
+     ],
+     "confidence": "medium",
+     "detected": {
+      "centre": [
+       703,
+       652
+      ],
+      "score": 207,
+      "anchorDistance": 57
+     }
+    },
+    {
+     "id": "sketch0",
+     "box": [
+      11.656,
+      13.567,
+      3.001,
+      10.063
+     ],
+     "confidence": "medium",
+     "detected": {
+      "centre": [
+       399,
+       115
+      ],
+      "score": 183,
+      "anchorDistance": 6
+     }
+    },
+    {
+     "id": "sketch1",
+     "box": [
+      12.406,
+      37.556,
+      3.001,
+      10.063
+     ],
+     "confidence": "medium",
+     "detected": {
+      "centre": [
+       427,
+       382
+      ],
+      "score": 183,
+      "anchorDistance": 9
+     }
+    },
+    {
+     "id": "sketch2",
+     "box": [
+      17.899,
+      45.463,
+      3.001,
+      10.063
+     ],
+     "confidence": "medium",
+     "detected": {
+      "centre": [
+       632,
+       470
+      ],
+      "score": 183,
+      "anchorDistance": 3
+     }
+    },
+    {
+     "id": "sketch3",
+     "box": [
+      23.982,
+      46.9,
+      3.001,
+      10.063
+     ],
+     "confidence": "medium",
+     "detected": {
+      "centre": [
+       859,
+       486
+      ],
+      "score": 185,
+      "anchorDistance": 3
+     }
+    }
+   ]
   }
  },
  "cvl-player-board": {
@@ -3348,87 +3571,87 @@
   "researcherNodes": {
    "confidence": "medium",
    "verified": false,
-   "note": "Globes = researcher positions \"x,y\" (3 x 3) around the sample spaces; the centre \"1,1\" is the start.",
+   "note": "Globes = researcher positions \"x,y\" (3 x 3); centred on the printed globe detected on img/cvl-player-board.jpg (ring template r 18 px, user feedback P3). The centre \"1,1\" is the start.",
    "slots": [
     {
      "id": "0,0",
      "box": [
-      52.4,
-      2.06,
-      3.42,
-      5.47
+      51.52,
+      1.76,
+      4.04,
+      6.46
      ]
     },
     {
      "id": "1,0",
      "box": [
-      73.31,
-      2.06,
-      3.42,
-      5.47
+      72.64,
+      2.64,
+      4.04,
+      6.46
      ]
     },
     {
      "id": "2,0",
      "box": [
-      95.12,
-      2.06,
-      3.42,
-      5.47
+      94.77,
+      1.62,
+      4.04,
+      6.46
      ]
     },
     {
      "id": "0,1",
      "box": [
-      52.4,
-      36.5,
-      3.42,
-      5.47
+      51.61,
+      35.83,
+      4.04,
+      6.46
      ]
     },
     {
      "id": "1,1",
      "box": [
-      73.31,
-      36.5,
-      3.42,
-      5.47
+      72.54,
+      36.12,
+      4.04,
+      6.46
      ]
     },
     {
      "id": "2,1",
      "box": [
-      95.12,
-      36.5,
-      3.42,
-      5.47
+      93.85,
+      34.51,
+      4.04,
+      6.46
      ]
     },
     {
      "id": "0,2",
      "box": [
-      52.4,
-      71.71,
-      3.42,
-      5.47
+      51.79,
+      71.81,
+      4.04,
+      6.46
      ]
     },
     {
      "id": "1,2",
      "box": [
-      73.31,
-      71.71,
-      3.42,
-      5.47
+      72.54,
+      71.81,
+      4.04,
+      6.46
      ]
     },
     {
      "id": "2,2",
      "box": [
-      95.12,
-      71.71,
-      3.42,
-      5.47
+      94.58,
+      70.63,
+      4.04,
+      6.46
      ]
     }
    ]
