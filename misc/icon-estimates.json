@@ -2164,6 +2164,695 @@
    ]
   }
  ],
+ "mapLocations": [
+  {
+   "location": "Borlänge",
+   "reward": {
+    "type": "coin",
+    "amount": 2
+   },
+   "oneTime": [
+    {
+     "type": "coin",
+     "amount": 2
+    },
+    {
+     "type": "coin",
+     "amount": 2
+    },
+    {
+     "type": "taxonomy",
+     "amount": 1
+    },
+    {
+     "type": "taxonomy",
+     "amount": 1
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "location": "Jokkmokk",
+   "reward": {
+    "type": "points",
+    "amount": 2
+   },
+   "oneTime": [
+    {
+     "type": "points",
+     "amount": 3
+    },
+    {
+     "type": "points",
+     "amount": 2
+    },
+    {
+     "type": "lecture_two",
+     "amount": 1
+    },
+    {
+     "type": "lecture_two",
+     "amount": 1
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "location": "Umeå",
+   "reward": {
+    "type": "container",
+    "amount": 1
+   },
+   "oneTime": [
+    {
+     "type": "container",
+     "amount": 1
+    },
+    {
+     "type": "container",
+     "amount": 2
+    },
+    {
+     "type": "taxonomy",
+     "amount": 2
+    },
+    {
+     "type": "taxonomy",
+     "amount": 2
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "location": "Tärnaby",
+   "reward": {
+    "type": "lecture_purple",
+    "amount": 2
+   },
+   "oneTime": [
+    "knowledge_plant",
+    "knowledge_plant",
+    {
+     "type": "coin",
+     "amount": 2
+    },
+    {
+     "type": "coin",
+     "amount": 2
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "location": "Boden",
+   "reward": {
+    "type": "lecture_green",
+    "amount": 2
+   },
+   "oneTime": [
+    "knowledge_invertebrate",
+    "knowledge_invertebrate",
+    {
+     "type": "sketch_trigger",
+     "amount": 1
+    },
+    {
+     "type": "sketch_trigger",
+     "amount": 1
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "location": "Gällivare",
+   "reward": {
+    "type": "lecture_orange",
+    "amount": 2
+   },
+   "oneTime": [
+    "knowledge_vertebrate",
+    "knowledge_vertebrate",
+    {
+     "type": "grow",
+     "amount": 1
+    },
+    {
+     "type": "grow",
+     "amount": 1
+    }
+   ],
+   "confidence": "low"
+  },
+  {
+   "location": "Uppsala",
+   "reward": {
+    "type": "taxonomy",
+    "amount": 2
+   },
+   "oneTime": [
+    {
+     "type": "tool",
+     "amount": 1
+    },
+    {
+     "type": "tool",
+     "amount": 1
+    },
+    {
+     "type": "coin",
+     "amount": 1
+    },
+    {
+     "type": "coin",
+     "amount": 1
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "location": "Åre",
+   "reward": {
+    "type": "tool",
+    "amount": 1
+   },
+   "oneTime": [
+    {
+     "type": "sketch_trigger",
+     "amount": 1
+    },
+    {
+     "type": "sketch_trigger",
+     "amount": 1
+    },
+    {
+     "type": "lecture_any",
+     "amount": 1
+    },
+    {
+     "type": "lecture_any",
+     "amount": 1
+    }
+   ],
+   "confidence": "high"
+  }
+ ],
+ "sketchLocations": [
+  {
+   "space": 0,
+   "reward": {
+    "type": "points",
+    "amount": 1
+   },
+   "confidence": "high"
+  },
+  {
+   "space": 1,
+   "reward": {
+    "type": "taxonomy",
+    "amount": 1
+   },
+   "confidence": "high"
+  },
+  {
+   "space": 2,
+   "reward": {
+    "type": "lecture_any",
+    "amount": 1
+   },
+   "confidence": "high"
+  },
+  {
+   "space": 3,
+   "reward": {
+    "type": "coin",
+    "amount": 1
+   },
+   "confidence": "high"
+  }
+ ],
+ "mapPaths": [
+  {
+   "between": [
+    "Borlänge",
+    "Åre"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Borlänge",
+    "sketch3"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Borlänge",
+    "Lund"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Jokkmokk",
+    "Tärnaby"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Jokkmokk",
+    "Gällivare"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Jokkmokk",
+    "sketch1"
+   ],
+   "cost": 3,
+   "confidence": "low",
+   "source": "Delaunay neighbour, nearest edge to a cost icon"
+  },
+  {
+   "between": [
+    "Umeå",
+    "Boden"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Umeå",
+    "Uppsala"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Umeå",
+    "sketch2"
+   ],
+   "cost": 1,
+   "confidence": "low",
+   "source": "Delaunay neighbour, nearest edge to a cost icon"
+  },
+  {
+   "between": [
+    "Umeå",
+    "sketch3"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Tärnaby",
+    "Åre"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Tärnaby",
+    "sketch1"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Tärnaby",
+    "sketch2"
+   ],
+   "cost": 2,
+   "confidence": "low",
+   "source": "Delaunay neighbour, nearest edge to a cost icon"
+  },
+  {
+   "between": [
+    "Boden",
+    "Gällivare"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Boden",
+    "Uppsala"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Boden",
+    "sketch0"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Boden",
+    "sketch1"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Boden",
+    "sketch2"
+   ],
+   "cost": 1,
+   "confidence": "low",
+   "source": "Delaunay neighbour, nearest edge to a cost icon"
+  },
+  {
+   "between": [
+    "Gällivare",
+    "sketch0"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Gällivare",
+    "sketch1"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Uppsala",
+    "sketch3"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Uppsala",
+    "Lund"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Åre",
+    "sketch2"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "Åre",
+    "sketch3"
+   ],
+   "cost": 1,
+   "confidence": "low",
+   "source": "Delaunay neighbour, nearest edge to a cost icon"
+  },
+  {
+   "between": [
+    "sketch0",
+    "sketch1"
+   ],
+   "cost": 3,
+   "confidence": "low",
+   "source": "Delaunay neighbour, nearest edge to a cost icon"
+  },
+  {
+   "between": [
+    "sketch1",
+    "sketch2"
+   ],
+   "cost": 1,
+   "confidence": "low",
+   "source": "Delaunay neighbour, nearest edge to a cost icon"
+  },
+  {
+   "between": [
+    "sketch2",
+    "sketch3"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  },
+  {
+   "between": [
+    "sketch3",
+    "Lund"
+   ],
+   "cost": 0,
+   "confidence": "low",
+   "source": "Delaunay neighbour"
+  }
+ ],
+ "mapNodes": {
+  "Borlänge": [
+   29.22,
+   81.59
+  ],
+  "Jokkmokk": [
+   7.11,
+   57.38
+  ],
+  "Umeå": [
+   26.85,
+   27.27
+  ],
+  "Tärnaby": [
+   14.17,
+   73.65
+  ],
+  "Boden": [
+   19.83,
+   17.7
+  ],
+  "Gällivare": [
+   6.66,
+   17.7
+  ],
+  "Uppsala": [
+   34.43,
+   27.78
+  ],
+  "Åre": [
+   21.54,
+   81.65
+  ],
+  "sketch0": [
+   13.25,
+   18.13
+  ],
+  "sketch1": [
+   13.88,
+   41.82
+  ],
+  "sketch2": [
+   19.45,
+   50.75
+  ],
+  "sketch3": [
+   25.45,
+   52.13
+  ],
+  "Lund": [
+   35.85,
+   64.15
+  ]
+ },
+ "pathCostIcons": [
+  {
+   "at": [
+    13.28,
+    31.63
+   ],
+   "cost": 3
+  },
+  {
+   "at": [
+    18.66,
+    36.95
+   ],
+   "cost": 2
+  },
+  {
+   "at": [
+    24.88,
+    66.15
+   ],
+   "cost": 2
+  },
+  {
+   "at": [
+    19.17,
+    43.94
+   ],
+   "cost": 1
+  },
+  {
+   "at": [
+    17.0,
+    59.38
+   ],
+   "cost": 2
+  },
+  {
+   "at": [
+    22.7,
+    46.5
+   ],
+   "cost": 1
+  },
+  {
+   "at": [
+    22.73,
+    58.94
+   ],
+   "cost": 1
+  },
+  {
+   "at": [
+    16.1,
+    46.17
+   ],
+   "cost": 1
+  },
+  {
+   "at": [
+    10.85,
+    42.01
+   ],
+   "cost": 1
+  },
+  {
+   "at": [
+    10.86,
+    50.6
+   ],
+   "cost": 3
+  }
+ ],
+ "libraryGlobes": [
+  {
+   "globe": "0,0",
+   "reward": {
+    "type": "sketch_trigger",
+    "amount": 1
+   },
+   "confidence": "high",
+   "source": "raster \"Trigger an | unpublished sketch\" distance 1.0 margin 13.1"
+  },
+  {
+   "globe": "1,0",
+   "reward": {
+    "type": "taxonomy",
+    "amount": 2
+   },
+   "confidence": "high",
+   "source": "raster \"Taxonomy step(s)\" distance 7.9 margin 13.8"
+  },
+  {
+   "globe": "2,0",
+   "reward": {
+    "type": "letter_send",
+    "amount": 1
+   },
+   "confidence": "medium",
+   "source": "raster \"Send one of your | written letters\" distance 10.0 margin 12.7"
+  },
+  {
+   "globe": "0,1",
+   "reward": {
+    "type": "container",
+    "amount": 1
+   },
+   "confidence": "low",
+   "source": "raster \"Container\" distance 19.1 margin 5.8"
+  },
+  {
+   "globe": "1,1",
+   "reward": {
+    "type": "coin",
+    "amount": 2
+   },
+   "confidence": "high",
+   "source": "raster \"coin (same art as the turn order coin)\" distance 0.0 margin 99.0"
+  },
+  {
+   "globe": "2,1",
+   "reward": {
+    "type": "tool",
+    "amount": 1
+   },
+   "confidence": "high",
+   "source": "raster \"Tools\" distance 5.4 margin 8.6"
+  },
+  {
+   "globe": "0,2",
+   "reward": {
+    "type": "lecture_two",
+    "amount": 1
+   },
+   "confidence": "high",
+   "source": "raster \"Any two different tracks (2≠)\" distance 0.8 margin 99.0"
+  },
+  {
+   "globe": "1,2",
+   "reward": {
+    "type": "letter_send",
+    "amount": 1
+   },
+   "confidence": "high",
+   "source": "raster \"Send one of your | written letters\" distance 0.5 margin 20.9"
+  },
+  {
+   "globe": "2,2",
+   "reward": {
+    "type": "buy_sample",
+    "amount": 1
+   },
+   "confidence": "high",
+   "source": "raster \"any visited location's | sample tile\" distance 1.0 margin 32.4"
+  }
+ ],
  "setupCards": [
   {
    "card": 1,

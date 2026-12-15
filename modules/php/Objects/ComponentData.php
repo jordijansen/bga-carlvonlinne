@@ -1041,6 +1041,303 @@ class ComponentData
         ];
     }
 
+    /** Map location name => {reward: investigate reward, oneTime: 4 one-time rewards (0 = top)}. [VERIFY] estimates (misc/previews/icons-map.jpg). */
+    public static function mapLocations(): array
+    {
+        return [
+            'Borlänge' => [
+                'reward' => [
+                    'type' => 'coin',
+                    'amount' => 2,
+                ],
+                'oneTime' => [[
+                        'type' => 'coin',
+                        'amount' => 2,
+                    ], [
+                        'type' => 'coin',
+                        'amount' => 2,
+                    ], [
+                        'type' => 'taxonomy',
+                        'amount' => 1,
+                    ], [
+                        'type' => 'taxonomy',
+                        'amount' => 1,
+                    ]],
+            ],
+            'Jokkmokk' => [
+                'reward' => [
+                    'type' => 'points',
+                    'amount' => 2,
+                ],
+                'oneTime' => [[
+                        'type' => 'points',
+                        'amount' => 3,
+                    ], [
+                        'type' => 'points',
+                        'amount' => 2,
+                    ], [
+                        'type' => 'lecture_two',
+                        'amount' => 1,
+                    ], [
+                        'type' => 'lecture_two',
+                        'amount' => 1,
+                    ]],
+            ],
+            'Umeå' => [
+                'reward' => [
+                    'type' => 'container',
+                    'amount' => 1,
+                ],
+                'oneTime' => [[
+                        'type' => 'container',
+                        'amount' => 1,
+                    ], [
+                        'type' => 'container',
+                        'amount' => 2,
+                    ], [
+                        'type' => 'taxonomy',
+                        'amount' => 2,
+                    ], [
+                        'type' => 'taxonomy',
+                        'amount' => 2,
+                    ]],
+            ],
+            'Tärnaby' => [
+                'reward' => [
+                    'type' => 'lecture_purple',
+                    'amount' => 2,
+                ],
+                'oneTime' => ['knowledge_plant', 'knowledge_plant', [
+                        'type' => 'coin',
+                        'amount' => 2,
+                    ], [
+                        'type' => 'coin',
+                        'amount' => 2,
+                    ]],
+            ],
+            'Boden' => [
+                'reward' => [
+                    'type' => 'lecture_green',
+                    'amount' => 2,
+                ],
+                'oneTime' => ['knowledge_invertebrate', 'knowledge_invertebrate', [
+                        'type' => 'sketch_trigger',
+                        'amount' => 1,
+                    ], [
+                        'type' => 'sketch_trigger',
+                        'amount' => 1,
+                    ]],
+            ],
+            'Gällivare' => [
+                'reward' => [
+                    'type' => 'lecture_orange',
+                    'amount' => 2,
+                ],
+                'oneTime' => ['knowledge_vertebrate', 'knowledge_vertebrate', [
+                        'type' => 'grow',
+                        'amount' => 1,
+                    ], [
+                        'type' => 'grow',
+                        'amount' => 1,
+                    ]],
+            ],
+            'Uppsala' => [
+                'reward' => [
+                    'type' => 'taxonomy',
+                    'amount' => 2,
+                ],
+                'oneTime' => [[
+                        'type' => 'tool',
+                        'amount' => 1,
+                    ], [
+                        'type' => 'tool',
+                        'amount' => 1,
+                    ], [
+                        'type' => 'coin',
+                        'amount' => 1,
+                    ], [
+                        'type' => 'coin',
+                        'amount' => 1,
+                    ]],
+            ],
+            'Åre' => [
+                'reward' => [
+                    'type' => 'tool',
+                    'amount' => 1,
+                ],
+                'oneTime' => [[
+                        'type' => 'sketch_trigger',
+                        'amount' => 1,
+                    ], [
+                        'type' => 'sketch_trigger',
+                        'amount' => 1,
+                    ], [
+                        'type' => 'lecture_any',
+                        'amount' => 1,
+                    ], [
+                        'type' => 'lecture_any',
+                        'amount' => 1,
+                    ]],
+            ],
+        ];
+    }
+
+    /** Sketch space (0-3) => location reward (gained with the sketch). [VERIFY] estimates. */
+    public static function sketchLocations(): array
+    {
+        return [
+            '0' => [
+                'type' => 'points',
+                'amount' => 1,
+            ],
+            '1' => [
+                'type' => 'taxonomy',
+                'amount' => 1,
+            ],
+            '2' => [
+                'type' => 'lecture_any',
+                'amount' => 1,
+            ],
+            '3' => [
+                'type' => 'coin',
+                'amount' => 1,
+            ],
+        ];
+    }
+
+    /** Map paths [{between: [node, node], cost: coins}]; nodes: location names, sketch<n>, Lund. [VERIFY] estimates (low confidence). */
+    public static function mapPaths(): array
+    {
+        return [[
+                'between' => ['Borlänge', 'Åre'],
+                'cost' => 0,
+            ], [
+                'between' => ['Borlänge', 'sketch3'],
+                'cost' => 0,
+            ], [
+                'between' => ['Borlänge', 'Lund'],
+                'cost' => 0,
+            ], [
+                'between' => ['Jokkmokk', 'Tärnaby'],
+                'cost' => 0,
+            ], [
+                'between' => ['Jokkmokk', 'Gällivare'],
+                'cost' => 0,
+            ], [
+                'between' => ['Jokkmokk', 'sketch1'],
+                'cost' => 3,
+            ], [
+                'between' => ['Umeå', 'Boden'],
+                'cost' => 0,
+            ], [
+                'between' => ['Umeå', 'Uppsala'],
+                'cost' => 0,
+            ], [
+                'between' => ['Umeå', 'sketch2'],
+                'cost' => 1,
+            ], [
+                'between' => ['Umeå', 'sketch3'],
+                'cost' => 0,
+            ], [
+                'between' => ['Tärnaby', 'Åre'],
+                'cost' => 0,
+            ], [
+                'between' => ['Tärnaby', 'sketch1'],
+                'cost' => 0,
+            ], [
+                'between' => ['Tärnaby', 'sketch2'],
+                'cost' => 2,
+            ], [
+                'between' => ['Boden', 'Gällivare'],
+                'cost' => 0,
+            ], [
+                'between' => ['Boden', 'Uppsala'],
+                'cost' => 0,
+            ], [
+                'between' => ['Boden', 'sketch0'],
+                'cost' => 0,
+            ], [
+                'between' => ['Boden', 'sketch1'],
+                'cost' => 0,
+            ], [
+                'between' => ['Boden', 'sketch2'],
+                'cost' => 1,
+            ], [
+                'between' => ['Gällivare', 'sketch0'],
+                'cost' => 0,
+            ], [
+                'between' => ['Gällivare', 'sketch1'],
+                'cost' => 0,
+            ], [
+                'between' => ['Uppsala', 'sketch3'],
+                'cost' => 0,
+            ], [
+                'between' => ['Uppsala', 'Lund'],
+                'cost' => 0,
+            ], [
+                'between' => ['Åre', 'sketch2'],
+                'cost' => 0,
+            ], [
+                'between' => ['Åre', 'sketch3'],
+                'cost' => 1,
+            ], [
+                'between' => ['sketch0', 'sketch1'],
+                'cost' => 3,
+            ], [
+                'between' => ['sketch1', 'sketch2'],
+                'cost' => 1,
+            ], [
+                'between' => ['sketch2', 'sketch3'],
+                'cost' => 0,
+            ], [
+                'between' => ['sketch3', 'Lund'],
+                'cost' => 0,
+            ]];
+    }
+
+    /** Library globe "x,y" (researcher position) => reward. [VERIFY] estimates. */
+    public static function libraryGlobes(): array
+    {
+        return [
+            '0,0' => [
+                'type' => 'sketch_trigger',
+                'amount' => 1,
+            ],
+            '1,0' => [
+                'type' => 'taxonomy',
+                'amount' => 2,
+            ],
+            '2,0' => [
+                'type' => 'letter_send',
+                'amount' => 1,
+            ],
+            '0,1' => [
+                'type' => 'container',
+                'amount' => 1,
+            ],
+            '1,1' => [
+                'type' => 'coin',
+                'amount' => 2,
+            ],
+            '2,1' => [
+                'type' => 'tool',
+                'amount' => 1,
+            ],
+            '0,2' => [
+                'type' => 'lecture_two',
+                'amount' => 1,
+            ],
+            '1,2' => [
+                'type' => 'letter_send',
+                'amount' => 1,
+            ],
+            '2,2' => [
+                'type' => 'buy_sample',
+                'amount' => 1,
+            ],
+        ];
+    }
+
     /** track => {spaces: last space index (0 = start), bonuses: {space: reward}, multipliers: {space: multiplier from that space on}}. Verified (misc/component-data-manual.json). */
     public static function universityTracks(): array
     {

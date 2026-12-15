@@ -183,6 +183,113 @@ def sketches(raster):
     return out
 
 
+def board_map(raster):
+    """Map data (board % coordinates, as misc/slots.json): per sample location the reward beside its name and its 4
+    one-time rewards (slots mapOneTimeRewards), per sketch space its location reward, and the path graph.
+    Paths are raster art without a vector trace: the graph is a geometric estimate (Delaunay neighbours, long edges
+    dropped); each path cost icon is assigned to the edge passing closest to it. Low confidence: check the preview."""
+    import numpy as np
+    from scipy.spatial import Delaunay
+    doc = pymupdf.open(A / 'Linne - Board V34.pdf')
+    page = doc[0]
+    t = page.trimbox
+    sp = spans(page)
+    slots = json.loads((ROOT / 'misc/slots.json').read_text())['cvl-board']
+    pct = lambda r: (((r.x0 + r.x1) / 2 - t.x0) / t.width * 100, ((r.y0 + r.y1) / 2 - t.y0) / t.height * 100)
+    centre = lambda b: (b[0] + b[2] / 2, b[1] + b[3] / 2)
+    names = {s['text'].strip(): pct(pymupdf.Rect(s['bbox'])) for s in sp if s['text'].strip() in LOCATIONS}
+
+    one_time = {loc: [None] * 4 for loc in LOCATIONS}
+    location_reward, sketch_reward, path_icons = {}, {}, []
+    sketch_spaces = [centre(s['box']) for s in slots['mapSketchSpaces']['slots']]
+    for im in page.get_image_info(xrefs=True):
+        r = pymupdf.Rect(im['bbox'])
+        x, y = pct(r)
+        if x > 38.1 or not im['xref'] or r.width > 60:
+            continue
+        est = icon_reward(raster, doc, page, im, sp, t)
+        rtype = est['reward'] if isinstance(est['reward'], str) else (est['reward'] or {}).get('type')
+        if rtype == 'sketch' and y < 14:
+            continue  # the 3 sketch deck spaces
+        if rtype == 'pay_coin':
+            path_icons.append({'at': [round(x, 2), round(y, 2)], 'cost': (est['reward'] or {}).get('amount', 1), 'estimate': est})
+            continue
+        slot = next((s for s in slots['mapOneTimeRewards']['slots']
+                     if s['box'][0] - 0.5 <= x <= s['box'][0] + s['box'][2] + 0.5 and s['box'][1] - 0.5 <= y <= s['box'][1] + s['box'][3] + 0.5), None)
+        if slot:
+            one_time[slot['location']][slot['space']] = {**est}
+            continue
+        loc, dist = min(((n, ((x - nx) ** 2 + (y - ny) ** 2) ** 0.5) for n, (nx, ny) in names.items()), key=lambda d: d[1])
+        sk, sdist = min(((i, ((x - sx) ** 2 + (y - sy) ** 2) ** 0.5) for i, (sx, sy) in enumerate(sketch_spaces)), key=lambda d: d[1])
+        if sdist < dist:
+            sketch_reward[sk] = {**est, 'distance': round(sdist, 1)}
+        else:
+            location_reward[loc] = {**est, 'distance': round(dist, 1)}
+
+    # path graph: nodes = sample locations (tile centre), sketch spaces, Lund
+    nodes = {s['name']: centre(s['box']) for s in slots['mapSamples']['slots']}
+    nodes.update({f'sketch{i}': c for i, c in enumerate(sketch_spaces)})
+    nodes['Lund'] = centre(slots['lund']['slots'][0]['box'])
+    keys = list(nodes)
+    # aspect: board % in x and y differ in scale (the board is ~3.4x wider than tall)
+    aspect = t.width / t.height
+    pts = np.array([[nodes[k][0] * aspect, nodes[k][1]] for k in keys])
+    edges = set()
+    for simplex in Delaunay(pts).simplices:
+        for a, b in ((0, 1), (1, 2), (0, 2)):
+            edges.add(tuple(sorted((int(simplex[a]), int(simplex[b])))))
+    lengths = {e: float(np.linalg.norm(pts[e[0]] - pts[e[1]])) for e in edges}
+    limit = 2.0 * float(np.median(list(lengths.values())))
+    edges = [e for e in edges if lengths[e] <= limit]
+
+    def seg_dist(p, a, b):
+        ab, ap = b - a, p - a
+        u = max(0.0, min(1.0, float(ap @ ab) / float(ab @ ab)))
+        return float(np.linalg.norm(ap - u * ab))
+    cost = {}
+    for icon in path_icons:
+        p = np.array([icon['at'][0] * aspect, icon['at'][1]])
+        e = min(edges, key=lambda e: seg_dist(p, pts[e[0]], pts[e[1]]))
+        cost[e] = icon['cost']
+    paths = [{'between': [keys[a], keys[b]], 'cost': cost.get((a, b), 0), 'confidence': 'low',
+              'source': 'Delaunay neighbour' + (', nearest edge to a cost icon' if (a, b) in cost else '')}
+             for a, b in sorted(edges)]
+    return {
+        'mapLocations': [{'location': loc, 'reward': (location_reward.get(loc) or {}).get('reward'),
+                          'oneTime': [(o or {}).get('reward') for o in one_time[loc]],
+                          'confidence': min([(location_reward.get(loc) or {'confidence': 'low'})['confidence']] +
+                                            [(o or {'confidence': 'low'})['confidence'] for o in one_time[loc]], key=['low', 'medium', 'high'].index)}
+                         for loc in LOCATIONS],
+        'sketchLocations': [{'space': i, 'reward': (sketch_reward.get(i) or {}).get('reward'),
+                             'confidence': (sketch_reward.get(i) or {'confidence': 'low'})['confidence']} for i in range(len(sketch_spaces))],
+        'mapPaths': paths,
+        'mapNodes': {k: [round(v[0], 2), round(v[1], 2)] for k, v in nodes.items()},
+        'pathCostIcons': [{'at': i['at'], 'cost': i['cost']} for i in path_icons],
+    }
+
+
+def library_globes(raster):
+    """Reward per researcher globe "x,y" (misc/slots.json researcherNodes), player board V23 A page 1."""
+    doc = pymupdf.open(A / 'Linne - Player board V23 - A.pdf')
+    page = doc[0]
+    t = page.trimbox
+    sp = spans(page)
+    nodes = json.loads((ROOT / 'misc/slots.json').read_text())['cvl-player-board']['researcherNodes']['slots']
+    found = {}
+    for im in page.get_image_info(xrefs=True):
+        r = pymupdf.Rect(im['bbox'])
+        x = ((r.x0 + r.x1) / 2 - t.x0) / t.width * 100
+        y = ((r.y0 + r.y1) / 2 - t.y0) / t.height * 100
+        if x < 50 or y > 78 or not im['xref'] or r.width > 60:
+            continue  # the notebook below the library is not a globe
+        node = min(nodes, key=lambda n: (n['box'][0] + n['box'][2] / 2 - x) ** 2 + (n['box'][1] + n['box'][3] / 2 - y) ** 2)
+        if node['id'] not in found:  # a composite icon: the first part names the reward
+            found[node['id']] = icon_reward(raster, doc, page, im, sp, t)
+    return [{'globe': n['id'], 'reward': (found.get(n['id']) or {}).get('reward'),
+             'confidence': (found.get(n['id']) or {'confidence': 'low'})['confidence'],
+             'source': (found.get(n['id']) or {}).get('source', 'no icon')} for n in nodes]
+
+
 def setup_cards():
     """Front = 2-player side (printed 2), back = 3-player side (printed 3), one PDF page per card."""
     out = []
@@ -263,8 +370,42 @@ def preview_tiles(data):
         sheet.save(out / f'icons-{name}.jpg', quality=85)
 
 
+def preview_map(data):
+    """misc/previews/icons-map.jpg: the map with the estimated paths (lines, cost on the line), location rewards,
+    one-time rewards and sketch location rewards written on it. Paths are the least certain part: check them."""
+    from PIL import ImageDraw, ImageFont
+    font = ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc', 15)
+    doc = pymupdf.open(A / 'Linne - Board V34.pdf')
+    page = doc[0]
+    t = page.trimbox
+    clip = pymupdf.Rect(t.x0, t.y0, t.x0 + t.width * 0.381, t.y1)
+    scale = 2.0
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), clip=clip)
+    img = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
+    d = ImageDraw.Draw(img)
+    to_px = lambda p: ((t.x0 + t.width * p[0] / 100 - clip.x0) * scale, (t.y0 + t.height * p[1] / 100 - clip.y0) * scale)
+    nodes = data['mapNodes']
+    for path in data['mapPaths']:
+        a, b = to_px(nodes[path['between'][0]]), to_px(nodes[path['between'][1]])
+        d.line([a, b], fill='red', width=4)
+        if path['cost']:
+            d.text(((a[0] + b[0]) / 2 + 6, (a[1] + b[1]) / 2), f"cost {path['cost']}", fill='red', font=font)
+    for name, p in nodes.items():
+        x, y = to_px(p)
+        d.ellipse([x - 8, y - 8, x + 8, y + 8], fill='red')
+        d.text((x + 10, y - 20), name, fill='blue', font=font)
+    for loc in data['mapLocations']:
+        x, y = to_px(nodes[loc['location']])
+        d.text((x + 10, y), f"reward {label(loc['reward'])}\n1x: " + ', '.join(label(o) for o in loc['oneTime']), fill='blue', font=font)
+    for sk in data['sketchLocations']:
+        x, y = to_px(nodes[f"sketch{sk['space']}"])
+        d.text((x + 10, y), f"reward {label(sk['reward'])}", fill='blue', font=font)
+    img.save(ROOT / 'misc/previews/icons-map.jpg', quality=85)
+
+
 def preview(data):
     preview_tiles(data)
+    preview_map(data)
     """misc/previews/icons-turn-order.jpg and icons-setup-cards.jpg: the art with the estimated values written on it."""
     from PIL import ImageDraw, ImageFont
     font = ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc', 14)
@@ -338,6 +479,8 @@ def main():
         'universityTracks': university_tracks(raster),
         **samples(raster),
         'sketches': sketches(raster),
+        **board_map(raster),
+        'libraryGlobes': library_globes(raster),
         'setupCards': setup_cards(),
         'startingPlacement': {
             'spaces': ['0,0', '0,1'], 'confidence': 'low',
