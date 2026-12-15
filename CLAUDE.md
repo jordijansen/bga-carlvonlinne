@@ -233,6 +233,19 @@ Read-only reviewers that return findings; the main conversation fixes them (or a
 
 Run `bga-code-reviewer` at the end of every feature (step 6 below). Record the user's answers to "unclear" rules as rulings in `misc/SpecialRulings.md`.
 
+**Without a subagent tool** (an agent session that can't start Claude Code subagents): run the reviewers headless with the `claude` CLI (`~/.local/bin/claude`, verified with 2.1.121), read-only, from the project root. Each takes about 5-10 minutes; run them in the background, in parallel, and read the report file when done:
+
+```bash
+claude -p --agent bga-code-reviewer --permission-mode default \
+  --allowedTools "Read" "Grep" "Glob" "Bash(git *)" "Bash(npm run check*)" "Bash(sh tests/run.sh*)" "Bash(npx tsc *)" \
+  --disallowedTools "Edit" "Write" "Review the commits <from>..HEAD, excluding generated files." > /tmp/cvl-code-review.md 2>&1
+claude -p --agent bga-rules-reviewer --permission-mode default \
+  --allowedTools "Read" "Grep" "Glob" "Bash(git *)" \
+  --disallowedTools "Edit" "Write" "Review plan step <Pn> (see CLAUDE.md)." > /tmp/cvl-rules-review.md 2>&1
+```
+
+The report is the command's output (agent definitions in `.claude/agents/`); the main session fixes the findings. Self-reviewing against the checklists is only a fallback when the CLI isn't available: say so in the summary.
+
 ## Adding a new game mechanic (typical flow)
 
 1. Add a Command in `Commands/Game/` with `do`/`undo` and a notification (store the old state in the constructor and notify in both directions, so undo updates the client too). Skill `bga-add-command`.
