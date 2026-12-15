@@ -1127,7 +1127,8 @@ class PlayerPerformAction extends UndoGameState {
                 label = option.type.split('+').map(t => iconHtml(t)).join(' ');
             }
             else if (option.type.startsWith('location:') || option.type.startsWith('buy:')) {
-                const location = option.type.substring(option.type.indexOf(':') + 1);
+                // option.type carries the location's input key; option.name is its printed name
+                const location = option.name;
                 label = option.icon ? `${location} ${iconHtml(option.icon)}` : location;
                 onTable[Table.nodeId(location)] = option.type;
             }
@@ -1178,11 +1179,12 @@ class PlayerPerformAction extends UndoGameState {
     }
     /** Explore: click an adjacent map node to move there (paying the path cost), or stay. */
     initExplore(args) {
+        // the input is the node's ASCII key (MapRules::inputKey): BGA rejects non-ASCII letters in action input
         const ids = {};
-        for (const [node, cost] of Object.entries(args.moves)) {
-            ids[Table.nodeId(node)] = node;
+        for (const { node, key, cost } of args.moves) {
+            ids[Table.nodeId(node)] = key;
             const name = node.startsWith('sketch') ? _('Sketch location') : node;
-            this.addActionButton(cost ? `${name} (${cost} ${iconHtml('coin')})` : name, () => this.perform({ node }), { id: `cvl-move-${Table.nodeId(node)}` });
+            this.addActionButton(cost ? `${name} (${cost} ${iconHtml('coin')})` : name, () => this.perform({ node: key }), { id: `cvl-move-${Table.nodeId(node)}` });
         }
         this.addActionButton(_('Stay'), () => this.perform({ node: '' }), { id: 'cvl-move-stay', color: 'secondary' });
         this.select(Object.keys(ids), (id) => this.perform({ node: ids[id] }), [Table.nodeId(args.explorer)]);

@@ -261,8 +261,8 @@ export async function takeOneStep(game: Frame) {
             return performInput(game, {tileIds: action.actionArgs.tileIds.slice(0, action.actionArgs.count)});
         case 'PlaceSampleAction':
             return performInput(game, {space: action.actionArgs.spaces[0].replace(',', '_'), rotation: 0}); // no comma: LibraryRules::fromInput
-        case 'ExploreAction': // the first affordable move, else stay
-            return performInput(game, {node: Object.keys(action.actionArgs.moves)[0] ?? ''});
+        case 'ExploreAction': // the first affordable move (its ASCII input key), else stay
+            return performInput(game, {node: action.actionArgs.moves[0]?.key ?? ''});
         case 'OneTimeRewardAction':
             return performInput(game, {space: action.actionArgs.spaces[0].space});
         case 'InvestigateAction':

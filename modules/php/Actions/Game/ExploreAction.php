@@ -18,7 +18,7 @@ use stdClass;
 /**
  * One explore (p.10): an optional move to an adjacent location (pay the path's cost first), then on the first stop at
  * a sample location the one-time reward (OneTimeRewardAction), then one investigation (InvestigateAction).
- * Input: node (an adjacent node from actionArgs.moves) or "" to stay.
+ * Input: node (the input key of an adjacent node, MapRules::inputKey; actionArgs.moves) or "" to stay.
  */
 class ExploreAction extends Action
 {
@@ -40,13 +40,17 @@ class ExploreAction extends Action
 
     public function getActionArgs()
     {
-        return ['explorer' => $this->explorer(), 'moves' => $this->moves()];
+        $moves = [];
+        foreach ($this->moves() as $node => $cost) {
+            $moves[] = ['node' => $node, 'key' => MapRules::inputKey($node), 'cost' => $cost];
+        }
+        return ['explorer' => $this->explorer(), 'moves' => $moves];
     }
 
     public function do(?object $input)
     {
         $game = Game::$instance;
-        $node = (string)($input->node ?? '');
+        $node = MapRules::fromInputKey((string)($input->node ?? ''));
         $moves = $this->moves();
         if ($node !== '' && !array_key_exists($node, $moves)) {
             throw new VisibleSystemException('Invalid move');
@@ -88,7 +92,7 @@ class ExploreAction extends Action
 
     public function zombie()
     {
-        $options = ['', ...array_keys($this->moves())];
+        $options = ['', ...array_map(fn($n) => MapRules::inputKey((string)$n), array_keys($this->moves()))];
         $input = new stdClass();
         $input->node = $options[bga_rand(0, count($options) - 1)];
         $this->do($input);

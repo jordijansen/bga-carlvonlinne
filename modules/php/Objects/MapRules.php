@@ -34,6 +34,22 @@ class MapRules
         return array_filter(self::neighbours($node, $paths), fn($cost) => $cost <= $coins);
     }
 
+    /**
+     * ASCII key of a map node for client input: BGA rejects action input with characters outside a safe set (a comma,
+     * and the non-ASCII letters of "Borlänge" / "Umeå" / ...). Sample locations are "loc<index>" (MAP_LOCATIONS),
+     * sketch locations and Lund keep their name.
+     */
+    public static function inputKey(string $node): string
+    {
+        $index = array_search($node, Constants::MAP_LOCATIONS, true);
+        return $index === false ? $node : "loc$index";
+    }
+
+    public static function fromInputKey(string $key): string
+    {
+        return preg_match('/^loc(\d+)$/', $key, $m) ? (Constants::MAP_LOCATIONS[(int)$m[1]] ?? $key) : $key;
+    }
+
     public static function isSampleLocation(string $node): bool
     {
         return in_array($node, Constants::MAP_LOCATIONS, true);

@@ -36,3 +36,6 @@ check('every sketch location reachable from Lund', count(array_intersect(['sketc
 // rules review (P3)
 check('p.10 example: the first move from Lund needs no coins', count(MapRules::affordableMoves('Lund', ComponentData::mapPaths(), 0)) > 0, true);
 check('two-digit sketch index', MapRules::sketchSpace('sketch12'), 12);
+check('input key: ASCII for a non-ASCII name', MapRules::inputKey('Borlänge'), 'loc0');
+check('input key round trip', MapRules::fromInputKey(MapRules::inputKey('Umeå')), 'Umeå');
+check('input key: sketch / Lund unchanged', [MapRules::inputKey('sketch2'), MapRules::fromInputKey('Lund')], ['sketch2', 'Lund']);

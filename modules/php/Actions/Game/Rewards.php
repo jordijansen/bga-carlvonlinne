@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bga\Games\carlvonlinne\Actions\Game;
 
 use Bga\Games\carlvonlinne\Constants;
+use Bga\Games\carlvonlinne\Objects\MapRules;
 
 /**
  * The reward vocabulary: every reward icon is {type, amount} with one of these types. GainRewardAction resolves them;
@@ -89,7 +90,7 @@ class Rewards
     {
         // choice options of location rewards / bought samples / researched corners carry their target after a colon
         if (str_starts_with($type, 'location:') || str_starts_with($type, 'buy:')) {
-            return substr($type, strpos($type, ':') + 1); // location names are language independent
+            return MapRules::fromInputKey(substr($type, strpos($type, ':') + 1)); // location names are language independent
         }
         if (str_starts_with($type, 'corner:')) {
             return clienttranslate('sample corner');

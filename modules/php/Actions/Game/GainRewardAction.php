@@ -36,8 +36,8 @@ class GainRewardAction extends Action
      * The options of a reward with a choice (one unit at a time), null = no choice. Static options from
      * Rewards::choices; P3 rewards depend on the player's state:
      *  - lecture_two: a pair of different tracks ("lecture_green+lecture_orange")
-     *  - location_reward: "location:<name>" for each visited sample location
-     *  - buy_sample: "buy:<name>" for each visited location with a sample the player can pay and place
+     *  - location_reward: "location:<key>" for each visited sample location (key: MapRules::inputKey)
+     *  - buy_sample: "buy:<key>" for each visited location with a sample the player can pay and place
      *  - research_corner: "corner:<tileId>:<printed corner>" for each uncovered corner in the library
      * An empty list means nothing can be gained (the reward resolves without effect).
      */
@@ -55,10 +55,12 @@ class GainRewardAction extends Action
                 if (!MapRules::isSampleLocation((string)$location) || !MapRules::hasVisited((array)$taken, $this->playerId)) {
                     continue;
                 }
+                // input keys (MapRules::inputKey): location names have non-ASCII letters BGA rejects in action input
+                $key = MapRules::inputKey((string)$location);
                 if ($type === 'location_reward') {
-                    $result[] = "location:$location";
+                    $result[] = "location:$key";
                 } elseif ($this->buyableSample((string)$location) !== null) {
-                    $result[] = "buy:$location";
+                    $result[] = "buy:$key";
                 }
             }
             return $result;
@@ -112,7 +114,7 @@ class GainRewardAction extends Action
             return $value === null ? null : Rewards::normalise($value)['type'];
         }
         if (str_starts_with($option, 'location:')) {
-            $reward = ComponentData::mapLocations()[substr($option, 9)]['reward'] ?? null;
+            $reward = ComponentData::mapLocations()[MapRules::fromInputKey(substr($option, 9))]['reward'] ?? null;
             return $reward === null ? null : Rewards::normalise($reward)['type'];
         }
         return null;
@@ -155,12 +157,12 @@ class GainRewardAction extends Action
                 $follow[] = new GainRewardAction($this->playerId, ['type' => $part, 'amount' => $amount]);
             }
         } elseif (str_starts_with($type, 'location:')) {
-            $reward = ComponentData::mapLocations()[substr($type, 9)]['reward'] ?? null;
+            $reward = ComponentData::mapLocations()[MapRules::fromInputKey(substr($type, 9))]['reward'] ?? null;
             if ($reward !== null) {
                 $follow[] = new GainRewardAction($this->playerId, Rewards::normalise($reward));
             }
         } elseif (str_starts_with($type, 'buy:')) {
-            $sample = $this->buyableSample(substr($type, 4));
+            $sample = $this->buyableSample(MapRules::fromInputKey(substr($type, 4)));
             if ($sample !== null) {
                 Explore::takeSample($this->playerId, $sample, true);
             }
