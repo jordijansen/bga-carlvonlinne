@@ -904,8 +904,8 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
 
 .cvl-sprite[data-sheet=cvl-icons] {
   background-image: url("img/cvl-icons.webp");
-  background-size: 600% 300%;
-  aspect-ratio: 126/135;
+  background-size: 600% 700%;
+  aspect-ratio: 135/135;
 }
 .cvl-sprite[data-sheet=cvl-icons][data-index="0"] {
   background-position: 0% 0%;
@@ -926,40 +926,100 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   background-position: 100% 0%;
 }
 .cvl-sprite[data-sheet=cvl-icons][data-index="6"] {
-  background-position: 0% 50%;
+  background-position: 0% 16.6667%;
 }
 .cvl-sprite[data-sheet=cvl-icons][data-index="7"] {
-  background-position: 20% 50%;
+  background-position: 20% 16.6667%;
 }
 .cvl-sprite[data-sheet=cvl-icons][data-index="8"] {
-  background-position: 40% 50%;
+  background-position: 40% 16.6667%;
 }
 .cvl-sprite[data-sheet=cvl-icons][data-index="9"] {
-  background-position: 60% 50%;
+  background-position: 60% 16.6667%;
 }
 .cvl-sprite[data-sheet=cvl-icons][data-index="10"] {
-  background-position: 80% 50%;
+  background-position: 80% 16.6667%;
 }
 .cvl-sprite[data-sheet=cvl-icons][data-index="11"] {
-  background-position: 100% 50%;
+  background-position: 100% 16.6667%;
 }
 .cvl-sprite[data-sheet=cvl-icons][data-index="12"] {
-  background-position: 0% 100%;
+  background-position: 0% 33.3333%;
 }
 .cvl-sprite[data-sheet=cvl-icons][data-index="13"] {
-  background-position: 20% 100%;
+  background-position: 20% 33.3333%;
 }
 .cvl-sprite[data-sheet=cvl-icons][data-index="14"] {
-  background-position: 40% 100%;
+  background-position: 40% 33.3333%;
 }
 .cvl-sprite[data-sheet=cvl-icons][data-index="15"] {
-  background-position: 60% 100%;
+  background-position: 60% 33.3333%;
 }
 .cvl-sprite[data-sheet=cvl-icons][data-index="16"] {
-  background-position: 80% 100%;
+  background-position: 80% 33.3333%;
 }
 .cvl-sprite[data-sheet=cvl-icons][data-index="17"] {
-  background-position: 100% 100%;
+  background-position: 100% 33.3333%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="18"] {
+  background-position: 0% 50%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="19"] {
+  background-position: 20% 50%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="20"] {
+  background-position: 40% 50%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="21"] {
+  background-position: 60% 50%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="22"] {
+  background-position: 80% 50%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="23"] {
+  background-position: 100% 50%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="24"] {
+  background-position: 0% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="25"] {
+  background-position: 20% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="26"] {
+  background-position: 40% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="27"] {
+  background-position: 60% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="28"] {
+  background-position: 80% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="29"] {
+  background-position: 100% 66.6667%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="30"] {
+  background-position: 0% 83.3333%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="31"] {
+  background-position: 20% 83.3333%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="32"] {
+  background-position: 40% 83.3333%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="33"] {
+  background-position: 60% 83.3333%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="34"] {
+  background-position: 80% 83.3333%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="35"] {
+  background-position: 100% 83.3333%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="36"] {
+  background-position: 0% 100%;
+}
+.cvl-sprite[data-sheet=cvl-icons][data-index="37"] {
+  background-position: 20% 100%;
 }
 
 .cvl-sprite[data-sheet=cvl-letters] {

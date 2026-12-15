@@ -439,6 +439,13 @@ ICONS = [
     ('lecture_green', 937), ('lecture_orange', 958), ('lecture_purple', 971), ('lecture_any', 963),
     ('knowledge_any', 950), ('turn_order', 974),
     ('explore', 960), ('research', 1007), ('correspond', 965), ('grow', 1008), ('sail', 964), ('wild', 949),
+    # one icon per knowledge type and per realm ("any knowledge of that realm")
+    ('knowledge_anatomy', 1015), ('knowledge_behavior', 940), ('knowledge_environment', 943), ('knowledge_vertebrate', 944),
+    ('knowledge_structure', 1016), ('knowledge_growth', 941), ('knowledge_soil', 945), ('knowledge_plant', 946),
+    ('knowledge_morphology', 939), ('knowledge_development', 942), ('knowledge_nutrition', 947), ('knowledge_invertebrate', 948),
+    # P3 / P4 reward types
+    ('lecture_two', 980), ('location_reward', 983), ('buy_sample', 992), ('research_corner', 985),
+    ('sketch_trigger', 952), ('letter_draw', 988), ('letter_send', 994), ('lens_token', 990),
 ]
 
 
