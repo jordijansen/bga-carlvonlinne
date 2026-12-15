@@ -360,7 +360,9 @@ export class Table {
         for (const node of this.mapNodes()) {
             const slot = this.explorerSlot(node);
             if (slot) {
-                this.onBoard(slot, slot.box, null, 'cvl-slot-node').id = Table.nodeId(node);
+                // sample locations and Lund are round rings; sketch locations are square sketch spaces
+                const shape = node.startsWith('sketch') ? 'cvl-slot-node-sketch' : 'cvl-slot-node-ring';
+                this.onBoard(slot, slot.box, null, `cvl-slot-node ${shape}`).id = Table.nodeId(node);
             }
         }
 
@@ -495,15 +497,15 @@ export class Table {
         if (location === 'Lund') {
             return this.slots('cvl-board', 'lund')?.[0] ?? null;
         }
-        // the location's printed circle (slot group mapLocationRings, detected on the map art); without it the sample
-        // tile / sketch space as a fallback
-        const ring = this.slots('cvl-board', 'mapLocationRings')?.find(s => s.id === location.replace('sketch-', 'sketch'));
-        if (ring) {
-            return ring;
-        }
+        // sketch locations: the sketch space itself (as big as the sketch lying there)
         const sketch = /^sketch-?(\d+)$/i.exec(location);
         if (sketch) {
             return this.slots('cvl-board', 'mapSketchSpaces')?.[Number(sketch[1])] ?? null;
+        }
+        // sample locations: the coloured ring with the arrow (slot group mapLocationRings); else the sample tile
+        const ring = this.slots('cvl-board', 'mapLocationRings')?.find(s => s.id === location);
+        if (ring) {
+            return ring;
         }
         return this.slots('cvl-board', 'mapSamples')?.find(s => s.name === location) ?? null;
     }
@@ -624,8 +626,8 @@ export class Table {
             <div class="cvl-player-header">
                 <div class="cvl-player-name cvl-banner"></div>
                 <div class="cvl-counters">
-                    ${counter('containers', 'cvl-resources', 0, _('Containers'))}
-                    ${counter('tools', 'cvl-resources', 1, _('Tools'))}
+                    ${counter('containers', 'cvl-resources', 1, _('Containers'))}
+                    ${counter('tools', 'cvl-resources', 0, _('Tools'))}
                     ${counter('coins', 'cvl-coins', 0, _('Coins'))}
                 </div>
             </div>

@@ -187,16 +187,19 @@
 }
 
 // explorers on Lund (slot `lund` = the location's art): up to 4 in a 2 x 2 group, centred on it
+// one explorer size across the board (Lund ring, sample location rings and sketch spaces differ in size): fixed px
+// at the board scale, up to 2 per row, centred on the slot (Table.place sets width 100%: overridden)
 .cvl-explorers {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-content: center;
   gap: 2px;
-  width: 100%;
+  width: 50px !important;
+  flex: none;
 
   .cvl-piece-explorer {
-    width: 45%;
+    width: 24px;
   }
 }
 
@@ -482,4 +485,12 @@
       line-height: 26px;
     }
   }
+}
+
+// map move targets: the coloured location rings (and Lund) are round, sketch locations follow the sketch tile
+.cvl-slot-node-ring {
+  border-radius: 50%;
+}
+.cvl-slot-node-sketch {
+  border-radius: 6%;
 }

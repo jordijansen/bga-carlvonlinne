@@ -66,10 +66,21 @@ class InvestigateAction extends Action
     /** R12: an empty sketch location draws a random sketch: not undoable. */
     public function canBeUndone(): bool
     {
+        // Action::do asks again after the investigation, when the board sketch is already taken: use the answer
+        // from before any change
+        return $this->undoable ?? $this->drawsRandomSketch() === false;
+    }
+
+    /** Decided before do() changes anything (see canBeUndone). */
+    public ?bool $undoable = null;
+
+    /** R12: an empty sketch location with sketches left in the supply draws a random one. */
+    private function drawsRandomSketch(): bool
+    {
         $space = MapRules::sketchSpace($this->node);
         $tiles = Game::$instance->tiles;
-        return $space === null || $tiles->countItemsInLocation([Constants::LOCATION_SKETCH_SPACE, (string)$space]) > 0
-            || $tiles->countItemsInLocation(Constants::LOCATION_SKETCH_DECK) === 0;
+        return $space !== null && $tiles->countItemsInLocation([Constants::LOCATION_SKETCH_SPACE, (string)$space]) === 0
+            && $tiles->countItemsInLocation(Constants::LOCATION_SKETCH_DECK) > 0;
     }
 
     public function confirmationWarning()
@@ -102,6 +113,7 @@ class InvestigateAction extends Action
 
     public function do(?object $input)
     {
+        $this->undoable = !$this->drawsRandomSketch();
         $sketchSpace = MapRules::sketchSpace($this->node);
         if ($sketchSpace !== null) {
             $this->investigateSketch($sketchSpace);

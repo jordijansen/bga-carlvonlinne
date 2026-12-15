@@ -2247,10 +2247,11 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   justify-content: center;
   align-content: center;
   gap: 2px;
-  width: 100%;
+  width: 50px !important;
+  flex: none;
 }
 .cvl-explorers .cvl-piece-explorer {
-  width: 45%;
+  width: 24px;
 }
 
 .cvl-card {
@@ -2538,6 +2539,14 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   min-width: 0;
   font-size: 15px;
   line-height: 26px;
+}
+
+.cvl-slot-node-ring {
+  border-radius: 50%;
+}
+
+.cvl-slot-node-sketch {
+  border-radius: 6%;
 }
 
 :root {
