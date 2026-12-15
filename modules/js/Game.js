@@ -167,6 +167,7 @@ const ICONS = [
     'knowledge_structure', 'knowledge_growth', 'knowledge_soil', 'knowledge_plant',
     'knowledge_morphology', 'knowledge_development', 'knowledge_nutrition', 'knowledge_invertebrate',
     'lecture_two', 'location_reward', 'buy_sample', 'research_corner',
+    // lens_token: the legend's lens icon, for the upgraded lens rewards of P6 (unused until then)
     'sketch_trigger', 'letter_draw', 'letter_send', 'lens_token',
 ];
 /** Player counter names (Constants::COUNTER_*) and lens actions (LENS_*) => icon name. */
@@ -980,6 +981,8 @@ class Table {
         if (pending.length) {
             const taken = this.tilesIn('library', pid).map(tile => tile.position);
             const free = slots('librarySpaces').map(s => s.id).filter(id => !taken.includes(id));
+            // PlaceSampleAction places one sample at a time: only the first pending one gets the chosen space and rotate
+            // controls. `free` follows the library space order (LibraryRules::SPACES), as the server's free spaces do.
             pending.forEach((tile, i) => {
                 const placing = this.samplePlacement?.playerId === playerId && i === 0 ? this.samplePlacement : null;
                 const slot = slots('librarySpaces').find(s => s.id === (placing?.space ?? free[i]));
@@ -1267,7 +1270,9 @@ class PlayerPerformAction extends UndoGameState {
         // no comma in the input: see LibraryRules::fromInput
         this.addActionButton(_('Confirm placement'), () => this.perform({ space: placement.space.replace(',', '_'), rotation: placement.rotation }), { id: 'cvl-confirm-placement' });
         this.addExit(() => {
+            // tear the placement UI down at once (also when no notification follows, e.g. an error)
             table.samplePlacement = null;
+            table.refresh();
         });
     }
     /** Explore: click an adjacent map node to move there (paying the path cost), or stay. */

@@ -201,7 +201,9 @@ export class PlayerPerformAction extends UndoGameState {
         this.addActionButton(_('Confirm placement'), () => this.perform({space: placement.space.replace(',', '_'), rotation: placement.rotation}),
             {id: 'cvl-confirm-placement'});
         this.addExit(() => {
+            // tear the placement UI down at once (also when no notification follows, e.g. an error)
             table.samplePlacement = null;
+            table.refresh();
         });
     }
 

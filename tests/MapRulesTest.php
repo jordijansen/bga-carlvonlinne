@@ -49,3 +49,7 @@ check('R11: first visit, location without tile: one-time reward still due',
     [MapRules::isSampleLocation('Åre'), MapRules::hasVisited([], 7), count(MapRules::freeOneTimeSpaces([])) > 0], [true, false, true]);
 check('R15: no move back to Lund', array_key_exists('Lund', MapRules::affordableMoves('Borlänge', $paths, 5)), false);
 check('user: Uppsala and Umeå are not adjacent', array_key_exists('Umeå', MapRules::neighbours('Uppsala', ComponentData::mapPaths())), false);
+check('R15 from Lund itself: Lund is never a destination', array_key_exists('Lund', MapRules::affordableMoves('Lund', ComponentData::mapPaths(), 9)), false);
+$costly = array_filter(ComponentData::mapPaths(), fn($p) => $p['cost'] >= 2);
+$path = array_values($costly)[0];
+check('a path costing more than the coins is not offered', array_key_exists($path['between'][1], MapRules::affordableMoves($path['between'][0], ComponentData::mapPaths(), $path['cost'] - 1)), false);

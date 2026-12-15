@@ -11,6 +11,7 @@ const ICONS = [
     'knowledge_structure', 'knowledge_growth', 'knowledge_soil', 'knowledge_plant',
     'knowledge_morphology', 'knowledge_development', 'knowledge_nutrition', 'knowledge_invertebrate',
     'lecture_two', 'location_reward', 'buy_sample', 'research_corner',
+    // lens_token: the legend's lens icon, for the upgraded lens rewards of P6 (unused until then)
     'sketch_trigger', 'letter_draw', 'letter_send', 'lens_token',
 ];
 

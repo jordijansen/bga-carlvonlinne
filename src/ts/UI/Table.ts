@@ -701,6 +701,8 @@ export class Table {
         if (pending.length) {
             const taken = this.tilesIn('library', pid).map(tile => tile.position);
             const free = slots('librarySpaces').map(s => s.id as string).filter(id => !taken.includes(id));
+            // PlaceSampleAction places one sample at a time: only the first pending one gets the chosen space and rotate
+            // controls. `free` follows the library space order (LibraryRules::SPACES), as the server's free spaces do.
             pending.forEach((tile, i) => {
                 const placing = this.samplePlacement?.playerId === playerId && i === 0 ? this.samplePlacement : null;
                 const slot = slots('librarySpaces').find(s => s.id === (placing?.space ?? free[i]));
