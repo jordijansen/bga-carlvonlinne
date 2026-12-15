@@ -75,6 +75,8 @@ export class Table {
     /** Element ids the player can click (class cvl-selectable) / has selected (cvl-selected); kept across refreshes. */
     private selectable: string[] = [];
     private selected: string[] = [];
+    /** The sample being placed by the current player (PlaceSampleAction): its library space and rotation. */
+    public samplePlacement: { playerId: number, space: string, rotation: number } | null = null;
     /** Called with the id of a clicked selectable element (set by the client states). */
     public onSelect: ((id: string) => void) | null = null;
 
@@ -693,6 +695,37 @@ export class Table {
                 this.place(board, [cx, cy, w * size, h * size], this.marker(playerId), 'cvl-slot-marker cvl-slot-covered-corner');
             }
         }
+        // a sample waiting to be placed (starting sample, a taken sample): pre-placed on the first free library space;
+        // while its owner places it (PlaceSampleAction), on the chosen space and rotation, with the rotate buttons
+        const pending = this.tilesIn('newSample', pid);
+        if (pending.length) {
+            const taken = this.tilesIn('library', pid).map(tile => tile.position);
+            const free = slots('librarySpaces').map(s => s.id as string).filter(id => !taken.includes(id));
+            pending.forEach((tile, i) => {
+                const placing = this.samplePlacement?.playerId === playerId && i === 0 ? this.samplePlacement : null;
+                const slot = slots('librarySpaces').find(s => s.id === (placing?.space ?? free[i]));
+                if (!slot) {
+                    return;
+                }
+                const div = t(tile);
+                div.style.rotate = `${(placing?.rotation ?? 0) * 90}deg`;
+                const element = this.place(board, slot.box, div, 'cvl-slot-sample cvl-slot-sample-pending');
+                if (placing) {
+                    element.insertAdjacentHTML('beforeend', `
+                        <div id="cvl-rotate-controls">
+                            <button id="cvl-rotate-left" class="bgabutton bgabutton_gray"><i class="fa6 fa6-arrow-rotate-left"></i></button>
+                            <button id="cvl-rotate-right" class="bgabutton bgabutton_gray"><i class="fa6 fa6-arrow-rotate-right"></i></button>
+                        </div>`);
+                    const rotate = (delta: number) => (e: Event) => {
+                        e.stopPropagation();
+                        placing.rotation = (placing.rotation + delta + 4) % 4;
+                        div.style.rotate = `${placing.rotation * 90}deg`;
+                    };
+                    element.querySelector('#cvl-rotate-left')!.addEventListener('click', rotate(-1));
+                    element.querySelector('#cvl-rotate-right')!.addEventListener('click', rotate(1));
+                }
+            });
+        }
         // researcher globes: click targets (ResearchAction)
         for (const globe of slots('researcherNodes')) {
             this.place(board, globe.box, null, 'cvl-slot-globe').id = Table.globeId(playerId, globe.id);
@@ -716,11 +749,6 @@ export class Table {
         }
 
         const side = area.querySelector('.cvl-player-side') as HTMLElement;
-        // a sample waiting to be placed in the library (starting sample, a taken sample)
-        const newSamples = this.tilesIn('newSample', pid);
-        if (newSamples.length) {
-            this.row(side, `cvl-new-sample-${playerId}`, _('Sample to place'), newSamples.map(t));
-        }
         // above the player board: sketches (p.11) and fully researched samples (p.13)
         const sketches = this.tilesIn('sketches', pid);
         if (sketches.length) {

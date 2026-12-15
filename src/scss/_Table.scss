@@ -457,15 +457,14 @@
   vertical-align: middle;
 }
 
-// sample placement preview on a library space, with rotate buttons floating above it (PlayerPerformAction.initPlaceSample)
-.cvl-slot-library-space {
-  > .cvl-sample-preview {
-    position: absolute;
-    inset: 0;
-    width: 100% !important;
-    opacity: 0.9;
-    pointer-events: none;
-  }
+// a sample waiting to be placed, pre-placed in the library (Table.renderPlayer); clicks go through to the library
+// spaces below, except on the rotate buttons floating above it
+.cvl-slot-sample-pending {
+  pointer-events: none;
+  z-index: 5;
+
+  > .cvl-tile { opacity: 0.85; }
+
   #cvl-rotate-controls {
     position: absolute;
     left: 50%;
@@ -474,6 +473,7 @@
     z-index: 100;
     display: flex;
     gap: 4px;
+    pointer-events: auto;
 
     .bgabutton {
       margin: 0;

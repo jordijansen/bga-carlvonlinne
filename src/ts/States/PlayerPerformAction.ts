@@ -2,7 +2,6 @@ import {Game} from "../Game";
 import {UndoGameState} from "./UndoGameState";
 import {iconHtml, iconName} from "../UI/Icons";
 import {Table} from "../UI/Table";
-import {tileSprite} from "../UI/Sprite";
 
 /**
  * The UI of the pending action: one branch per PHP action that needs input (`args.action.type` is the PHP short class
@@ -184,53 +183,26 @@ export class PlayerPerformAction extends UndoGameState {
      * sample, then click a free library space on the player board.
      */
     private initPlaceSample(args: { tileId: number, spaces: string[] }) {
-        // 1. click a free library space: the sample is previewed there; 2. rotate it with the buttons floating above
-        // it; 3. Confirm. Clicking another space moves the preview.
+        // the sample is pre-placed on the first free library space (Table.samplePlacement), with rotate buttons above
+        // it; clicking another free space moves it there; Confirm placement sends space + rotation
         const playerId = this.bga.players.getCurrentPlayerId();
-        const tile = this.game.gamedatas.tiles.find(t => Number(t.id) === Number(args.tileId));
-        let rotation = 0;
-        let space: string | null = null;
-        let confirm: HTMLButtonElement | null = null;
+        const table = this.game.table;
         const spaceIds = args.spaces.map(s => Table.librarySpaceId(playerId, s));
-        const clear = () => {
-            document.getElementById('cvl-sample-preview')?.remove();
-            document.getElementById('cvl-rotate-controls')?.remove();
+        const placement = {playerId, space: args.spaces[0], rotation: 0};
+        table.samplePlacement = placement;
+        const others = () => spaceIds.filter(id => id !== Table.librarySpaceId(playerId, placement.space));
+        const pick = async (id: string) => {
+            placement.space = args.spaces[spaceIds.indexOf(id)];
+            table.setSelection(others(), [`cvl-tile-${args.tileId}`]);
+            await table.refresh();
         };
-        const show = () => {
-            clear();
-            const host = space ? document.getElementById(Table.librarySpaceId(playerId, space)) : null;
-            if (!host || !tile) {
-                return;
-            }
-            const div = tileSprite(tile, () => 0);
-            div.id = 'cvl-sample-preview';
-            div.classList.add('cvl-sample-preview');
-            div.style.rotate = `${rotation * 90}deg`;
-            host.appendChild(div);
-            host.insertAdjacentHTML('beforeend', `
-                <div id="cvl-rotate-controls">
-                    <button id="cvl-rotate-left" class="bgabutton bgabutton_gray"><i class="fa6 fa6-arrow-rotate-left"></i></button>
-                    <button id="cvl-rotate-right" class="bgabutton bgabutton_gray"><i class="fa6 fa6-arrow-rotate-right"></i></button>
-                </div>`);
-            const rotate = (delta: number) => (e: Event) => {
-                e.stopPropagation();
-                rotation = (rotation + delta + 4) % 4;
-                (document.getElementById('cvl-sample-preview') as HTMLElement).style.rotate = `${rotation * 90}deg`;
-            };
-            document.getElementById('cvl-rotate-left')!.addEventListener('click', rotate(-1));
-            document.getElementById('cvl-rotate-right')!.addEventListener('click', rotate(1));
-        };
-        const pick = (id: string) => {
-            space = args.spaces[spaceIds.indexOf(id)];
-            this.game.table.setSelection(spaceIds.filter(s => s !== id), [id, `cvl-tile-${args.tileId}`]);
-            show();
-            confirm ??= this.addActionButton(_('Confirm placement'), () => {
-                // no comma in the input: see LibraryRules::fromInput
-                this.perform({space: space!.replace(',', '_'), rotation});
-            }, {id: 'cvl-confirm-placement'});
-        };
-        this.select(spaceIds, pick, [`cvl-tile-${args.tileId}`]);
-        this.addExit(clear);
+        table.refresh().then(() => this.select(others(), pick, [`cvl-tile-${args.tileId}`]));
+        // no comma in the input: see LibraryRules::fromInput
+        this.addActionButton(_('Confirm placement'), () => this.perform({space: placement.space.replace(',', '_'), rotation: placement.rotation}),
+            {id: 'cvl-confirm-placement'});
+        this.addExit(() => {
+            table.samplePlacement = null;
+        });
     }
 
     /** Explore: click an adjacent map node to move there (paying the path cost), or stay. */

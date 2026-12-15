@@ -403,6 +403,8 @@ class Table {
         /** Element ids the player can click (class cvl-selectable) / has selected (cvl-selected); kept across refreshes. */
         this.selectable = [];
         this.selected = [];
+        /** The sample being placed by the current player (PlaceSampleAction): its library space and rotation. */
+        this.samplePlacement = null;
         /** Called with the id of a clicked selectable element (set by the client states). */
         this.onSelect = null;
         /**
@@ -972,6 +974,37 @@ class Table {
                 this.place(board, [cx, cy, w * size, h * size], this.marker(playerId), 'cvl-slot-marker cvl-slot-covered-corner');
             }
         }
+        // a sample waiting to be placed (starting sample, a taken sample): pre-placed on the first free library space;
+        // while its owner places it (PlaceSampleAction), on the chosen space and rotation, with the rotate buttons
+        const pending = this.tilesIn('newSample', pid);
+        if (pending.length) {
+            const taken = this.tilesIn('library', pid).map(tile => tile.position);
+            const free = slots('librarySpaces').map(s => s.id).filter(id => !taken.includes(id));
+            pending.forEach((tile, i) => {
+                const placing = this.samplePlacement?.playerId === playerId && i === 0 ? this.samplePlacement : null;
+                const slot = slots('librarySpaces').find(s => s.id === (placing?.space ?? free[i]));
+                if (!slot) {
+                    return;
+                }
+                const div = t(tile);
+                div.style.rotate = `${(placing?.rotation ?? 0) * 90}deg`;
+                const element = this.place(board, slot.box, div, 'cvl-slot-sample cvl-slot-sample-pending');
+                if (placing) {
+                    element.insertAdjacentHTML('beforeend', `
+                        <div id="cvl-rotate-controls">
+                            <button id="cvl-rotate-left" class="bgabutton bgabutton_gray"><i class="fa6 fa6-arrow-rotate-left"></i></button>
+                            <button id="cvl-rotate-right" class="bgabutton bgabutton_gray"><i class="fa6 fa6-arrow-rotate-right"></i></button>
+                        </div>`);
+                    const rotate = (delta) => (e) => {
+                        e.stopPropagation();
+                        placing.rotation = (placing.rotation + delta + 4) % 4;
+                        div.style.rotate = `${placing.rotation * 90}deg`;
+                    };
+                    element.querySelector('#cvl-rotate-left').addEventListener('click', rotate(-1));
+                    element.querySelector('#cvl-rotate-right').addEventListener('click', rotate(1));
+                }
+            });
+        }
         // researcher globes: click targets (ResearchAction)
         for (const globe of slots('researcherNodes')) {
             this.place(board, globe.box, null, 'cvl-slot-globe').id = Table.globeId(playerId, globe.id);
@@ -993,11 +1026,6 @@ class Table {
             this.place(board, this.pieceBox('cvl-piece-turn-order', 35.5, 37.3, 4.6, 0.5), this.piece(playerId, 'turn-order', `turn-order-${playerId}`), 'cvl-slot-turn-order-token');
         }
         const side = area.querySelector('.cvl-player-side');
-        // a sample waiting to be placed in the library (starting sample, a taken sample)
-        const newSamples = this.tilesIn('newSample', pid);
-        if (newSamples.length) {
-            this.row(side, `cvl-new-sample-${playerId}`, _('Sample to place'), newSamples.map(t));
-        }
         // above the player board: sketches (p.11) and fully researched samples (p.13)
         const sketches = this.tilesIn('sketches', pid);
         if (sketches.length) {
@@ -1222,53 +1250,25 @@ class PlayerPerformAction extends UndoGameState {
      * sample, then click a free library space on the player board.
      */
     initPlaceSample(args) {
-        // 1. click a free library space: the sample is previewed there; 2. rotate it with the buttons floating above
-        // it; 3. Confirm. Clicking another space moves the preview.
+        // the sample is pre-placed on the first free library space (Table.samplePlacement), with rotate buttons above
+        // it; clicking another free space moves it there; Confirm placement sends space + rotation
         const playerId = this.bga.players.getCurrentPlayerId();
-        const tile = this.game.gamedatas.tiles.find(t => Number(t.id) === Number(args.tileId));
-        let rotation = 0;
-        let space = null;
-        let confirm = null;
+        const table = this.game.table;
         const spaceIds = args.spaces.map(s => Table.librarySpaceId(playerId, s));
-        const clear = () => {
-            document.getElementById('cvl-sample-preview')?.remove();
-            document.getElementById('cvl-rotate-controls')?.remove();
+        const placement = { playerId, space: args.spaces[0], rotation: 0 };
+        table.samplePlacement = placement;
+        const others = () => spaceIds.filter(id => id !== Table.librarySpaceId(playerId, placement.space));
+        const pick = async (id) => {
+            placement.space = args.spaces[spaceIds.indexOf(id)];
+            table.setSelection(others(), [`cvl-tile-${args.tileId}`]);
+            await table.refresh();
         };
-        const show = () => {
-            clear();
-            const host = space ? document.getElementById(Table.librarySpaceId(playerId, space)) : null;
-            if (!host || !tile) {
-                return;
-            }
-            const div = tileSprite(tile, () => 0);
-            div.id = 'cvl-sample-preview';
-            div.classList.add('cvl-sample-preview');
-            div.style.rotate = `${rotation * 90}deg`;
-            host.appendChild(div);
-            host.insertAdjacentHTML('beforeend', `
-                <div id="cvl-rotate-controls">
-                    <button id="cvl-rotate-left" class="bgabutton bgabutton_gray"><i class="fa6 fa6-arrow-rotate-left"></i></button>
-                    <button id="cvl-rotate-right" class="bgabutton bgabutton_gray"><i class="fa6 fa6-arrow-rotate-right"></i></button>
-                </div>`);
-            const rotate = (delta) => (e) => {
-                e.stopPropagation();
-                rotation = (rotation + delta + 4) % 4;
-                document.getElementById('cvl-sample-preview').style.rotate = `${rotation * 90}deg`;
-            };
-            document.getElementById('cvl-rotate-left').addEventListener('click', rotate(-1));
-            document.getElementById('cvl-rotate-right').addEventListener('click', rotate(1));
-        };
-        const pick = (id) => {
-            space = args.spaces[spaceIds.indexOf(id)];
-            this.game.table.setSelection(spaceIds.filter(s => s !== id), [id, `cvl-tile-${args.tileId}`]);
-            show();
-            confirm ?? (confirm = this.addActionButton(_('Confirm placement'), () => {
-                // no comma in the input: see LibraryRules::fromInput
-                this.perform({ space: space.replace(',', '_'), rotation });
-            }, { id: 'cvl-confirm-placement' }));
-        };
-        this.select(spaceIds, pick, [`cvl-tile-${args.tileId}`]);
-        this.addExit(clear);
+        table.refresh().then(() => this.select(others(), pick, [`cvl-tile-${args.tileId}`]));
+        // no comma in the input: see LibraryRules::fromInput
+        this.addActionButton(_('Confirm placement'), () => this.perform({ space: placement.space.replace(',', '_'), rotation: placement.rotation }), { id: 'cvl-confirm-placement' });
+        this.addExit(() => {
+            table.samplePlacement = null;
+        });
     }
     /** Explore: click an adjacent map node to move there (paying the path cost), or stay. */
     initExplore(args) {
