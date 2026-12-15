@@ -137,9 +137,14 @@ for (const width of [1100, 1400, 1700, 2200]) {
             })));
         console.log(width, JSON.stringify(boxes));
         const map = boxes['cvl-board-map'];
+        const centre = (b: {left: number, right: number}) => (b.left + b.right) / 2;
+        // one column (the garden under the map): every section centred on the map
+        const oneColumn = boxes['cvl-board-garden'].top > map.top + 10;
         for (const id of ['cvl-board-garden', 'cvl-board-rest']) {
             const box = boxes[id];
-            if (box.top > map.top + 10) {
+            if (oneColumn) {
+                expect(Math.abs(centre(box) - centre(map)), `${id} centred under the map (one column)`).toBeLessThanOrEqual(1);
+            } else if (box.top > map.top + 10) {
                 expect(Math.abs(box.left - map.left), `${id} on a new row starts at the map's left edge`).toBeLessThanOrEqual(1);
             } else {
                 expect(box.left, `${id} next to the map`).toBeGreaterThanOrEqual(map.right - 1);

@@ -85,8 +85,8 @@
 #cvl-board-area[data-view="all"] {
   display: grid;
   justify-content: center;
-  justify-items: start;
-  // narrow: one column as wide as the map, every section starts at its left edge
+  // narrow: one column as wide as the map, every section centred in it
+  justify-items: center;
   grid-template-columns: calc(1330 * var(--board-scale));
 
   #cvl-displays { justify-self: stretch; }
@@ -95,6 +95,8 @@
 // map | garden, then university | supplies
 @container cvl-table (min-width: 1264px) {
   #cvl-board-area[data-view="all"] {
+    // several columns: a section on a new row starts at the left edge of the section above it
+    justify-items: start;
     grid-template-columns: calc(1330 * var(--board-scale)) calc(940 * var(--board-scale));
     #cvl-board-map { grid-area: 1 / 1; }
     #cvl-board-garden { grid-area: 1 / 2; }

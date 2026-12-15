@@ -2120,7 +2120,7 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
 #cvl-board-area[data-view=all] {
   display: grid;
   justify-content: center;
-  justify-items: start;
+  justify-items: center;
   grid-template-columns: calc(1330 * var(--board-scale));
 }
 #cvl-board-area[data-view=all] #cvl-displays {
@@ -2129,6 +2129,7 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
 
 @container cvl-table (min-width: 1264px) {
   #cvl-board-area[data-view=all] {
+    justify-items: start;
     grid-template-columns: calc(1330 * var(--board-scale)) calc(940 * var(--board-scale));
   }
   #cvl-board-area[data-view=all] #cvl-board-map {
