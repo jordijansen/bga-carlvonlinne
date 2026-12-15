@@ -312,7 +312,7 @@ export class Table {
         const toSlots = this.slots('cvl-board', 'turnOrderSpaces') ?? [];
         for (const [playerId, space] of Object.entries(this.data.turnOrderSpaces ?? {})) {
             const slot = toSlots[space];
-            slot && this.onBoard(slot, slot.box, this.marker(Number(playerId)), 'cvl-slot-marker');
+            slot && this.onBoard(slot, slot.box, this.marker(Number(playerId)), 'cvl-slot-marker cvl-slot-turn-order-marker');
         }
         // decks on their printed spaces (backs + count): turn order tiles, sketches (3 piles, rulebook p.6 step 8), letters
         const toTile = this.slots('cvl-board', 'turnOrderTile')?.[0];

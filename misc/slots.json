@@ -1995,42 +1995,42 @@
   "turnOrderSpaces": {
    "confidence": "medium",
    "verified": false,
-   "note": "Marker spaces: the dark boxes below the printed numbers 1-4, measured on img/cvl-board-garden.webp (centres x 188/245/301/358 px, y 810 px); corrected after user feedback (P2).",
+   "note": "Marker spaces: the dark boxes below the printed numbers 1-4 (interior ~43 x 40 px), measured on img/cvl-board-garden.webp (centres x 188/245/301/358 px, y 809 px); slots are 40 px squares filling the box. Corrected after user feedback (P2).",
    "slots": [
     {
      "id": 0,
      "box": [
-      42.739,
-      79.657,
-      0.83,
-      2.77
+      42.618,
+      79.155,
+      1.072,
+      3.594
      ]
     },
     {
      "id": 1,
      "box": [
-      44.266,
-      79.657,
-      0.83,
-      2.77
+      44.145,
+      79.155,
+      1.072,
+      3.594
      ]
     },
     {
      "id": 2,
      "box": [
-      45.767,
-      79.657,
-      0.83,
-      2.77
+      45.646,
+      79.155,
+      1.072,
+      3.594
      ]
     },
     {
      "id": 3,
      "box": [
-      47.281,
-      79.657,
-      0.83,
-      2.77
+      47.16,
+      79.155,
+      1.072,
+      3.594
      ]
     }
    ]

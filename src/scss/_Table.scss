@@ -128,6 +128,8 @@
 .cvl-piece-turn-order { width: 44px; }
 
 .cvl-slot > .cvl-piece-marker { width: 80% !important; }
+// turn order markers fill the box below the printed number (the slot is sized to the box)
+.cvl-slot-turn-order-marker > .cvl-piece-marker { width: 100% !important; }
 // pieces with an exact box on the player board (Table.ts pieceBox): the piece fills its slot
 .cvl-slot-turn-order-token > .cvl-piece, .cvl-slot-researcher > .cvl-piece {
   width: 100% !important;
