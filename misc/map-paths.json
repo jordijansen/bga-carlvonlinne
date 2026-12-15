@@ -1,0 +1,27 @@
+{
+  "_doc": "Map paths: one entry per dotted line between two locations. between = the two node names (any order), cost = coins to pay (0 = free path). Add, remove or edit entries freely. Read by misc/tools/gen-php-data.py (wins over the estimates); then run it to regenerate ComponentData.php.",
+  "_nodes": "Lund (start), the 8 sample locations Borlänge, Jokkmokk, Umeå, Tärnaby, Boden, Gällivare, Uppsala, Åre, and the 4 sketch locations sketch0..sketch3 (numbered as in misc/previews/icons-map.jpg: sketch0 top left, sketch1 left middle, sketch2 centre, sketch3 right of centre)",
+  "verified": false,
+  "paths": [
+    {"between": ["Boden", "Gällivare"], "cost": 3},
+    {"between": ["Boden", "sketch2"], "cost": 0},
+    {"between": ["Boden", "sketch3"], "cost": 1},
+    {"between": ["Borlänge", "Lund"], "cost": 0},
+    {"between": ["Borlänge", "Åre"], "cost": 2},
+    {"between": ["Gällivare", "sketch0"], "cost": 0},
+    {"between": ["Jokkmokk", "Boden"], "cost": 0},
+    {"between": ["Jokkmokk", "Gällivare"], "cost": 0},
+    {"between": ["Jokkmokk", "Tärnaby"], "cost": 3},
+    {"between": ["Jokkmokk", "sketch1"], "cost": 1},
+    {"between": ["Tärnaby", "Åre"], "cost": 2},
+    {"between": ["Umeå", "Boden"], "cost": 0},
+    {"between": ["Umeå", "sketch3"], "cost": 0},
+    {"between": ["Uppsala", "Lund"], "cost": 0},
+    {"between": ["Uppsala", "sketch3"], "cost": 0},
+    {"between": ["sketch1", "sketch2"], "cost": 1},
+    {"between": ["sketch2", "sketch3"], "cost": 0},
+    {"between": ["sketch3", "Lund"], "cost": 0},
+    {"between": ["Åre", "sketch2"], "cost": 0},
+    {"between": ["Åre", "sketch3"], "cost": 1}
+  ]
+}

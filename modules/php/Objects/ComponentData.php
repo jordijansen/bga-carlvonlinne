@@ -1196,7 +1196,7 @@ class ComponentData
         ];
     }
 
-    /** Map paths [{between: [node, node], cost: coins}]; nodes: location names, sketch<n>, Lund. [VERIFY] estimates (low confidence). */
+    /** Map paths [{between: [node, node], cost: coins}]; nodes: location names, sketch<n>, Lund. From misc/map-paths.json (filled in by the user). */
     public static function mapPaths(): array
     {
         return [[
