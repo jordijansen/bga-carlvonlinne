@@ -42,7 +42,7 @@ class MapRules
     /** Sketch space index of a sketch location node, or null. */
     public static function sketchSpace(string $node): ?int
     {
-        return preg_match('/^sketch-?(\d)$/', $node, $m) ? (int)$m[1] : null;
+        return preg_match('/^sketch-?(\d+)$/', $node, $m) ? (int)$m[1] : null;
     }
 
     /** Free one-time reward spaces at a location. @param array<int|string, int> $taken space => player id */

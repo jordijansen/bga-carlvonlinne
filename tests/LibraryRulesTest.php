@@ -37,3 +37,13 @@ check('free spaces', LibraryRules::freeSpaces(['0,0', '1,1']), ['1,0', '0,1']);
 check('full library', LibraryRules::freeSpaces(LibraryRules::SPACES), []);
 check('knowledge corner reward', LibraryRules::cornerReward('knowledge_soil'), ['type' => 'knowledge_soil', 'amount' => 1]);
 check('client input without comma', LibraryRules::fromInput('1_0'), '1,0');
+
+// rules review (P3): the p.12 example, two samples researched from the centre globe at once
+$cloudberry = ['space' => '0,0', 'rotation' => 0, 'corners' => [null, null, 'knowledge_growth', null]];
+$wolf = ['space' => '1,0', 'rotation' => 0, 'corners' => [null, null, null, 'knowledge_anatomy']];
+check('p.12: centre globe researches the touching corner of both samples',
+    LibraryRules::uncoveredCornersAt('1,1', [1 => $cloudberry, 2 => $wolf], []), [[1, 2, 'knowledge_growth'], [2, 3, 'knowledge_anatomy']]);
+check('covered on one sample only: the other is still researched',
+    LibraryRules::uncoveredCornersAt('1,1', [1 => $cloudberry, 2 => $wolf], [1 => [2]]), [[2, 3, 'knowledge_anatomy']]);
+check('one knowledge corner covered: fully researched', LibraryRules::isFullyResearched($wolf['corners'], [3]), true);
+check('nothing covered on a 1-corner sample: not yet', LibraryRules::isFullyResearched($wolf['corners'], []), false);

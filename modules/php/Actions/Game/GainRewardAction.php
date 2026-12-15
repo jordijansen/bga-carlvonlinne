@@ -231,7 +231,7 @@ class GainRewardAction extends Action
     public function zombie()
     {
         $choices = $this->choices();
-        if ($choices === null) {
+        if ($choices === null || $choices === []) {
             parent::zombie();
             return;
         }

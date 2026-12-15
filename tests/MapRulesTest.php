@@ -32,3 +32,7 @@ for ($i = 0; $i < 20; $i++) {
 }
 check('every sample location reachable from Lund', count(array_intersect(ComponentData::mapLocations() ? array_keys(ComponentData::mapLocations()) : [], $reach)), 8);
 check('every sketch location reachable from Lund', count(array_intersect(['sketch0', 'sketch1', 'sketch2', 'sketch3'], $reach)), 4);
+
+// rules review (P3)
+check('p.10 example: the first move from Lund needs no coins', count(MapRules::affordableMoves('Lund', ComponentData::mapPaths(), 0)) > 0, true);
+check('two-digit sketch index', MapRules::sketchSpace('sketch12'), 12);
