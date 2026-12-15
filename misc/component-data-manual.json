@@ -2,7 +2,13 @@
  "_doc": "Icon data verified by the user; merged over the estimates by misc/tools/gen-php-data.py (this file wins).",
  "_verified": {
   "turnOrderTiles": "2026-12-14, user",
-  "universityTracks": "2026-12-14, user"
+  "universityTracks": "2026-12-14, user",
+  "samples": "2026-12-15, user (with corrections)",
+  "startingSamples": "2026-12-15, user (with corrections)",
+  "sketches": "2026-12-15, user (with corrections)",
+  "mapLocations": "2026-12-15, user (with corrections)",
+  "sketchLocations": "2026-12-15, user (with corrections)",
+  "libraryGlobes": "2026-12-15, user (with corrections)"
  },
  "turnOrderTiles": [
   {
@@ -167,6 +173,1144 @@
     "7": 2,
     "13": 3,
     "16": 4
+   }
+  }
+ ],
+ "samples": {
+  "1": {
+   "corners": [
+    "knowledge_anatomy",
+    {
+     "type": "taxonomy",
+     "amount": 2
+    },
+    "knowledge_environment",
+    "knowledge_behavior"
+   ],
+   "cost": 3
+  },
+  "2": {
+   "corners": [
+    null,
+    "knowledge_behavior",
+    {
+     "type": "letter_draw",
+     "amount": 1
+    },
+    "knowledge_anatomy"
+   ],
+   "cost": 2
+  },
+  "3": {
+   "corners": [
+    "knowledge_anatomy",
+    null,
+    {
+     "type": "lecture_purple",
+     "amount": 2
+    },
+    "knowledge_environment"
+   ],
+   "cost": 2
+  },
+  "4": {
+   "corners": [
+    null,
+    "knowledge_behavior",
+    "knowledge_environment",
+    null
+   ],
+   "cost": 1
+  },
+  "5": {
+   "corners": [
+    "knowledge_environment",
+    null,
+    {
+     "type": "taxonomy",
+     "amount": 2
+    },
+    null
+   ],
+   "cost": 1
+  },
+  "6": {
+   "corners": [
+    {
+     "type": "coin",
+     "amount": 2
+    },
+    "knowledge_behavior",
+    "knowledge_environment",
+    "knowledge_anatomy"
+   ],
+   "cost": 3
+  },
+  "7": {
+   "corners": [
+    "knowledge_behavior",
+    {
+     "type": "location_reward",
+     "amount": 1
+    },
+    "knowledge_behavior",
+    null
+   ],
+   "cost": 2
+  },
+  "8": {
+   "corners": [
+    "knowledge_behavior",
+    null,
+    "knowledge_environment",
+    {
+     "type": "lecture_orange",
+     "amount": 2
+    }
+   ],
+   "cost": 2
+  },
+  "9": {
+   "corners": [
+    null,
+    "knowledge_environment",
+    "knowledge_anatomy",
+    null
+   ],
+   "cost": 1
+  },
+  "10": {
+   "corners": [
+    {
+     "type": "lecture_any",
+     "amount": 2
+    },
+    null,
+    "knowledge_environment",
+    null
+   ],
+   "cost": 1
+  },
+  "11": {
+   "corners": [
+    "knowledge_behavior",
+    "knowledge_anatomy",
+    "knowledge_environment",
+    {
+     "type": "coin",
+     "amount": 2
+    }
+   ],
+   "cost": 3
+  },
+  "12": {
+   "corners": [
+    null,
+    {
+     "type": "sketch_trigger",
+     "amount": 1
+    },
+    "knowledge_anatomy",
+    "knowledge_environment"
+   ],
+   "cost": 2
+  },
+  "13": {
+   "corners": [
+    "knowledge_behavior",
+    {
+     "type": "lecture_green",
+     "amount": 2
+    },
+    null,
+    "knowledge_anatomy"
+   ],
+   "cost": 2
+  },
+  "14": {
+   "corners": [
+    null,
+    {
+     "type": "lecture_green",
+     "amount": 1
+    },
+    {
+     "type": "lecture_orange",
+     "amount": 1
+    },
+    "knowledge_anatomy"
+   ],
+   "cost": 1
+  },
+  "15": {
+   "corners": [
+    "knowledge_anatomy",
+    "knowledge_behavior",
+    null,
+    null
+   ],
+   "cost": 1
+  },
+  "16": {
+   "corners": [
+    "knowledge_growth",
+    "knowledge_structure",
+    "knowledge_soil",
+    {
+     "type": "taxonomy",
+     "amount": 2
+    }
+   ],
+   "cost": 3
+  },
+  "17": {
+   "corners": [
+    "knowledge_soil",
+    "knowledge_growth",
+    "knowledge_structure",
+    null
+   ],
+   "cost": 2
+  },
+  "18": {
+   "corners": [
+    {
+     "type": "container",
+     "amount": 1
+    },
+    "knowledge_growth",
+    "knowledge_structure",
+    null
+   ],
+   "cost": 2
+  },
+  "19": {
+   "corners": [
+    null,
+    {
+     "type": "lecture_any",
+     "amount": 1
+    },
+    {
+     "type": "taxonomy",
+     "amount": 1
+    },
+    "knowledge_soil"
+   ],
+   "cost": 1
+  },
+  "20": {
+   "corners": [
+    "knowledge_growth",
+    null,
+    "knowledge_soil",
+    null
+   ],
+   "cost": 1
+  },
+  "21": {
+   "corners": [
+    {
+     "type": "taxonomy",
+     "amount": 2
+    },
+    "knowledge_growth",
+    {
+     "type": "lecture_any",
+     "amount": 2
+    },
+    "knowledge_structure"
+   ],
+   "cost": 3
+  },
+  "22": {
+   "corners": [
+    null,
+    "knowledge_soil",
+    "knowledge_structure",
+    {
+     "type": "letter_draw",
+     "amount": 1
+    }
+   ],
+   "cost": 2
+  },
+  "23": {
+   "corners": [
+    null,
+    "knowledge_structure",
+    {
+     "type": "coin",
+     "amount": 2
+    },
+    "knowledge_soil"
+   ],
+   "cost": 2
+  },
+  "24": {
+   "corners": [
+    null,
+    "knowledge_structure",
+    {
+     "type": "lecture_any",
+     "amount": 2
+    },
+    null
+   ],
+   "cost": 1
+  },
+  "25": {
+   "corners": [
+    null,
+    null,
+    "knowledge_growth",
+    "knowledge_soil"
+   ],
+   "cost": 1
+  },
+  "26": {
+   "corners": [
+    {
+     "type": "coin",
+     "amount": 2
+    },
+    "knowledge_growth",
+    {
+     "type": "container",
+     "amount": 1
+    },
+    "knowledge_soil"
+   ],
+   "cost": 3
+  },
+  "27": {
+   "corners": [
+    null,
+    "knowledge_structure",
+    "knowledge_growth",
+    "knowledge_soil"
+   ],
+   "cost": 2
+  },
+  "28": {
+   "corners": [
+    null,
+    "knowledge_structure",
+    {
+     "type": "location_reward",
+     "amount": 1
+    },
+    "knowledge_soil"
+   ],
+   "cost": 2
+  },
+  "29": {
+   "corners": [
+    "knowledge_growth",
+    null,
+    {
+     "type": "coin",
+     "amount": 2
+    },
+    null
+   ],
+   "cost": 1
+  },
+  "30": {
+   "corners": [
+    null,
+    "knowledge_growth",
+    null,
+    "knowledge_soil"
+   ],
+   "cost": 1
+  },
+  "31": {
+   "corners": [
+    "knowledge_development",
+    {
+     "type": "sketch_trigger",
+     "amount": 1
+    },
+    "knowledge_morphology",
+    {
+     "type": "location_reward",
+     "amount": 1
+    }
+   ],
+   "cost": 3
+  },
+  "32": {
+   "corners": [
+    "knowledge_development",
+    "knowledge_nutrition",
+    {
+     "type": "lecture_purple",
+     "amount": 2
+    },
+    null
+   ],
+   "cost": 2
+  },
+  "33": {
+   "corners": [
+    "knowledge_development",
+    null,
+    "knowledge_nutrition",
+    {
+     "type": "lecture_green",
+     "amount": 2
+    }
+   ],
+   "cost": 2
+  },
+  "34": {
+   "corners": [
+    null,
+    "knowledge_nutrition",
+    null,
+    "knowledge_morphology"
+   ],
+   "cost": 1
+  },
+  "35": {
+   "corners": [
+    null,
+    null,
+    "knowledge_development",
+    "knowledge_morphology"
+   ],
+   "cost": 1
+  },
+  "36": {
+   "corners": [
+    {
+     "type": "container",
+     "amount": 1
+    },
+    "knowledge_nutrition",
+    {
+     "type": "lecture_orange",
+     "amount": 2
+    },
+    "knowledge_morphology"
+   ],
+   "cost": 3
+  },
+  "37": {
+   "corners": [
+    "knowledge_morphology",
+    null,
+    {
+     "type": "location_reward",
+     "amount": 1
+    },
+    "knowledge_development"
+   ],
+   "cost": 2
+  },
+  "38": {
+   "corners": [
+    null,
+    "knowledge_nutrition",
+    {
+     "type": "letter_draw",
+     "amount": 1
+    },
+    "knowledge_development"
+   ],
+   "cost": 2
+  },
+  "39": {
+   "corners": [
+    "knowledge_nutrition",
+    "knowledge_development",
+    null,
+    null
+   ],
+   "cost": 1
+  },
+  "40": {
+   "corners": [
+    null,
+    "knowledge_morphology",
+    null,
+    "knowledge_nutrition"
+   ],
+   "cost": 1
+  },
+  "41": {
+   "corners": [
+    {
+     "type": "lecture_any",
+     "amount": 2
+    },
+    "knowledge_development",
+    "knowledge_nutrition",
+    "knowledge_morphology"
+   ],
+   "cost": 3
+  },
+  "42": {
+   "corners": [
+    "knowledge_morphology",
+    {
+     "type": "lecture_purple",
+     "amount": 2
+    },
+    null,
+    "knowledge_nutrition"
+   ],
+   "cost": 2
+  },
+  "43": {
+   "corners": [
+    {
+     "type": "sketch_trigger",
+     "amount": 1
+    },
+    "knowledge_morphology",
+    "knowledge_development",
+    null
+   ],
+   "cost": 2
+  },
+  "44": {
+   "corners": [
+    null,
+    "knowledge_nutrition",
+    null,
+    "knowledge_morphology"
+   ],
+   "cost": 1
+  },
+  "45": {
+   "corners": [
+    "knowledge_nutrition",
+    {
+     "type": "coin",
+     "amount": 2
+    },
+    null,
+    null
+   ],
+   "cost": 1
+  }
+ },
+ "startingSamples": {
+  "1": {
+   "corners": [
+    "knowledge_anatomy",
+    null,
+    "knowledge_environment",
+    null
+   ]
+  },
+  "2": {
+   "corners": [
+    null,
+    "knowledge_behavior",
+    null,
+    {
+     "type": "lecture_purple",
+     "amount": 2
+    }
+   ]
+  },
+  "3": {
+   "corners": [
+    null,
+    "knowledge_structure",
+    null,
+    "knowledge_growth"
+   ]
+  },
+  "4": {
+   "corners": [
+    "knowledge_structure",
+    null,
+    {
+     "type": "lecture_orange",
+     "amount": 2
+    },
+    null
+   ]
+  },
+  "5": {
+   "corners": [
+    "knowledge_development",
+    null,
+    "knowledge_morphology",
+    null
+   ]
+  },
+  "6": {
+   "corners": [
+    null,
+    "knowledge_development",
+    null,
+    {
+     "type": "lecture_green",
+     "amount": 2
+    }
+   ]
+  }
+ },
+ "sketches": {
+  "1": {
+   "reward": {
+    "type": "lecture_green",
+    "amount": 2
+   },
+   "cost": null
+  },
+  "2": {
+   "reward": {
+    "type": "container",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "3": {
+   "reward": {
+    "type": "sail",
+    "amount": 1
+   },
+   "cost": [
+    {
+     "type": "pay_coin",
+     "amount": 1
+    }
+   ]
+  },
+  "4": {
+   "reward": {
+    "type": "lecture_green",
+    "amount": 2
+   },
+   "cost": null
+  },
+  "5": {
+   "reward": {
+    "type": "coin",
+    "amount": 2
+   },
+   "cost": null
+  },
+  "6": {
+   "reward": {
+    "type": "taxonomy",
+    "amount": 2
+   },
+   "cost": null
+  },
+  "7": {
+   "reward": {
+    "type": "container",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "8": {
+   "reward": {
+    "type": "tool",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "9": {
+   "reward": {
+    "type": "location_reward",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "10": {
+   "reward": {
+    "type": "lecture_orange",
+    "amount": 2
+   },
+   "cost": null
+  },
+  "11": {
+   "reward": {
+    "type": "letter_send",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "12": {
+   "reward": {
+    "type": "location_reward",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "13": {
+   "reward": {
+    "type": "taxonomy",
+    "amount": 2
+   },
+   "cost": null
+  },
+  "14": {
+   "reward": {
+    "type": "letter_draw",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "15": {
+   "reward": {
+    "type": "research_corner",
+    "amount": 1
+   },
+   "cost": [
+    {
+     "type": "pay_coin",
+     "amount": 1
+    }
+   ]
+  },
+  "16": {
+   "reward": {
+    "type": "lecture_purple",
+    "amount": 2
+   },
+   "cost": null
+  },
+  "17": {
+   "reward": {
+    "type": "letter_draw",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "18": {
+   "reward": {
+    "type": "lecture_any",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "19": {
+   "reward": {
+    "type": "lecture_purple",
+    "amount": 2
+   },
+   "cost": null
+  },
+  "20": {
+   "reward": {
+    "type": "research_corner",
+    "amount": 1
+   },
+   "cost": [
+    {
+     "type": "pay_coin",
+     "amount": 1
+    }
+   ]
+  },
+  "21": {
+   "reward": {
+    "type": "coin",
+    "amount": 2
+   },
+   "cost": null
+  },
+  "22": {
+   "reward": {
+    "type": "tool",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "23": {
+   "reward": {
+    "type": "sail",
+    "amount": 1
+   },
+   "cost": [
+    {
+     "type": "pay_coin",
+     "amount": 1
+    }
+   ]
+  },
+  "24": {
+   "reward": {
+    "type": "location_reward",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "25": {
+   "reward": {
+    "type": "tool",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "26": {
+   "reward": {
+    "type": "taxonomy",
+    "amount": 2
+   },
+   "cost": null
+  },
+  "27": {
+   "reward": {
+    "type": "lecture_orange",
+    "amount": 2
+   },
+   "cost": null
+  },
+  "28": {
+   "reward": {
+    "type": "coin",
+    "amount": 2
+   },
+   "cost": null
+  },
+  "29": {
+   "reward": {
+    "type": "location_reward",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "30": {
+   "reward": {
+    "type": "letter_draw",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "31": {
+   "reward": {
+    "type": "taxonomy",
+    "amount": 2
+   },
+   "cost": null
+  },
+  "32": {
+   "reward": {
+    "type": "letter_send",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "33": {
+   "reward": {
+    "type": "container",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "34": {
+   "reward": {
+    "type": "research_corner",
+    "amount": 1
+   },
+   "cost": [
+    {
+     "type": "pay_coin",
+     "amount": 1
+    }
+   ]
+  },
+  "35": {
+   "reward": {
+    "type": "lecture_any",
+    "amount": 1
+   },
+   "cost": null
+  },
+  "36": {
+   "reward": {
+    "type": "letter_send",
+    "amount": 1
+   },
+   "cost": null
+  }
+ },
+ "mapLocations": [
+  {
+   "location": "Borlänge",
+   "reward": {
+    "type": "coin",
+    "amount": 2
+   },
+   "oneTime": [
+    {
+     "type": "coin",
+     "amount": 2
+    },
+    {
+     "type": "coin",
+     "amount": 2
+    },
+    {
+     "type": "taxonomy",
+     "amount": 1
+    },
+    {
+     "type": "taxonomy",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "location": "Jokkmokk",
+   "reward": {
+    "type": "points",
+    "amount": 2
+   },
+   "oneTime": [
+    {
+     "type": "points",
+     "amount": 3
+    },
+    {
+     "type": "points",
+     "amount": 2
+    },
+    {
+     "type": "lecture_two",
+     "amount": 1
+    },
+    {
+     "type": "lecture_two",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "location": "Umeå",
+   "reward": {
+    "type": "container",
+    "amount": 1
+   },
+   "oneTime": [
+    {
+     "type": "container",
+     "amount": 1
+    },
+    {
+     "type": "container",
+     "amount": 2
+    },
+    {
+     "type": "taxonomy",
+     "amount": 2
+    },
+    {
+     "type": "taxonomy",
+     "amount": 2
+    }
+   ]
+  },
+  {
+   "location": "Tärnaby",
+   "reward": {
+    "type": "lecture_purple",
+    "amount": 2
+   },
+   "oneTime": [
+    "knowledge_plant",
+    "knowledge_plant",
+    {
+     "type": "coin",
+     "amount": 2
+    },
+    {
+     "type": "coin",
+     "amount": 2
+    }
+   ]
+  },
+  {
+   "location": "Boden",
+   "reward": {
+    "type": "lecture_green",
+    "amount": 2
+   },
+   "oneTime": [
+    "knowledge_invertebrate",
+    "knowledge_invertebrate",
+    {
+     "type": "sketch_trigger",
+     "amount": 1
+    },
+    {
+     "type": "sketch_trigger",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "location": "Gällivare",
+   "reward": {
+    "type": "lecture_orange",
+    "amount": 2
+   },
+   "oneTime": [
+    "knowledge_vertebrate",
+    "knowledge_vertebrate",
+    {
+     "type": "research_corner",
+     "amount": 1
+    },
+    {
+     "type": "research_corner",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "location": "Uppsala",
+   "reward": {
+    "type": "taxonomy",
+    "amount": 2
+   },
+   "oneTime": [
+    {
+     "type": "tool",
+     "amount": 1
+    },
+    {
+     "type": "tool",
+     "amount": 1
+    },
+    {
+     "type": "coin",
+     "amount": 1
+    },
+    {
+     "type": "coin",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "location": "Åre",
+   "reward": {
+    "type": "tool",
+    "amount": 1
+   },
+   "oneTime": [
+    {
+     "type": "sketch_trigger",
+     "amount": 1
+    },
+    {
+     "type": "sketch_trigger",
+     "amount": 1
+    },
+    {
+     "type": "lecture_any",
+     "amount": 1
+    },
+    {
+     "type": "lecture_any",
+     "amount": 1
+    }
+   ]
+  }
+ ],
+ "sketchLocations": [
+  {
+   "space": 0,
+   "reward": {
+    "type": "points",
+    "amount": 1
+   }
+  },
+  {
+   "space": 1,
+   "reward": {
+    "type": "taxonomy",
+    "amount": 1
+   }
+  },
+  {
+   "space": 2,
+   "reward": {
+    "type": "lecture_any",
+    "amount": 1
+   }
+  },
+  {
+   "space": 3,
+   "reward": {
+    "type": "coin",
+    "amount": 1
+   }
+  }
+ ],
+ "libraryGlobes": [
+  {
+   "globe": "0,0",
+   "reward": {
+    "type": "sketch_trigger",
+    "amount": 1
+   }
+  },
+  {
+   "globe": "1,0",
+   "reward": {
+    "type": "taxonomy",
+    "amount": 2
+   }
+  },
+  {
+   "globe": "2,0",
+   "reward": {
+    "type": "letter_send",
+    "amount": 1
+   }
+  },
+  {
+   "globe": "0,1",
+   "reward": {
+    "type": "container",
+    "amount": 1
+   }
+  },
+  {
+   "globe": "1,1",
+   "reward": {
+    "type": "coin",
+    "amount": 2
+   }
+  },
+  {
+   "globe": "2,1",
+   "reward": {
+    "type": "tool",
+    "amount": 1
+   }
+  },
+  {
+   "globe": "0,2",
+   "reward": {
+    "type": "lecture_two",
+    "amount": 1
+   }
+  },
+  {
+   "globe": "1,2",
+   "reward": {
+    "type": "letter_send",
+    "amount": 1
+   }
+  },
+  {
+   "globe": "2,2",
+   "reward": {
+    "type": "buy_sample",
+    "amount": 1
    }
   }
  ]

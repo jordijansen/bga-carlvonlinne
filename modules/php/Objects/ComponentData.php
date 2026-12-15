@@ -17,7 +17,7 @@ class ComponentData
                 'amount' => 2,
             ], 'knowledge_environment', 'knowledge_behavior']],
             2 => ['name' => clienttranslate('Wolverine'), 'latin' => 'Gulo gulo', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 2, 'corners' => [null, 'knowledge_behavior', [
-                'type' => 'turn_order',
+                'type' => 'letter_draw',
                 'amount' => 1,
             ], 'knowledge_anatomy']],
             3 => ['name' => clienttranslate('Eurasian Lynx'), 'latin' => 'Lynx lynx', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 2, 'corners' => ['knowledge_anatomy', null, [
@@ -91,7 +91,7 @@ class ComponentData
                 'amount' => 2,
             ], 'knowledge_structure']],
             22 => ['name' => clienttranslate('Lake Quillwort'), 'latin' => 'Isoëtes lacustris', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 2, 'corners' => [null, 'knowledge_soil', 'knowledge_structure', [
-                'type' => 'turn_order',
+                'type' => 'letter_draw',
                 'amount' => 1,
             ]]],
             23 => ['name' => clienttranslate('Madame‘s Cup Lichen'), 'latin' => 'Lichen cocciferus', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 2, 'corners' => [null, 'knowledge_structure', [
@@ -149,7 +149,7 @@ class ComponentData
                 'amount' => 1,
             ], 'knowledge_development']],
             38 => ['name' => clienttranslate('Elephant Hawk-moth'), 'latin' => 'Deilephila elpenor', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 2, 'corners' => [null, 'knowledge_nutrition', [
-                'type' => 'turn_order',
+                'type' => 'letter_draw',
                 'amount' => 1,
             ], 'knowledge_development']],
             39 => ['name' => clienttranslate('Banded Darter Dragonfly'), 'latin' => 'Libellula pedemontanum', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 1, 'corners' => ['knowledge_nutrition', 'knowledge_development', null, null]],
@@ -354,7 +354,7 @@ class ComponentData
         ];
     }
 
-    /** typeArg => sketch reward (and the cost of a paid sketch). [VERIFY] estimates (misc/previews/icons-sketches.jpg). */
+    /** typeArg => sketch reward (and the cost of a paid sketch). Verified (misc/component-data-manual.json). */
     public static function sketches(): array
     {
         return [
@@ -401,13 +401,10 @@ class ComponentData
             'type' => 'lecture_orange',
             'amount' => 2,
         ], 'cost' => null],
-            11 => ['reward' => [[
-                'type' => 'tool',
-                'amount' => 1,
-            ], [
-                'type' => 'letter_send',
-                'amount' => 1,
-            ]], 'cost' => null],
+            11 => ['reward' => [
+            'type' => 'letter_send',
+            'amount' => 1,
+        ], 'cost' => null],
             12 => ['reward' => [
             'type' => 'location_reward',
             'amount' => 1,
@@ -417,7 +414,7 @@ class ComponentData
             'amount' => 2,
         ], 'cost' => null],
             14 => ['reward' => [
-            'type' => 'letter_send',
+            'type' => 'letter_draw',
             'amount' => 1,
         ], 'cost' => null],
             15 => ['reward' => [
@@ -432,7 +429,7 @@ class ComponentData
             'amount' => 2,
         ], 'cost' => null],
             17 => ['reward' => [
-            'type' => 'letter_send',
+            'type' => 'letter_draw',
             'amount' => 1,
         ], 'cost' => null],
             18 => ['reward' => [
@@ -490,20 +487,17 @@ class ComponentData
             'amount' => 1,
         ], 'cost' => null],
             30 => ['reward' => [
-            'type' => 'letter_send',
+            'type' => 'letter_draw',
             'amount' => 1,
         ], 'cost' => null],
             31 => ['reward' => [
             'type' => 'taxonomy',
             'amount' => 2,
         ], 'cost' => null],
-            32 => ['reward' => [[
-                'type' => 'tool',
-                'amount' => 1,
-            ], [
-                'type' => 'letter_send',
-                'amount' => 1,
-            ]], 'cost' => null],
+            32 => ['reward' => [
+            'type' => 'letter_send',
+            'amount' => 1,
+        ], 'cost' => null],
             33 => ['reward' => [
             'type' => 'container',
             'amount' => 1,
@@ -519,13 +513,10 @@ class ComponentData
             'type' => 'lecture_any',
             'amount' => 1,
         ], 'cost' => null],
-            36 => ['reward' => [[
-                'type' => 'tool',
-                'amount' => 1,
-            ], [
-                'type' => 'letter_send',
-                'amount' => 1,
-            ]], 'cost' => null],
+            36 => ['reward' => [
+            'type' => 'letter_send',
+            'amount' => 1,
+        ], 'cost' => null],
         ];
     }
 
@@ -1041,7 +1032,7 @@ class ComponentData
         ];
     }
 
-    /** Map location name => {reward: investigate reward, oneTime: 4 one-time rewards (0 = top)}. [VERIFY] estimates (misc/previews/icons-map.jpg). */
+    /** Map location name => {reward: investigate reward, oneTime: 4 one-time rewards (0 = top)}. Verified (misc/component-data-manual.json). */
     public static function mapLocations(): array
     {
         return [
@@ -1134,10 +1125,10 @@ class ComponentData
                     'amount' => 2,
                 ],
                 'oneTime' => ['knowledge_vertebrate', 'knowledge_vertebrate', [
-                        'type' => 'grow',
+                        'type' => 'research_corner',
                         'amount' => 1,
                     ], [
-                        'type' => 'grow',
+                        'type' => 'research_corner',
                         'amount' => 1,
                     ]],
             ],
@@ -1182,7 +1173,7 @@ class ComponentData
         ];
     }
 
-    /** Sketch space (0-3) => location reward (gained with the sketch). [VERIFY] estimates. */
+    /** Sketch space (0-3) => location reward (gained with the sketch). Verified (misc/component-data-manual.json). */
     public static function sketchLocations(): array
     {
         return [
@@ -1295,7 +1286,7 @@ class ComponentData
             ]];
     }
 
-    /** Library globe "x,y" (researcher position) => reward. [VERIFY] estimates. */
+    /** Library globe "x,y" (researcher position) => reward. Verified (misc/component-data-manual.json). */
     public static function libraryGlobes(): array
     {
         return [

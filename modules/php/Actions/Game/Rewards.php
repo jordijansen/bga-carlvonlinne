@@ -97,6 +97,9 @@ class Rewards
         }
         return match ($type) {
             'lecture_two' => clienttranslate('lectures on two different tracks'),
+            'letter_draw' => clienttranslate('a letter from the deck'),
+            'letter_send' => clienttranslate('send a written letter'),
+            'sketch_trigger' => clienttranslate('trigger a sketch'),
             'location_reward' => clienttranslate('a visited location\'s reward'),
             'buy_sample' => clienttranslate('a visited location\'s sample'),
             'research_corner' => clienttranslate('research a sample corner'),
