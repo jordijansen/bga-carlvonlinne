@@ -1200,80 +1200,50 @@ class ComponentData
     public static function mapPaths(): array
     {
         return [[
-                'between' => ['Borlänge', 'Åre'],
+                'between' => ['Boden', 'Gällivare'],
+                'cost' => 3,
+            ], [
+                'between' => ['Boden', 'sketch2'],
                 'cost' => 0,
             ], [
-                'between' => ['Borlänge', 'sketch3'],
-                'cost' => 0,
+                'between' => ['Boden', 'sketch3'],
+                'cost' => 1,
             ], [
                 'between' => ['Borlänge', 'Lund'],
                 'cost' => 0,
             ], [
-                'between' => ['Jokkmokk', 'Tärnaby'],
+                'between' => ['Borlänge', 'Åre'],
+                'cost' => 2,
+            ], [
+                'between' => ['Gällivare', 'sketch0'],
+                'cost' => 0,
+            ], [
+                'between' => ['Jokkmokk', 'Boden'],
                 'cost' => 0,
             ], [
                 'between' => ['Jokkmokk', 'Gällivare'],
                 'cost' => 0,
             ], [
-                'between' => ['Jokkmokk', 'sketch1'],
+                'between' => ['Jokkmokk', 'Tärnaby'],
                 'cost' => 3,
+            ], [
+                'between' => ['Jokkmokk', 'sketch1'],
+                'cost' => 1,
+            ], [
+                'between' => ['Tärnaby', 'Åre'],
+                'cost' => 2,
             ], [
                 'between' => ['Umeå', 'Boden'],
                 'cost' => 0,
             ], [
-                'between' => ['Umeå', 'Uppsala'],
-                'cost' => 0,
-            ], [
-                'between' => ['Umeå', 'sketch2'],
-                'cost' => 1,
-            ], [
                 'between' => ['Umeå', 'sketch3'],
-                'cost' => 0,
-            ], [
-                'between' => ['Tärnaby', 'Åre'],
-                'cost' => 0,
-            ], [
-                'between' => ['Tärnaby', 'sketch1'],
-                'cost' => 0,
-            ], [
-                'between' => ['Tärnaby', 'sketch2'],
-                'cost' => 2,
-            ], [
-                'between' => ['Boden', 'Gällivare'],
-                'cost' => 0,
-            ], [
-                'between' => ['Boden', 'Uppsala'],
-                'cost' => 0,
-            ], [
-                'between' => ['Boden', 'sketch0'],
-                'cost' => 0,
-            ], [
-                'between' => ['Boden', 'sketch1'],
-                'cost' => 0,
-            ], [
-                'between' => ['Boden', 'sketch2'],
-                'cost' => 1,
-            ], [
-                'between' => ['Gällivare', 'sketch0'],
-                'cost' => 0,
-            ], [
-                'between' => ['Gällivare', 'sketch1'],
-                'cost' => 0,
-            ], [
-                'between' => ['Uppsala', 'sketch3'],
                 'cost' => 0,
             ], [
                 'between' => ['Uppsala', 'Lund'],
                 'cost' => 0,
             ], [
-                'between' => ['Åre', 'sketch2'],
+                'between' => ['Uppsala', 'sketch3'],
                 'cost' => 0,
-            ], [
-                'between' => ['Åre', 'sketch3'],
-                'cost' => 1,
-            ], [
-                'between' => ['sketch0', 'sketch1'],
-                'cost' => 3,
             ], [
                 'between' => ['sketch1', 'sketch2'],
                 'cost' => 1,
@@ -1283,6 +1253,12 @@ class ComponentData
             ], [
                 'between' => ['sketch3', 'Lund'],
                 'cost' => 0,
+            ], [
+                'between' => ['Åre', 'sketch2'],
+                'cost' => 0,
+            ], [
+                'between' => ['Åre', 'sketch3'],
+                'cost' => 1,
             ]];
     }
 

@@ -25,6 +25,7 @@ A developer ruling can later be upgraded to Publisher / BGG; keep the old source
 | R12 | Investigating a sketch location without a sketch | p.11 |
 | R13 | Order of research rewards | p.12 |
 | R14 | Explore from Lund | p.10 |
+| R15 | Moving back to Lund | p.10 |
 
 ## R1 Sketch refill with an explorer on the location
 - **Question**: p.11 says both "If there is any player's explorer (including yours), draw a random sketch tile from the supply" and "If there is an explorer token on the sketch location, do not refill the sketch there". Which applies at the end of the turn?
@@ -95,3 +96,8 @@ A developer ruling can later be upgraded to Publisher / BGG; keep the old source
 - **Question**: Movement is optional (p.10), but Lund has nothing to investigate. May a player explore and stay in Lund?
 - **Answer**: No: an explore from Lund must move (to any affordable adjacent location).
 - **Source**: Developer, 2026-12-15. Code: `ExploreAction` (no "stay" in Lund).
+
+## R15 Moving back to Lund
+- **Question**: Lund is the explorers' start (p.6). May an explorer move back to Lund later?
+- **Answer**: No: Lund can't be entered again; moves only go to adjacent sample / sketch locations.
+- **Source**: Developer, 2026-12-15. Code: `MapRules::affordableMoves`.

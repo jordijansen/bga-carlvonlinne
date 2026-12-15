@@ -9,7 +9,7 @@ use Bga\Games\carlvonlinne\Objects\MapRules;
 
 $paths = [['between' => ['Lund', 'Borlänge'], 'cost' => 0], ['between' => ['Borlänge', 'Åre'], 'cost' => 2], ['between' => ['sketch3', 'Borlänge'], 'cost' => 0]];
 check('neighbours both directions', MapRules::neighbours('Borlänge', $paths), ['Lund' => 0, 'Åre' => 2, 'sketch3' => 0]);
-check('pay the path cost first: 1 coin is not enough for 2', MapRules::affordableMoves('Borlänge', $paths, 1), ['Lund' => 0, 'sketch3' => 0]);
+check('pay the path cost first: 1 coin is not enough for 2; never back to Lund (R15)', MapRules::affordableMoves('Borlänge', $paths, 1), ['sketch3' => 0]);
 check('sample location', MapRules::isSampleLocation('Åre'), true);
 check('Lund is not a sample location', MapRules::isSampleLocation('Lund'), false);
 check('sketch space index', MapRules::sketchSpace('sketch3'), 3);
@@ -47,3 +47,5 @@ check('R14: no affordable move from Lund: stay (dead end guard)', MapRules::canS
 check('R14: every path out of Lund is free', array_values(array_unique(MapRules::neighbours('Lund', ComponentData::mapPaths()))), [0]);
 check('R11: first visit, location without tile: one-time reward still due',
     [MapRules::isSampleLocation('Åre'), MapRules::hasVisited([], 7), count(MapRules::freeOneTimeSpaces([])) > 0], [true, false, true]);
+check('R15: no move back to Lund', array_key_exists('Lund', MapRules::affordableMoves('Borlänge', $paths, 5)), false);
+check('user: Uppsala and Umeå are not adjacent', array_key_exists('Umeå', MapRules::neighbours('Uppsala', ComponentData::mapPaths())), false);

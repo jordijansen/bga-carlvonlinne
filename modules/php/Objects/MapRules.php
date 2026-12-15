@@ -28,10 +28,14 @@ class MapRules
         return $result;
     }
 
-    /** Moves the player can pay for (paying the path's cost first, p.10). @return array<string, int> node => cost */
+    /**
+     * Moves the player can pay for (paying the path's cost first, p.10): adjacent nodes only, never back to the start
+     * (Lund, SpecialRulings R15). @return array<string, int> node => cost
+     */
     public static function affordableMoves(string $node, array $paths, int $coins): array
     {
-        return array_filter(self::neighbours($node, $paths), fn($cost) => $cost <= $coins);
+        return array_filter(self::neighbours($node, $paths), fn($cost, $to) => $cost <= $coins && $to !== Constants::MAP_START,
+            ARRAY_FILTER_USE_BOTH);
     }
 
     /**

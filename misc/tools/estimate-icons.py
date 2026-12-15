@@ -186,10 +186,8 @@ def sketches(raster):
 def board_map(raster):
     """Map data (board % coordinates, as misc/slots.json): per sample location the reward beside its name and its 4
     one-time rewards (slots mapOneTimeRewards), per sketch space its location reward, and the path graph.
-    Paths are raster art without a vector trace: the graph is a geometric estimate (Delaunay neighbours, long edges
-    dropped); each path cost icon is assigned to the edge passing closest to it. Low confidence: check the preview."""
+    Paths are raster art without a vector trace: detected as dotted lines between the location rings (dotted_paths)."""
     import numpy as np
-    from scipy.spatial import Delaunay
     doc = pymupdf.open(A / 'Linne - Board V34.pdf')
     page = doc[0]
     t = page.trimbox
@@ -226,34 +224,12 @@ def board_map(raster):
         else:
             location_reward[loc] = {**est, 'distance': round(dist, 1)}
 
-    # path graph: nodes = sample locations (tile centre), sketch spaces, Lund
-    nodes = {s['name']: centre(s['box']) for s in slots['mapSamples']['slots']}
+    # path graph: nodes = the coloured location rings (mapLocationRings), sketch spaces and Lund
+    rings = {r['id']: centre(r['box']) for r in slots.get('mapLocationRings', {}).get('slots', []) if not r['id'].startswith('sketch')}
+    nodes = {s['name']: rings.get(s['name'], centre(s['box'])) for s in slots['mapSamples']['slots']}
     nodes.update({f'sketch{i}': c for i, c in enumerate(sketch_spaces)})
     nodes['Lund'] = centre(slots['lund']['slots'][0]['box'])
-    keys = list(nodes)
-    # aspect: board % in x and y differ in scale (the board is ~3.4x wider than tall)
-    aspect = t.width / t.height
-    pts = np.array([[nodes[k][0] * aspect, nodes[k][1]] for k in keys])
-    edges = set()
-    for simplex in Delaunay(pts).simplices:
-        for a, b in ((0, 1), (1, 2), (0, 2)):
-            edges.add(tuple(sorted((int(simplex[a]), int(simplex[b])))))
-    lengths = {e: float(np.linalg.norm(pts[e[0]] - pts[e[1]])) for e in edges}
-    limit = 2.0 * float(np.median(list(lengths.values())))
-    edges = [e for e in edges if lengths[e] <= limit]
-
-    def seg_dist(p, a, b):
-        ab, ap = b - a, p - a
-        u = max(0.0, min(1.0, float(ap @ ab) / float(ab @ ab)))
-        return float(np.linalg.norm(ap - u * ab))
-    cost = {}
-    for icon in path_icons:
-        p = np.array([icon['at'][0] * aspect, icon['at'][1]])
-        e = min(edges, key=lambda e: seg_dist(p, pts[e[0]], pts[e[1]]))
-        cost[e] = icon['cost']
-    paths = [{'between': [keys[a], keys[b]], 'cost': cost.get((a, b), 0), 'confidence': 'low',
-              'source': 'Delaunay neighbour' + (', nearest edge to a cost icon' if (a, b) in cost else '')}
-             for a, b in sorted(edges)]
+    paths = dotted_paths(nodes, path_icons)
     return {
         'mapLocations': [{'location': loc, 'reward': (location_reward.get(loc) or {}).get('reward'),
                           'oneTime': [(o or {}).get('reward') for o in one_time[loc]],
@@ -266,6 +242,84 @@ def board_map(raster):
         'mapNodes': {k: [round(v[0], 2), round(v[1], 2)] for k, v in nodes.items()},
         'pathCostIcons': [{'at': i['at'], 'cost': i['cost']} for i in path_icons],
     }
+
+
+# pairs the user reported as not adjacent (a dotted line runs past, but they don't connect)
+NOT_ADJACENT = [{'Uppsala', 'Umeå'}]
+
+
+def dotted_paths(nodes, path_icons):
+    """Paths = the dotted lines between location rings (user, P3). On img/cvl-board-map.webp, per pair of nodes the
+    straight line between the rings is scored by the periodicity of its brightness (dots: autocorrelation peak at a
+    6-30 px spacing, best of small sideways offsets). Pairs whose line runs through another ring are skipped. Edges
+    under a path cost icon are kept first; then the others from the strongest down (score >= 0.33), skipping any that
+    cross an edge already kept (a map is planar). Low confidence: check misc/previews/icons-map.jpg."""
+    import numpy as np
+    from scipy import ndimage
+    sec = json.loads((ROOT / 'misc/sprites.json').read_text())['cvl-board-map']['section']
+    img = np.asarray(Image.open(ROOT / 'img/cvl-board-map.webp').convert('L'), dtype=float)
+    H, W = img.shape
+    px = {k: ((x - sec[0]) / sec[2] * W, (y - sec[1]) / sec[3] * H) for k, (x, y) in nodes.items()}
+    radius = {k: 56 if k == 'Lund' else 45 if k.startswith('sketch') else 40 for k in px}
+    keys = list(px)
+
+    def seg_dist(p, a, b):
+        a, b, p = np.array(a), np.array(b), np.array(p)
+        ab = b - a
+        u = max(0.0, min(1.0, float((p - a) @ ab) / float(ab @ ab)))
+        return float(np.linalg.norm(p - (a + u * ab)))
+
+    def score(i, j):
+        (x1, y1), (x2, y2) = px[i], px[j]
+        d = float(np.hypot(x2 - x1, y2 - y1))
+        t0, t1 = (radius[i] + 8) / d, 1 - (radius[j] + 8) / d
+        if t1 <= t0:
+            return 0.0
+        ts = np.linspace(t0, t1, int(d * (t1 - t0)))
+        nx, ny = -(y2 - y1) / d, (x2 - x1) / d
+        best = 0.0
+        for off in range(-10, 11, 2):
+            prof = ndimage.map_coordinates(img, [y1 + (y2 - y1) * ts + ny * off, x1 + (x2 - x1) * ts + nx * off], order=1)
+            prof = prof - ndimage.uniform_filter1d(prof, 25)
+            p = prof - prof.mean()
+            ac = np.correlate(p, p, 'full')[len(p) - 1:]
+            ac /= ac[0] + 1e-9
+            best = max(best, float(ac[6:31].max()) if len(ac) > 31 else 0.0)
+        return best
+
+    cand = []
+    for a in range(len(keys)):
+        for b in range(a + 1, len(keys)):
+            i, j = keys[a], keys[b]
+            if np.hypot(*np.subtract(px[i], px[j])) > 480:
+                continue
+            if any(seg_dist(px[k], px[i], px[j]) < radius[k] + 5 for k in keys if k not in (i, j)):
+                continue
+            if {i, j} in NOT_ADJACENT:
+                continue
+            cand.append((score(i, j), i, j))
+
+    def crosses(e, f):
+        if len({e[1], e[2], f[1], f[2]}) < 4:
+            return False
+        p1, p2, p3, p4 = [np.array(px[n]) for n in (e[1], e[2], f[1], f[2])]
+        side = lambda a, b, c: np.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]))
+        return side(p1, p2, p3) != side(p1, p2, p4) and side(p3, p4, p1) != side(p3, p4, p2)
+
+    costs = {}
+    for icon in path_icons:
+        ix = ((icon['at'][0] - sec[0]) / sec[2] * W, (icon['at'][1] - sec[1]) / sec[3] * H)
+        e = min(cand, key=lambda e: seg_dist(ix, px[e[1]], px[e[2]]))
+        costs[(e[1], e[2])] = icon['cost']
+    chosen = []
+    for e in sorted(cand, key=lambda e: (-((e[1], e[2]) in costs), -e[0])):
+        if (e[1], e[2]) not in costs and e[0] < 0.33:
+            continue
+        if not any(crosses(e, f) for f in chosen):
+            chosen.append(e)
+    return [{'between': [e[1], e[2]], 'cost': costs.get((e[1], e[2]), 0), 'confidence': 'low',
+             'source': f'dotted line score {e[0]:.2f}' + (', cost icon on it' if (e[1], e[2]) in costs else '')}
+            for e in sorted(chosen, key=lambda e: (e[1], e[2]))]
 
 
 def library_globes(raster):
