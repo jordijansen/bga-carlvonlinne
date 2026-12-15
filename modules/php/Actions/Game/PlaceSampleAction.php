@@ -9,12 +9,13 @@ use Bga\Games\carlvonlinne\Actions\Action;
 use Bga\Games\carlvonlinne\Commands\Game\MoveTilesCommand;
 use Bga\Games\carlvonlinne\Constants;
 use Bga\Games\carlvonlinne\Game;
+use Bga\Games\carlvonlinne\Objects\LibraryRules;
 use stdClass;
 
 /**
  * Place a new sample (starting sample, SpecialRulings R10; a bought sample, p.11) in the library: any empty space, any
  * orientation (rotation 0-3, quarter turns clockwise), fixed afterwards. Corner rewards touching the researcher are
- * gained and marked. Input: space ("c,r"), rotation (0-3).
+ * gained and marked. Input: space ("c_r", see LibraryRules::fromInput), rotation (0-3).
  */
 class PlaceSampleAction extends Action
 {
@@ -40,7 +41,7 @@ class PlaceSampleAction extends Action
 
     public function do(?object $input)
     {
-        $space = (string)($input->space ?? '');
+        $space = LibraryRules::fromInput($input->space ?? '');
         $rotation = (int)($input->rotation ?? -1);
         if (!in_array($space, Library::freeSpaces($this->playerId), true) || $rotation < 0 || $rotation > 3) {
             throw new VisibleSystemException('Invalid library space or orientation');

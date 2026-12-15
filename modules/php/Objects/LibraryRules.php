@@ -18,6 +18,15 @@ class LibraryRules
     const array SPACES = ['0,0', '1,0', '0,1', '1,1'];
     const int MAX_SAMPLES = 4;
 
+    /**
+     * A library space / globe from client input: the client sends "c_r" (BGA rejects a comma in the JSON action input:
+     * "input is not a valid JSON"); stored as "c,r".
+     */
+    public static function fromInput(mixed $value): string
+    {
+        return str_replace('_', ',', (string)$value);
+    }
+
     /** The printed corner index shown at a corner position of a sample turned `rotation` quarter turns clockwise. */
     public static function printedCorner(int $position, int $rotation): int
     {

@@ -36,3 +36,4 @@ check('1 of 2: not yet', LibraryRules::isFullyResearched($sample['corners'], [2]
 check('free spaces', LibraryRules::freeSpaces(['0,0', '1,1']), ['1,0', '0,1']);
 check('full library', LibraryRules::freeSpaces(LibraryRules::SPACES), []);
 check('knowledge corner reward', LibraryRules::cornerReward('knowledge_soil'), ['type' => 'knowledge_soil', 'amount' => 1]);
+check('client input without comma', LibraryRules::fromInput('1_0'), '1,0');

@@ -17,7 +17,7 @@ use stdClass;
 /**
  * One research (p.12): move the researcher one space orthogonally (SpecialRulings R4), gain the globe's reward
  * (every time), and research every touching uncovered sample corner (cover + reward; fully researched samples leave
- * the library, p.13). Input: globe ("x,y", adjacent).
+ * the library, p.13). Input: globe ("x_y", adjacent; see LibraryRules::fromInput).
  */
 class ResearchAction extends Action
 {
@@ -36,7 +36,7 @@ class ResearchAction extends Action
 
     public function do(?object $input)
     {
-        $globe = (string)($input->globe ?? '');
+        $globe = LibraryRules::fromInput($input->globe ?? '');
         if (!in_array($globe, LibraryRules::researcherMoves(Library::researcher($this->playerId)), true)) {
             throw new VisibleSystemException('Invalid researcher move');
         }

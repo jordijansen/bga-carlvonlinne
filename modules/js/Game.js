@@ -1154,7 +1154,7 @@ class PlayerPerformAction extends UndoGameState {
         const spaceIds = args.spaces.map(s => Table.librarySpaceId(playerId, s));
         const place = (id) => {
             const space = args.spaces[spaceIds.indexOf(id)];
-            this.perform({ space, rotation });
+            this.perform({ space: space.replace(',', '_'), rotation }); // no comma in the input: see LibraryRules::fromInput
         };
         const preview = (r) => {
             if (!tile) {
@@ -1213,9 +1213,9 @@ class PlayerPerformAction extends UndoGameState {
         for (const { globe, reward } of args.globes) {
             ids[Table.globeId(playerId, globe)] = globe;
             const r = typeof reward === 'string' ? { type: reward, amount: 1 } : reward;
-            this.addActionButton(r ? `${r.amount} ${iconHtml(r.type)}` : globe, () => this.perform({ globe }), { id: `cvl-globe-button-${globe.replace(',', '-')}` });
+            this.addActionButton(r ? `${r.amount} ${iconHtml(r.type)}` : globe, () => this.perform({ globe: globe.replace(',', '_') }), { id: `cvl-globe-button-${globe.replace(',', '-')}` });
         }
-        this.select(Object.keys(ids), (id) => this.perform({ globe: ids[id] }));
+        this.select(Object.keys(ids), (id) => this.perform({ globe: ids[id].replace(',', '_') }));
     }
     /** Pick a tile where it is on the table (e.g. an upgraded lens in the display). */
     initPickTile(tileIds) {
