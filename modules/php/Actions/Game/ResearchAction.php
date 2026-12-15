@@ -6,7 +6,6 @@ namespace Bga\Games\carlvonlinne\Actions\Game;
 
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\carlvonlinne\Actions\Action;
-use Bga\Games\carlvonlinne\Commands\GainActionsCommand;
 use Bga\Games\carlvonlinne\Commands\Game\SetTableDataCommand;
 use Bga\Games\carlvonlinne\Constants;
 use Bga\Games\carlvonlinne\Game;
@@ -45,13 +44,13 @@ class ResearchAction extends Action
         $pieces[(string)$this->playerId]['researcher'] = $globe;
         $game->commandManager->addCommand($this->playerId, new SetTableDataCommand(Constants::PIECES, 'pieces', $pieces,
             clienttranslate('${player_name} moves their researcher'), ['playerId' => $this->playerId]));
-        // corners first on the newest stack, then the globe reward: "any order, resolve each separately" (p.12)
-        $reward = ComponentData::libraryGlobes()[$globe] ?? null;
-        if ($reward !== null) {
-            $game->commandManager->addCommand($this->playerId, new GainActionsCommand($this->playerId, null,
-                [new GainRewardAction($this->playerId, Rewards::normalise($reward))]));
+        // the globe reward and every corner reward, in the order the player chooses (p.12, SpecialRulings R13)
+        $globeReward = ComponentData::libraryGlobes()[$globe] ?? null;
+        $rewards = Library::researchCorners($this->playerId);
+        if ($globeReward !== null) {
+            array_unshift($rewards, Rewards::normalise($globeReward));
         }
-        Library::researchCorners($this->playerId);
+        ResolveRewardsAction::queue($this->playerId, $rewards);
         parent::do($input);
     }
 

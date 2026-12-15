@@ -170,7 +170,7 @@ class GainRewardAction extends Action
             [, $tileId, $corner] = explode(':', $type);
             $value = Library::samples($this->playerId)[(int)$tileId]['corners'][(int)$corner] ?? null;
             if ($value !== null) {
-                Library::cover($this->playerId, [[(int)$tileId, (int)$corner, $value]]);
+                $follow = array_map(fn($r) => new GainRewardAction($this->playerId, $r), Library::cover($this->playerId, [[(int)$tileId, (int)$corner, $value]]));
             }
         } elseif ($type === 'explore' || $type === 'research') {
             $follow = LensAction::basicActions($this->playerId, $type === 'explore' ? Constants::LENS_EXPLORE : Constants::LENS_RESEARCH, $amount);

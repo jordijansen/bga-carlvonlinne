@@ -33,6 +33,12 @@ class ExploreAction extends Action
             Game::$instance->playerCounters[Constants::COUNTER_COINS]->get($this->playerId));
     }
 
+    /** SpecialRulings R14: an explore from Lund must move (unless no move is affordable). */
+    private function canStay(): bool
+    {
+        return $this->explorer() !== Constants::MAP_START || !$this->moves();
+    }
+
     public function getActionDescription(): string
     {
         return clienttranslate('explore: move your explorer (optional), then investigate');
@@ -44,7 +50,7 @@ class ExploreAction extends Action
         foreach ($this->moves() as $node => $cost) {
             $moves[] = ['node' => $node, 'key' => MapRules::inputKey($node), 'cost' => $cost];
         }
-        return ['explorer' => $this->explorer(), 'moves' => $moves];
+        return ['explorer' => $this->explorer(), 'moves' => $moves, 'canStay' => $this->canStay()];
     }
 
     public function do(?object $input)
@@ -52,7 +58,7 @@ class ExploreAction extends Action
         $game = Game::$instance;
         $node = MapRules::fromInputKey((string)($input->node ?? ''));
         $moves = $this->moves();
-        if ($node !== '' && !array_key_exists($node, $moves)) {
+        if (($node !== '' && !array_key_exists($node, $moves)) || ($node === '' && !$this->canStay())) {
             throw new VisibleSystemException('Invalid move');
         }
         $at = $this->explorer();
@@ -92,7 +98,7 @@ class ExploreAction extends Action
 
     public function zombie()
     {
-        $options = ['', ...array_map(fn($n) => MapRules::inputKey((string)$n), array_keys($this->moves()))];
+        $options = [...($this->canStay() ? [''] : []), ...array_map(fn($n) => MapRules::inputKey((string)$n), array_keys($this->moves()))];
         $input = new stdClass();
         $input->node = $options[bga_rand(0, count($options) - 1)];
         $this->do($input);

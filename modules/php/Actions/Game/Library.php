@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Bga\Games\carlvonlinne\Actions\Game;
 
-use Bga\Games\carlvonlinne\Commands\GainActionsCommand;
 use Bga\Games\carlvonlinne\Commands\Game\MoveTilesCommand;
 use Bga\Games\carlvonlinne\Commands\Game\SetTableDataCommand;
 use Bga\Games\carlvonlinne\Constants;
@@ -38,14 +37,16 @@ class Library
     }
 
     /**
-     * The researcher (on its globe) researches every touching uncovered corner: cover it (marker), queue its reward,
-     * then remove the samples that became fully researched (p.12-13). Rewards resolve right after, one by one.
+     * The researcher (on its globe) researches every touching uncovered corner: cover it (marker) and remove the
+     * samples that became fully researched (p.12-13). Returns the corner rewards; the caller queues them (the player
+     * chooses the order, SpecialRulings R13).
+     * @return array<int, array{type: string, amount: int}>
      */
-    public static function researchCorners(int $playerId): void
+    public static function researchCorners(int $playerId): array
     {
         $found = LibraryRules::uncoveredCornersAt(self::researcher($playerId), self::samples($playerId),
             (array)Game::$instance->globals->get(Constants::COVERED_CORNERS, []));
-        self::cover($playerId, $found);
+        return self::cover($playerId, $found);
     }
 
     /** Every uncovered corner with knowledge or a reward in the library: [tileId, printed corner, value]. */
@@ -64,21 +65,22 @@ class Library
     }
 
     /**
-     * Cover corners with markers and queue their rewards; fully researched samples leave the library.
+     * Cover corners with markers; fully researched samples leave the library. Returns the corner rewards (not queued).
      * @param array<int, array{0: int, 1: int, 2: mixed}> $found [tileId, printed corner, value]
+     * @return array<int, array{type: string, amount: int}>
      */
-    public static function cover(int $playerId, array $found): void
+    public static function cover(int $playerId, array $found): array
     {
         $game = Game::$instance;
         $samples = self::samples($playerId);
         $covered = (array)$game->globals->get(Constants::COVERED_CORNERS, []);
         if (!$found) {
-            return;
+            return [];
         }
         $rewards = [];
         foreach ($found as [$tileId, $corner, $value]) {
             $covered[$tileId] = array_values(array_unique([...array_map('intval', (array)($covered[$tileId] ?? [])), $corner]));
-            $rewards[] = new GainRewardAction($playerId, LibraryRules::cornerReward($value));
+            $rewards[] = LibraryRules::cornerReward($value);
         }
         $game->commandManager->addCommand($playerId, new SetTableDataCommand(Constants::COVERED_CORNERS, 'coveredCorners', $covered,
             clienttranslate('${player_name} researches ${count} sample corner(s)'), ['playerId' => $playerId, 'count' => count($found)]));
@@ -95,7 +97,6 @@ class Library
             }
             $game->commandManager->addCommand($playerId, new SetTableDataCommand(Constants::COVERED_CORNERS, 'coveredCorners', $covered));
         }
-        // rewards on a newer stack: they resolve right after this step (in corner order; any order is allowed, p.12)
-        $game->commandManager->addCommand($playerId, new GainActionsCommand($playerId, null, array_reverse($rewards)));
+        return $rewards;
     }
 }

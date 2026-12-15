@@ -21,6 +21,10 @@ A developer ruling can later be upgraded to Publisher / BGG; keep the old source
 | R8 | Number of lens slots | p.22 |
 | R9 | Instrument bonus before the lens action | p.8 |
 | R10 | Starting sample placement | p.5 |
+| R11 | One-time reward at a location without a sample tile | p.10 |
+| R12 | Investigating a sketch location without a sketch | p.11 |
+| R13 | Order of research rewards | p.12 |
+| R14 | Explore from Lund | p.10 |
 
 ## R1 Sketch refill with an explorer on the location
 - **Question**: p.11 says both "If there is any player's explorer (including yours), draw a random sketch tile from the supply" and "If there is an explorer token on the sketch location, do not refill the sketch there". Which applies at the end of the turn?
@@ -71,3 +75,23 @@ A developer ruling can later be upgraded to Publisher / BGG; keep the old source
 - **Question**: p.5 step 11: "Place your starting sample tile on one of the positions marked on the left side of the sample". Which spaces, which orientation, and are corner rewards gained?
 - **Answer**: The player may place it on any library space, in any orientation. If a corner reward then touches their researcher, they mark it and gain the reward (as when taking a sample, p.10).
 - **Source**: Developer, 2026-12-15. To implement in P3 (needs the sample corner data); until then setup uses the first space, unrotated.
+
+## R11 One-time reward at a location without a sample tile
+- **Question**: p.10: "When you stop for the first time on a location with a sample tile" you gain a one-time reward. Does a first stop still give it when the location's tile is gone (sample deck ran out)?
+- **Answer**: Yes: the one-time reward belongs to the location, with or without a sample tile.
+- **Source**: Developer, 2026-12-15. Code: `ExploreAction::do` (no tile check).
+
+## R12 Investigating a sketch location without a sketch
+- **Question**: p.11: investigating a sketch location gives a sketch and the location reward. What if no sketch lies there (not refilled because an explorer stood there, R1)?
+- **Answer**: The player gains the location reward and a random sketch from the supply.
+- **Source**: Developer, 2026-12-15. Code: `InvestigateAction::investigateSketch` (the random draw can't be undone).
+
+## R13 Order of research rewards
+- **Question**: p.12: "You may take the rewards in any order". Who decides the order of the globe reward and the corner rewards?
+- **Answer**: The player chooses the order; each reward (with everything it triggers) resolves before the next. Also for the corners gained when placing a sample.
+- **Source**: Developer, 2026-12-15. Code: `ResolveRewardsAction`.
+
+## R14 Explore from Lund
+- **Question**: Movement is optional (p.10), but Lund has nothing to investigate. May a player explore and stay in Lund?
+- **Answer**: No: an explore from Lund must move (to any affordable adjacent location).
+- **Source**: Developer, 2026-12-15. Code: `ExploreAction` (no "stay" in Lund).

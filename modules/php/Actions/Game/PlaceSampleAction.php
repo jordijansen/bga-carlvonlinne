@@ -49,7 +49,7 @@ class PlaceSampleAction extends Action
         Game::$instance->commandManager->addCommand($this->playerId, new MoveTilesCommand($this->playerId,
             [[$this->tileId, Constants::LOCATION_LIBRARY, (string)$this->playerId, $space, $rotation]],
             clienttranslate('${player_name} places a sample in their library'), []));
-        Library::researchCorners($this->playerId);
+        ResolveRewardsAction::queue($this->playerId, Library::researchCorners($this->playerId));
         parent::do($input);
     }
 

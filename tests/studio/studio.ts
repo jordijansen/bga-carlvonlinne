@@ -267,6 +267,8 @@ export async function takeOneStep(game: Frame) {
             return performInput(game, {space: action.actionArgs.spaces[0].space});
         case 'InvestigateAction':
             return performInput(game, {choice: 'reward'});
+        case 'ResolveRewardsAction':
+            return performInput(game, {index: 0});
         case 'ResearchAction':
             return performInput(game, {globe: action.actionArgs.globes[0].globe.replace(',', '_')});
         case 'Choose1Action':

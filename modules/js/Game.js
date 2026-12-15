@@ -1035,6 +1035,9 @@ class PlayerPerformAction extends UndoGameState {
                 case 'ResearchAction':
                     this.initResearch(args.action.actionArgs);
                     break;
+                case 'ResolveRewardsAction':
+                    this.initResolveRewards(args.action.actionArgs);
+                    break;
             }
             if (args.action.canSkip) {
                 this.addActionButton(_('Skip'), () => this.bga.actions.performAction('actSkipAction', { actionId: args.action.id }), { color: 'secondary', classes: 'jj-skip-button' });
@@ -1207,6 +1210,12 @@ class PlayerPerformAction extends UndoGameState {
             this.addActionButton(`${_('Take the sample')} (${args.cost} ${iconHtml('container')})`, () => this.perform({ choice: 'sample' }), { id: 'cvl-investigate-sample' });
             this.select([`cvl-tile-${args.sampleTileId}`], () => this.perform({ choice: 'sample' }));
         }
+    }
+    /** Several rewards at once (SpecialRulings R13): the player picks which one resolves first. */
+    initResolveRewards(args) {
+        args.rewards.forEach((reward, index) => {
+            this.addActionButton(`${reward.amount} ${iconHtml(reward.type)}`, () => this.perform({ index }), { id: `cvl-resolve-${index}` });
+        });
     }
     /** Research: click an adjacent globe for the researcher (its reward in the button). */
     initResearch(args) {

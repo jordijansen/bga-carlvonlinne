@@ -7,6 +7,7 @@ namespace Bga\Games\carlvonlinne\Actions\Game;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\carlvonlinne\Actions\Action;
 use Bga\Games\carlvonlinne\Commands\GainActionsCommand;
+use Bga\Games\carlvonlinne\Commands\Game\MoveTilesCommand;
 use Bga\Games\carlvonlinne\Constants;
 use Bga\Games\carlvonlinne\Game;
 use Bga\Games\carlvonlinne\Objects\ComponentData;
@@ -17,7 +18,7 @@ use stdClass;
  * The investigation of an explore (p.11):
  *  - sample location: gain the reward beside the location's name OR pay the sample's containers to take it into the
  *    library (max 4 samples). Input: choice "reward" | "sample".
- *  - sketch location: gain the sketch (if one lies there) and the location reward. No choice.
+ *  - sketch location: gain the sketch (none there: a random one, SpecialRulings R12) and the location reward. No choice.
  */
 class InvestigateAction extends Action
 {
@@ -40,9 +41,38 @@ class InvestigateAction extends Action
             && Game::$instance->playerCounters[Constants::COUNTER_CONTAINERS]->get($this->playerId) >= (int)($sample->getData()['cost'] ?? 0);
     }
 
+    /** Why the sample can't be taken (shown on the disabled button), or null. */
+    private function sampleBlocked(): ?string
+    {
+        $sample = $this->sample();
+        if ($sample === null) {
+            return clienttranslate('No sample at this location');
+        }
+        if (!Library::freeSpaces($this->playerId)) {
+            return clienttranslate('Your library is full (4 samples)');
+        }
+        if (Game::$instance->playerCounters[Constants::COUNTER_CONTAINERS]->get($this->playerId) < (int)($sample->getData()['cost'] ?? 0)) {
+            return clienttranslate('Not enough containers');
+        }
+        return null;
+    }
+
+    /** Only a sample location with a sample tile offers a choice (also when the sample can't be taken: the reason shows). */
     public function isAutoResolve(): bool
     {
-        return MapRules::sketchSpace($this->node) !== null || !$this->canTakeSample();
+        return MapRules::sketchSpace($this->node) !== null || $this->sample() === null;
+    }
+
+    /** R12: an empty sketch location draws a random sketch: not undoable. */
+    public function canBeUndone(): bool
+    {
+        $space = MapRules::sketchSpace($this->node);
+        return $space === null || Game::$instance->tiles->countItemsInLocation([Constants::LOCATION_SKETCH_SPACE, (string)$space]) > 0;
+    }
+
+    public function confirmationWarning()
+    {
+        return clienttranslate('A random sketch is drawn: you can\'t undo this.');
     }
 
     public function getActionDescription(): string
@@ -64,6 +94,7 @@ class InvestigateAction extends Action
             'sampleTileId' => $sample?->id,
             'cost' => (int)($sample?->getData()['cost'] ?? 0),
             'canTakeSample' => $this->canTakeSample(),
+            'sampleBlocked' => $this->sampleBlocked(),
         ];
     }
 
@@ -75,6 +106,9 @@ class InvestigateAction extends Action
         } else {
             $choice = $this->isAutoResolve() ? 'reward' : (string)($input->choice ?? '');
             if ($choice === 'sample') {
+                if (!$this->canTakeSample()) {
+                    throw new VisibleSystemException('The sample can not be taken');
+                }
                 Explore::takeSample($this->playerId, $this->sample(), true);
             } elseif ($choice === 'reward') {
                 $this->gain(ComponentData::mapLocations()[$this->node]['reward'] ?? null);
@@ -92,6 +126,13 @@ class InvestigateAction extends Action
         $sketch = $game->tiles->getItemsInLocation([Constants::LOCATION_SKETCH_SPACE, (string)$space])->first();
         if ($sketch) {
             Explore::gainSketch($this->playerId, $sketch->id);
+        } else {
+            // SpecialRulings R12: no sketch there, a random one from the supply (not undoable: canBeUndone)
+            $drawn = $game->tiles->pickItem(Constants::LOCATION_SKETCH_DECK, [Constants::LOCATION_SKETCHES, (string)$this->playerId]);
+            if ($drawn) {
+                MoveTilesCommand::apply($this->playerId, [[$drawn->id, Constants::LOCATION_SKETCHES, (string)$this->playerId, null]],
+                    clienttranslate('${player_name} gains a random sketch'));
+            }
         }
         $this->gain(ComponentData::sketchLocations()[(string)$space] ?? null);
     }
