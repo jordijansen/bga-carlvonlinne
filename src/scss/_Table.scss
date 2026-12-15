@@ -453,3 +453,33 @@
   width: 48px;
   vertical-align: middle;
 }
+
+// sample placement preview on a library space, with rotate buttons floating above it (PlayerPerformAction.initPlaceSample)
+.cvl-slot-library-space {
+  > .cvl-sample-preview {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+  #cvl-rotate-controls {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -100%);
+    z-index: 100;
+    display: flex;
+    gap: 4px;
+
+    .bgabutton {
+      margin: 0;
+      padding: 0;
+      width: 30px;
+      height: 26px;
+      min-width: 0;
+      font-size: 15px;
+      line-height: 26px;
+    }
+  }
+}

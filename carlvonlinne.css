@@ -2514,6 +2514,32 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   vertical-align: middle;
 }
 
+.cvl-slot-library-space > .cvl-sample-preview {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  opacity: 0.9;
+  pointer-events: none;
+}
+.cvl-slot-library-space #cvl-rotate-controls {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -100%);
+  z-index: 100;
+  display: flex;
+  gap: 4px;
+}
+.cvl-slot-library-space #cvl-rotate-controls .bgabutton {
+  margin: 0;
+  padding: 0;
+  width: 30px;
+  height: 26px;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 26px;
+}
+
 :root {
   --icon-scale: 1;
   --display-scale: 1;

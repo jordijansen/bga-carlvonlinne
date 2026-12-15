@@ -184,45 +184,66 @@ export class PlayerPerformAction extends UndoGameState {
      * sample, then click a free library space on the player board.
      */
     private initPlaceSample(args: { tileId: number, spaces: string[] }) {
+        // 1. click a free library space: the sample is previewed there; 2. rotate it with the buttons floating above
+        // it; 3. Confirm. Clicking another space moves the preview.
         const playerId = this.bga.players.getCurrentPlayerId();
         const tile = this.game.gamedatas.tiles.find(t => Number(t.id) === Number(args.tileId));
         let rotation = 0;
+        let space: string | null = null;
+        let confirm: HTMLButtonElement | null = null;
         const spaceIds = args.spaces.map(s => Table.librarySpaceId(playerId, s));
-        const place = (id: string) => {
-            const space = args.spaces[spaceIds.indexOf(id)];
-            this.perform({space: space.replace(',', '_'), rotation}); // no comma in the input: see LibraryRules::fromInput
+        const clear = () => {
+            document.getElementById('cvl-sample-preview')?.remove();
+            document.getElementById('cvl-rotate-controls')?.remove();
         };
-        const preview = (r: number) => {
-            if (!tile) {
-                return `${r * 90}°`;
+        const show = () => {
+            clear();
+            const host = space ? document.getElementById(Table.librarySpaceId(playerId, space)) : null;
+            if (!host || !tile) {
+                return;
             }
             const div = tileSprite(tile, () => 0);
-            div.removeAttribute('id');
-            div.classList.add('cvl-rotation-preview');
-            div.style.rotate = `${r * 90}deg`;
-            return div.outerHTML;
+            div.id = 'cvl-sample-preview';
+            div.classList.add('cvl-sample-preview');
+            div.style.rotate = `${rotation * 90}deg`;
+            host.appendChild(div);
+            host.insertAdjacentHTML('beforeend', `
+                <div id="cvl-rotate-controls">
+                    <button id="cvl-rotate-left" class="bgabutton bgabutton_gray"><i class="fa6 fa6-arrow-rotate-left"></i></button>
+                    <button id="cvl-rotate-right" class="bgabutton bgabutton_gray"><i class="fa6 fa6-arrow-rotate-right"></i></button>
+                </div>`);
+            const rotate = (delta: number) => (e: Event) => {
+                e.stopPropagation();
+                rotation = (rotation + delta + 4) % 4;
+                (document.getElementById('cvl-sample-preview') as HTMLElement).style.rotate = `${rotation * 90}deg`;
+            };
+            document.getElementById('cvl-rotate-left')!.addEventListener('click', rotate(-1));
+            document.getElementById('cvl-rotate-right')!.addEventListener('click', rotate(1));
         };
-        const buttons: HTMLButtonElement[] = [];
-        [0, 1, 2, 3].forEach(r => {
-            buttons.push(this.addActionButton(preview(r), () => {
-                rotation = r;
-                buttons.forEach((b, i) => b.classList.toggle('bgabutton_blue', i === r));
-                buttons.forEach((b, i) => b.classList.toggle('bgabutton_gray', i !== r));
-            }, {id: `cvl-rotation-${r}`, color: r === 0 ? 'primary' : 'secondary'}));
-        });
-        this.select(spaceIds, place, [`cvl-tile-${args.tileId}`]);
+        const pick = (id: string) => {
+            space = args.spaces[spaceIds.indexOf(id)];
+            this.game.table.setSelection(spaceIds.filter(s => s !== id), [id, `cvl-tile-${args.tileId}`]);
+            show();
+            confirm ??= this.addActionButton(_('Confirm placement'), () => {
+                // no comma in the input: see LibraryRules::fromInput
+                this.perform({space: space!.replace(',', '_'), rotation});
+            }, {id: 'cvl-confirm-placement'});
+        };
+        this.select(spaceIds, pick, [`cvl-tile-${args.tileId}`]);
+        this.addExit(clear);
     }
 
     /** Explore: click an adjacent map node to move there (paying the path cost), or stay. */
-    private initExplore(args: { explorer: string, moves: { node: string, key: string, cost: number }[] }) {
+    private initExplore(args: { explorer: string, moves: { node: string, key: string, cost: number }[], canStay: boolean }) {
         // the input is the node's ASCII key (MapRules::inputKey): BGA rejects non-ASCII letters in action input
         const ids: Record<string, string> = {};
         for (const {node, key, cost} of args.moves) {
             ids[Table.nodeId(node)] = key;
-            const name = node.startsWith('sketch') ? _('Sketch location') : node;
-            this.addActionButton(cost ? `${name} (${cost} ${iconHtml('coin')})` : name, () => this.perform({node: key}), {id: `cvl-move-${Table.nodeId(node)}`});
         }
-        this.addActionButton(_('Stay'), () => this.perform({node: ''}), {id: 'cvl-move-stay', color: 'secondary'});
+        // moves are picked on the map only; staying is a button (SpecialRulings R14: not in Lund)
+        if (args.canStay) {
+            this.addActionButton(_('Stay and investigate here'), () => this.perform({node: ''}), {id: 'cvl-move-stay', color: 'secondary'});
+        }
         this.select(Object.keys(ids), (id) => this.perform({node: ids[id]}), [Table.nodeId(args.explorer)]);
     }
 
@@ -259,10 +280,9 @@ export class PlayerPerformAction extends UndoGameState {
     private initResearch(args: { globes: { globe: string, reward: any }[] }) {
         const playerId = this.bga.players.getCurrentPlayerId();
         const ids: Record<string, string> = {};
-        for (const {globe, reward} of args.globes) {
+        // globes are picked on the player board only
+        for (const {globe} of args.globes) {
             ids[Table.globeId(playerId, globe)] = globe;
-            const r = typeof reward === 'string' ? {type: reward, amount: 1} : reward;
-            this.addActionButton(r ? `${r.amount} ${iconHtml(r.type)}` : globe, () => this.perform({globe: globe.replace(',', '_')}), {id: `cvl-globe-button-${globe.replace(',', '-')}`});
         }
         this.select(Object.keys(ids), (id) => this.perform({globe: ids[id].replace(',', '_')}));
     }
