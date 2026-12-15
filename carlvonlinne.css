@@ -2187,7 +2187,18 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   justify-self: stretch;
 }
 
+#cvl-table:has(#cvl-board-area[data-view=garden]) #cvl-board-toolbar {
+  width: calc(940 * var(--board-scale));
+}
+
+#cvl-table:has(#cvl-board-area[data-view=universities]) #cvl-board-toolbar {
+  width: calc(1278 * var(--board-scale));
+}
+
 @container cvl-table (min-width: 1264px) {
+  #cvl-table:has(#cvl-board-area[data-view=all]) #cvl-board-toolbar {
+    width: calc(2270 * var(--board-scale));
+  }
   #cvl-board-area[data-view=all] {
     justify-items: start;
     grid-template-columns: calc(1330 * var(--board-scale)) calc(940 * var(--board-scale));
@@ -2206,6 +2217,9 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   }
 }
 @container cvl-table (min-width: 1975px) {
+  #cvl-table:has(#cvl-board-area[data-view=all]) #cvl-board-toolbar {
+    width: calc(3548 * var(--board-scale));
+  }
   #cvl-board-area[data-view=all] {
     grid-template-columns: calc(1330 * var(--board-scale)) calc(940 * var(--board-scale)) calc(1278 * var(--board-scale));
   }
@@ -2217,6 +2231,9 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   }
 }
 @container cvl-table (min-width: 2384px) {
+  #cvl-table:has(#cvl-board-area[data-view=all]) #cvl-board-toolbar {
+    width: 100%;
+  }
   #cvl-board-area[data-view=all] {
     grid-template-columns: calc(1330 * var(--board-scale)) calc(940 * var(--board-scale)) calc(1278 * var(--board-scale)) minmax(409px, 1fr);
   }
@@ -2225,13 +2242,23 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   }
 }
 #cvl-board-toolbar {
+  --board-scale: calc(740px / 1330);
+  position: relative;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   gap: 12px;
+  width: calc(1330 * var(--board-scale));
+  max-width: 100%;
+  margin: 0 auto;
+  min-height: 34px;
 }
 #cvl-board-toolbar #cvl-round {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
   flex-shrink: 0;
 }
 #cvl-board-toolbar .cvl-board-views {
@@ -2307,11 +2334,11 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   justify-content: center;
   align-content: center;
   gap: 2px;
-  width: 50px !important;
+  width: 60px !important;
   flex: none;
 }
 .cvl-explorers .cvl-piece-explorer {
-  width: 24px;
+  width: 29px;
 }
 
 .cvl-card {

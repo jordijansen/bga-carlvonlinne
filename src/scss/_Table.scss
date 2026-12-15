@@ -92,8 +92,15 @@
   #cvl-displays { justify-self: stretch; }
 }
 
+// toolbar width for the single-section views
+#cvl-table:has(#cvl-board-area[data-view="garden"]) #cvl-board-toolbar { width: calc(940 * var(--board-scale)); }
+#cvl-table:has(#cvl-board-area[data-view="universities"]) #cvl-board-toolbar { width: calc(1278 * var(--board-scale)); }
+
 // map | garden, then university | supplies
 @container cvl-table (min-width: 1264px) {
+  #cvl-table:has(#cvl-board-area[data-view="all"]) #cvl-board-toolbar {
+    width: calc((1330 + 940) * var(--board-scale));
+  }
   #cvl-board-area[data-view="all"] {
     // several columns: a section on a new row starts at the left edge of the section above it
     justify-items: start;
@@ -107,6 +114,9 @@
 
 // map | garden | university, then the supplies on a row of their own
 @container cvl-table (min-width: 1975px) {
+  #cvl-table:has(#cvl-board-area[data-view="all"]) #cvl-board-toolbar {
+    width: calc((1330 + 940 + 1278) * var(--board-scale));
+  }
   #cvl-board-area[data-view="all"] {
     grid-template-columns: calc(1330 * var(--board-scale)) calc(940 * var(--board-scale)) calc(1278 * var(--board-scale));
     #cvl-board-rest { grid-area: 1 / 3; }
@@ -116,6 +126,9 @@
 
 // everything on one row, the supplies as a column on the right
 @container cvl-table (min-width: 2384px) {
+  #cvl-table:has(#cvl-board-area[data-view="all"]) #cvl-board-toolbar {
+    width: 100%;
+  }
   #cvl-board-area[data-view="all"] {
     grid-template-columns: calc(1330 * var(--board-scale)) calc(940 * var(--board-scale)) calc(1278 * var(--board-scale)) minmax(409px, 1fr);
     #cvl-displays { grid-area: 1 / 4; }
@@ -123,14 +136,28 @@
 }
 
 // round + board view buttons on one line; buttons as wide as their label
+// the toolbar is as wide as the board below it (per view and width tier, the same widths as the board grid): the
+// round banner sits on the board's left edge, the view buttons are centred (on the board = on the page)
 #cvl-board-toolbar {
+  --board-scale: calc(740px / 1330);
+  position: relative;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   gap: 12px;
+  width: calc(1330 * var(--board-scale));
+  max-width: 100%;
+  margin: 0 auto;
+  min-height: 34px;
 
-  #cvl-round { flex-shrink: 0; }
+  #cvl-round {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    flex-shrink: 0;
+  }
 
   .cvl-board-views {
     display: flex;
@@ -188,18 +215,18 @@
 
 // explorers on Lund (slot `lund` = the location's art): up to 4 in a 2 x 2 group, centred on it
 // one explorer size across the board (Lund ring, sample location rings and sketch spaces differ in size): fixed px
-// at the board scale, up to 2 per row, centred on the slot (Table.place sets width 100%: overridden)
+// (29 px, user: 1.2x the earlier 24 px), up to 2 per row, centred on the slot (Table.place sets width 100%: overridden)
 .cvl-explorers {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-content: center;
   gap: 2px;
-  width: 50px !important;
+  width: 60px !important;
   flex: none;
 
   .cvl-piece-explorer {
-    width: 24px;
+    width: 29px;
   }
 }
 

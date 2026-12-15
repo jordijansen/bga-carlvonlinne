@@ -153,3 +153,20 @@ for (const width of [1100, 1400, 1700, 2200]) {
         expectNoGameErrors(errors);
     });
 }
+
+/** Toolbar: the round banner on the board's left edge, the view buttons centred on the page (user feedback P3). */
+for (const width of [1100, 1700]) {
+    test(`round banner left-aligned with the board, view buttons centred at ${width} px`, async ({page}) => {
+        await page.setViewportSize({width, height: 1000});
+        const {game, errors} = await openTable(page, tableId());
+        const r = await game.evaluate(() => {
+            const box = (sel: string) => document.querySelector(sel)!.getBoundingClientRect();
+            const map = box('#cvl-board-map'), round = box('#cvl-round'), views = box('.cvl-board-views'), area = box('#cvl-board-area');
+            return {mapLeft: map.left, roundLeft: round.left, viewsCentre: (views.left + views.right) / 2, areaCentre: (area.left + area.right) / 2};
+        });
+        console.log(width, JSON.stringify(r));
+        expect(Math.abs(r.roundLeft - r.mapLeft), 'round banner on the board edge').toBeLessThanOrEqual(2);
+        expect(Math.abs(r.viewsCentre - r.areaCentre), 'view buttons centred').toBeLessThanOrEqual(2);
+        expectNoGameErrors(errors);
+    });
+}
