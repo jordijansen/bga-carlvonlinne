@@ -121,3 +121,30 @@ test('wooden pieces are drawn in the players\' colours, rudder on its cut-out', 
     expect(new Set(columns).size, `each player its own colour ${JSON.stringify(res.players)}`).toBe(columns.length);
     expectNoGameErrors(errors);
 });
+
+/**
+ * "All" board view: a section that wraps to a new row starts at the map's left edge (grid per width tier in
+ * _Table.scss), so the university section sits under the map, not left-aligned with the supplies beside it.
+ */
+for (const width of [1100, 1400, 1700, 2200]) {
+    test(`board sections align with the map at ${width} px`, async ({page}) => {
+        await page.setViewportSize({width, height: 1000});
+        const {game, errors} = await openTable(page, tableId());
+        const boxes = await game.evaluate(() => Object.fromEntries(['cvl-board-map', 'cvl-board-garden', 'cvl-board-rest', 'cvl-displays']
+            .map(id => {
+                const b = document.getElementById(id)!.getBoundingClientRect();
+                return [id, {left: Math.round(b.left), top: Math.round(b.top), right: Math.round(b.right)}];
+            })));
+        console.log(width, JSON.stringify(boxes));
+        const map = boxes['cvl-board-map'];
+        for (const id of ['cvl-board-garden', 'cvl-board-rest']) {
+            const box = boxes[id];
+            if (box.top > map.top + 10) {
+                expect(Math.abs(box.left - map.left), `${id} on a new row starts at the map's left edge`).toBeLessThanOrEqual(1);
+            } else {
+                expect(box.left, `${id} next to the map`).toBeGreaterThanOrEqual(map.right - 1);
+            }
+        }
+        expectNoGameErrors(errors);
+    });
+}

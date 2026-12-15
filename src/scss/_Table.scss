@@ -71,6 +71,55 @@
   }
 }
 
+// "All" view: a grid per width tier instead of free wrapping, so a section on the 2nd row starts at the map's left
+// edge (the university section under the map, the supplies next to it under the garden). Section widths at
+// --board-scale: map 740, garden 523, rest 711 px; the supplies need ~409 px as a column (3 stacked rows).
+// Container queries can't read variables: the tier widths are these sums, hardcoded.
+// a size container can't take its width from its content: it takes the full row of #cvl-game (a centred flex row)
+#cvl-table {
+  container: cvl-table / inline-size;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+#cvl-board-area[data-view="all"] {
+  display: grid;
+  justify-content: center;
+  justify-items: start;
+  // narrow: one column as wide as the map, every section starts at its left edge
+  grid-template-columns: calc(1330 * var(--board-scale));
+
+  #cvl-displays { justify-self: stretch; }
+}
+
+// map | garden, then university | supplies
+@container cvl-table (min-width: 1264px) {
+  #cvl-board-area[data-view="all"] {
+    grid-template-columns: calc(1330 * var(--board-scale)) calc(940 * var(--board-scale));
+    #cvl-board-map { grid-area: 1 / 1; }
+    #cvl-board-garden { grid-area: 1 / 2; }
+    #cvl-board-rest { grid-area: 2 / 1; }
+    #cvl-displays { grid-area: 2 / 2; }
+  }
+}
+
+// map | garden | university, then the supplies on a row of their own
+@container cvl-table (min-width: 1975px) {
+  #cvl-board-area[data-view="all"] {
+    grid-template-columns: calc(1330 * var(--board-scale)) calc(940 * var(--board-scale)) calc(1278 * var(--board-scale));
+    #cvl-board-rest { grid-area: 1 / 3; }
+    #cvl-displays { grid-area: 2 / 1 / 3 / 4; }
+  }
+}
+
+// everything on one row, the supplies as a column on the right
+@container cvl-table (min-width: 2384px) {
+  #cvl-board-area[data-view="all"] {
+    grid-template-columns: calc(1330 * var(--board-scale)) calc(940 * var(--board-scale)) calc(1278 * var(--board-scale)) minmax(409px, 1fr);
+    #cvl-displays { grid-area: 1 / 4; }
+  }
+}
+
 // round + board view buttons on one line; buttons as wide as their label
 #cvl-board-toolbar {
   display: flex;
@@ -377,4 +426,9 @@
   vertical-align: middle;
   // negative vertical margin: the bigger icon doesn't make log lines / buttons taller
   margin: -0.5em 0.1em;
+}
+
+// turn order deck: the counter at the bottom centre, inside the deck (bga-cards centres it on the bottom edge)
+#cvl-turn-order-deck .bga-cards_card-counter {
+  top: calc(var(--bga-cards_card-counter_top) - var(--bga-cards_card-counter_size));
 }

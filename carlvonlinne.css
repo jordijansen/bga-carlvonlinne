@@ -2111,6 +2111,58 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   min-width: calc(60px + 3 * var(--cvl-supply-item) + 18px);
 }
 
+#cvl-table {
+  container: cvl-table/inline-size;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+#cvl-board-area[data-view=all] {
+  display: grid;
+  justify-content: center;
+  justify-items: start;
+  grid-template-columns: calc(1330 * var(--board-scale));
+}
+#cvl-board-area[data-view=all] #cvl-displays {
+  justify-self: stretch;
+}
+
+@container cvl-table (min-width: 1264px) {
+  #cvl-board-area[data-view=all] {
+    grid-template-columns: calc(1330 * var(--board-scale)) calc(940 * var(--board-scale));
+  }
+  #cvl-board-area[data-view=all] #cvl-board-map {
+    grid-area: 1/1;
+  }
+  #cvl-board-area[data-view=all] #cvl-board-garden {
+    grid-area: 1/2;
+  }
+  #cvl-board-area[data-view=all] #cvl-board-rest {
+    grid-area: 2/1;
+  }
+  #cvl-board-area[data-view=all] #cvl-displays {
+    grid-area: 2/2;
+  }
+}
+@container cvl-table (min-width: 1975px) {
+  #cvl-board-area[data-view=all] {
+    grid-template-columns: calc(1330 * var(--board-scale)) calc(940 * var(--board-scale)) calc(1278 * var(--board-scale));
+  }
+  #cvl-board-area[data-view=all] #cvl-board-rest {
+    grid-area: 1/3;
+  }
+  #cvl-board-area[data-view=all] #cvl-displays {
+    grid-area: 2/1/3/4;
+  }
+}
+@container cvl-table (min-width: 2384px) {
+  #cvl-board-area[data-view=all] {
+    grid-template-columns: calc(1330 * var(--board-scale)) calc(940 * var(--board-scale)) calc(1278 * var(--board-scale)) minmax(409px, 1fr);
+  }
+  #cvl-board-area[data-view=all] #cvl-displays {
+    grid-area: 1/4;
+  }
+}
 #cvl-board-toolbar {
   display: flex;
   flex-wrap: nowrap;
@@ -2434,6 +2486,10 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   width: 2.2em;
   vertical-align: middle;
   margin: -0.5em 0.1em;
+}
+
+#cvl-turn-order-deck .bga-cards_card-counter {
+  top: calc(var(--bga-cards_card-counter_top) - var(--bga-cards_card-counter_size));
 }
 
 :root {
