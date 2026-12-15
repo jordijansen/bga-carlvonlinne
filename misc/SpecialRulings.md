@@ -19,6 +19,8 @@ A developer ruling can later be upgraded to Publisher / BGG; keep the old source
 | R6 | Upgraded lens effects | p.18 |
 | R7 | Final university track space taken | p.9 |
 | R8 | Number of lens slots | p.22 |
+| R9 | Instrument bonus before the lens action | p.8 |
+| R10 | Starting sample placement | p.5 |
 
 ## R1 Sketch refill with an explorer on the location
 - **Question**: p.11 says both "If there is any player's explorer (including yours), draw a random sketch tile from the supply" and "If there is an explorer token on the sketch location, do not refill the sketch there". Which applies at the end of the turn?
@@ -52,10 +54,20 @@ A developer ruling can later be upgraded to Publisher / BGG; keep the old source
 
 ## R7 Final university track space taken
 - **Question**: p.9: once a player reaches the final space of a track, "no other player may enter that space afterward". What happens to the lectures of a player who would move onto or past it?
-- **Answer**: Their speech token stops on the space before the final one; the extra lectures are lost. Track bonuses are gained when a token enters their space ("reaches a bonus space").
-- **Source**: Developer, 2026-12-14. Code: `TrackRules::advanceLecture`, `bonusesReached`.
+- **Answer**: The final space is space 16 (the space below the 4× multiplier). Only the first player to reach it may enter it, and scores the 4× multiplier. Every other player can't move beyond space 15; their extra lectures are lost. Track bonuses are gained when a token enters their space ("reaches a bonus space").
+- **Source**: Developer, 2026-12-14; space 16 / 4× confirmed by the developer 2026-12-15. Code: `TrackRules::advanceLecture`, `bonusesReached`, `multiplier`.
 
 ## R8 Number of lens slots
 - **Question**: p.22: excess lenses are discarded in the income phase, but the rulebook doesn't state the number of slots.
 - **Answer**: 6 slots (the 6 notches on the player board). The p.22 example agrees: 2 upgraded lenses → 8 lenses, 1 locked in the crate, 7 in the slots → discard 1.
 - **Source**: Developer, 2026-12-14. Code: `RoundRules::LENS_SLOTS`.
+
+## R9 Instrument bonus before the lens action
+- **Question**: p.8: when a lens is placed, the player gains the instrument's bonus and takes the lens's action. In which order?
+- **Answer**: First the covered reward (the instrument bonus, with everything it triggers, e.g. a new lens from taxonomy), then the lens's action.
+- **Source**: Developer, 2026-12-15. Code: `ChooseLensAction::do` (bonus on a newer stack than `LensAction`).
+
+## R10 Starting sample placement
+- **Question**: p.5 step 11: "Place your starting sample tile on one of the positions marked on the left side of the sample". Which spaces, which orientation, and are corner rewards gained?
+- **Answer**: The player may place it on any library space, in any orientation. If a corner reward then touches their researcher, they mark it and gain the reward (as when taking a sample, p.10).
+- **Source**: Developer, 2026-12-15. To implement in P3 (needs the sample corner data); until then setup uses the first space, unrotated.

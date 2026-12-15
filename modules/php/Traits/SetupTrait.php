@@ -220,7 +220,8 @@ trait SetupTrait
             }
             // 10-11. random starting book + matching starting sample in the library.
             // The player may choose one of the marked library spaces (estimate: left column, misc/icon-estimates.json);
-            // TODO P2: the choice as a first action. Until then the first marked space.
+            // TODO P3 (SpecialRulings R10): the player places it on any library space, in any orientation, as a first
+            // action (corner rewards touching the researcher are gained; needs the corner data). Until then the first space.
             $book = $startingBooks[$i];
             $this->cards->moveItem($this->getComponent($this->cards, Constants::CARD_BOOK, $book), [Constants::LOCATION_UNWRITTEN_BOOKS, $pid]);
             $sample = SetupRules::startingSampleForBook($book);

@@ -102,16 +102,18 @@ class ChooseLensAction extends Action
             ['lens' => $tile->type === Constants::TILE_BASIC_LENS ? $tile->typeArg : 'lens',
                 'instrument_name' => Rewards::instrumentName($instrument), 'times' => $times, 'i18n' => ['instrument_name']]));
 
-        $follow = [new LensAction($this->playerId, $lensAction, $tile->type === Constants::TILE_UPGRADED_LENS ? $tile->typeArg : null, $times)];
+        // SpecialRulings R9: first the instrument bonus (with all its follow-ups, e.g. a new lens), then the lens action.
+        // Separate stacks: the newest stack runs first, so the bonus goes on a newer stack than the lens action.
+        $game->commandManager->addCommand($this->playerId, new GainActionsCommand($this->playerId, null,
+            [new LensAction($this->playerId, $lensAction, $tile->type === Constants::TILE_UPGRADED_LENS ? $tile->typeArg : null, $times)]));
         $bonus = match ($instrument) {
             Constants::INSTRUMENT_GLASSES => new GainRewardAction($this->playerId, ['type' => 'taxonomy', 'amount' => 3]),
             Constants::INSTRUMENT_MAGNIFIER => new GainRewardAction($this->playerId, ['type' => 'tool_or_container', 'amount' => 1]),
             default => $game->tiles->countItemsInLocation(Constants::LOCATION_TURN_ORDER_STACK) > 0 ? new TurnOrderTokenAction($this->playerId) : null,
         };
         if ($bonus) {
-            $follow[] = $bonus;
+            $game->commandManager->addCommand($this->playerId, new GainActionsCommand($this->playerId, null, [$bonus]));
         }
-        $game->commandManager->addCommand($this->playerId, new GainActionsCommand($this->playerId, null, $follow));
 
         parent::do($input);
     }

@@ -22,6 +22,9 @@ check('advance', TrackRules::advanceLecture(2, 3, 16, false), 5);
 check('stop at the end', TrackRules::advanceLecture(14, 5, 16, false), 16);
 check('last space taken: stop one before', TrackRules::advanceLecture(14, 5, 16, true), 15);
 check('already one before the taken end: no move', TrackRules::advanceLecture(15, 2, 16, true), 15);
+// SpecialRulings R7: space 16 (4x) for the first player only; the others stop on 15 and keep 3x
+check('R7: first player on space 16 scores 4x', TrackRules::multiplier($green['multipliers'], TrackRules::advanceLecture(12, 9, 16, false)), 4);
+check('R7: others stop on 15 with 3x', TrackRules::multiplier($green['multipliers'], TrackRules::advanceLecture(12, 9, 16, true)), 3);
 check('past the 1x space: 1x', TrackRules::multiplier(ComponentData::universityTracks()['orange']['multipliers'], 2), 1);
 check('start space: no multiplier', TrackRules::multiplier($green['multipliers'], 0), 0);
 check('last space: 4x', TrackRules::multiplier($green['multipliers'], 16), 4);
