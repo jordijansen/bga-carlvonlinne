@@ -64,7 +64,7 @@
       "amount": 1
      },
      "confidence": "high",
-     "source": "raster match \"Green track lecture\" distance 0.9"
+     "source": "raster match \"Green track lecture | (Binomial nomenclature\" distance 0.9"
     },
     {
      "space": 3,
@@ -102,7 +102,7 @@
       "amount": 1
      },
      "confidence": "high",
-     "source": "raster match \"(Fixity of species)\" distance 0.9"
+     "source": "raster match \"Purple track lecture | (Fixity of species)\" distance 0.9"
     },
     {
      "space": 3,
@@ -140,7 +140,7 @@
       "amount": 1
      },
      "confidence": "high",
-     "source": "raster match \"Orange track lecture\" distance 0.8"
+     "source": "raster match \"Orange track lecture | (Comparison)\" distance 0.8"
     },
     {
      "space": 3,
@@ -196,35 +196,7 @@
   {
    "track": "green",
    "spaces": 16,
-   "bonuses": [
-    {
-     "space": 3,
-     "reward": {
-      "type": "coin",
-      "amount": 2
-     },
-     "confidence": "medium",
-     "source": "raster match \"same art as the turn order coin\" distance 0.0"
-    },
-    {
-     "space": 9,
-     "reward": {
-      "type": "tool",
-      "amount": 1
-     },
-     "confidence": "medium",
-     "source": "raster match \"Tools\" distance 12.3"
-    },
-    {
-     "space": 14,
-     "reward": {
-      "type": "container",
-      "amount": 1
-     },
-     "confidence": "medium",
-     "source": "raster match \"Container\" distance 13.4"
-    }
-   ],
+   "bonuses": [],
    "multipliers": {
     "1": 1,
     "7": 2,
@@ -287,24 +259,6 @@
      },
      "confidence": "medium",
      "source": "raster match \"Tools\" distance 12.3"
-    },
-    {
-     "space": 9,
-     "reward": {
-      "type": "container",
-      "amount": 1
-     },
-     "confidence": "medium",
-     "source": "raster match \"Container\" distance 13.4"
-    },
-    {
-     "space": 14,
-     "reward": {
-      "type": "coin",
-      "amount": 2
-     },
-     "confidence": "medium",
-     "source": "raster match \"same art as the turn order coin\" distance 0.0"
     }
    ],
    "multipliers": {
@@ -315,6 +269,1899 @@
    },
    "confidence": "medium",
    "source": "multiplier labels (1x-4x) mapped to the nearest space; the last space is the exclusive 4x space (rulebook p.9). Coin amount 2 matches the rulebook p.9 example (3 green lectures -> 2 coins)"
+  }
+ ],
+ "samples": [
+  {
+   "typeArg": 1,
+   "corners": [
+    "knowledge_anatomy",
+    {
+     "type": "taxonomy",
+     "amount": 2
+    },
+    "knowledge_environment",
+    "knowledge_behavior"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | anatomy\" distance 3.8 margin 10.8"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Taxonomy step(s)\" distance 7.3 margin 14.2"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | environment\" distance 3.8 margin 11.5"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | behavior\" distance 3.6 margin 11.0"
+    }
+   ],
+   "cost": 3
+  },
+  {
+   "typeArg": 2,
+   "corners": [
+    null,
+    "knowledge_behavior",
+    {
+     "type": "turn_order",
+     "amount": 1
+    },
+    "knowledge_anatomy"
+   ],
+   "confidence": "low",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | behavior\" distance 3.6 margin 11.0"
+    },
+    {
+     "confidence": "low",
+     "source": "raster \"Turn order token\" distance 31.7 margin 0.9"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | anatomy\" distance 3.8 margin 10.8"
+    }
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 3,
+   "corners": [
+    "knowledge_anatomy",
+    null,
+    {
+     "type": "lecture_purple",
+     "amount": 2
+    },
+    "knowledge_environment"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | anatomy\" distance 3.8 margin 10.8"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Purple track lecture | (Fixity of species)\" distance 1.1 margin 22.3"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | environment\" distance 3.8 margin 11.5"
+    }
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 4,
+   "corners": [
+    null,
+    "knowledge_behavior",
+    "knowledge_environment",
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | behavior\" distance 3.6 margin 11.0"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | environment\" distance 3.8 margin 11.5"
+    },
+    null
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 5,
+   "corners": [
+    "knowledge_environment",
+    null,
+    {
+     "type": "taxonomy",
+     "amount": 2
+    },
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | environment\" distance 3.8 margin 11.5"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Taxonomy step(s)\" distance 7.3 margin 14.2"
+    },
+    null
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 6,
+   "corners": [
+    {
+     "type": "coin",
+     "amount": 2
+    },
+    "knowledge_behavior",
+    "knowledge_environment",
+    "knowledge_anatomy"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"coin (same art as the turn order coin)\" distance 0.0 margin 99.0"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | behavior\" distance 3.6 margin 11.0"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | environment\" distance 3.8 margin 11.5"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | anatomy\" distance 3.8 margin 10.8"
+    }
+   ],
+   "cost": 3
+  },
+  {
+   "typeArg": 7,
+   "corners": [
+    "knowledge_behavior",
+    {
+     "type": "location_reward",
+     "amount": 1
+    },
+    "knowledge_behavior",
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | behavior\" distance 3.6 margin 11.0"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Location reward | (not one-time reward)\" distance 7.1 margin 22.3"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | behavior\" distance 3.6 margin 11.0"
+    },
+    null
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 8,
+   "corners": [
+    "knowledge_behavior",
+    null,
+    "knowledge_environment",
+    {
+     "type": "lecture_orange",
+     "amount": 2
+    }
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | behavior\" distance 3.6 margin 11.0"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | environment\" distance 3.8 margin 11.5"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Orange track lecture | (Comparison)\" distance 1.0 margin 14.3"
+    }
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 9,
+   "corners": [
+    null,
+    "knowledge_environment",
+    "knowledge_anatomy",
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | environment\" distance 3.8 margin 11.5"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | anatomy\" distance 3.8 margin 10.8"
+    },
+    null
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 10,
+   "corners": [
+    {
+     "type": "lecture_any",
+     "amount": 2
+    },
+    null,
+    "knowledge_environment",
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Any track\" distance 0.8 margin 99.0"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | environment\" distance 3.8 margin 11.5"
+    },
+    null
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 11,
+   "corners": [
+    "knowledge_behavior",
+    "knowledge_anatomy",
+    "knowledge_environment",
+    {
+     "type": "coin",
+     "amount": 2
+    }
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | behavior\" distance 3.6 margin 11.0"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | anatomy\" distance 3.8 margin 10.8"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | environment\" distance 3.8 margin 11.5"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"coin (same art as the turn order coin)\" distance 0.0 margin 99.0"
+    }
+   ],
+   "cost": 3
+  },
+  {
+   "typeArg": 12,
+   "corners": [
+    null,
+    {
+     "type": "sketch_trigger",
+     "amount": 1
+    },
+    "knowledge_anatomy",
+    "knowledge_environment"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Trigger an | unpublished sketch\" distance 3.0 margin 12.2"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | anatomy\" distance 3.8 margin 10.8"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | environment\" distance 3.8 margin 11.5"
+    }
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 13,
+   "corners": [
+    "knowledge_behavior",
+    {
+     "type": "lecture_green",
+     "amount": 2
+    },
+    null,
+    "knowledge_anatomy"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | behavior\" distance 3.6 margin 11.0"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green track lecture | (Binomial nomenclature\" distance 1.0 margin 17.5"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | anatomy\" distance 3.8 margin 10.8"
+    }
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 14,
+   "corners": [
+    null,
+    {
+     "type": "lecture_green",
+     "amount": 1
+    },
+    {
+     "type": "lecture_orange",
+     "amount": 1
+    },
+    "knowledge_anatomy"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Green track lecture | (Binomial nomenclature\" distance 1.0 margin 17.5"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Orange track lecture | (Comparison)\" distance 1.0 margin 14.3"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | anatomy\" distance 3.8 margin 10.8"
+    }
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 15,
+   "corners": [
+    "knowledge_anatomy",
+    "knowledge_behavior",
+    null,
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | anatomy\" distance 3.8 margin 10.8"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | behavior\" distance 3.6 margin 11.0"
+    },
+    null,
+    null
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 16,
+   "corners": [
+    "knowledge_growth",
+    "knowledge_structure",
+    "knowledge_soil",
+    {
+     "type": "taxonomy",
+     "amount": 2
+    }
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | growth\" distance 4.2 margin 8.8"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | structure\" distance 4.2 margin 8.1"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | soil\" distance 4.3 margin 8.4"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Taxonomy step(s)\" distance 7.3 margin 14.2"
+    }
+   ],
+   "cost": 3
+  },
+  {
+   "typeArg": 17,
+   "corners": [
+    "knowledge_soil",
+    "knowledge_growth",
+    "knowledge_structure",
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | soil\" distance 4.3 margin 8.4"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | growth\" distance 4.2 margin 8.8"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | structure\" distance 4.2 margin 8.1"
+    },
+    null
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 18,
+   "corners": [
+    {
+     "type": "container",
+     "amount": 1
+    },
+    "knowledge_growth",
+    "knowledge_structure",
+    null
+   ],
+   "confidence": "low",
+   "cornerSources": [
+    {
+     "confidence": "low",
+     "source": "raster \"Container\" distance 23.3 margin 1.6"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | growth\" distance 4.2 margin 8.8"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | structure\" distance 4.2 margin 8.1"
+    },
+    null
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 19,
+   "corners": [
+    null,
+    {
+     "type": "lecture_any",
+     "amount": 1
+    },
+    {
+     "type": "taxonomy",
+     "amount": 1
+    },
+    "knowledge_soil"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Any track\" distance 0.8 margin 99.0"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Taxonomy step(s)\" distance 7.3 margin 14.2"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | soil\" distance 4.3 margin 8.4"
+    }
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 20,
+   "corners": [
+    "knowledge_growth",
+    null,
+    "knowledge_soil",
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | growth\" distance 4.2 margin 8.8"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | soil\" distance 4.3 margin 8.4"
+    },
+    null
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 21,
+   "corners": [
+    {
+     "type": "taxonomy",
+     "amount": 2
+    },
+    "knowledge_growth",
+    {
+     "type": "lecture_any",
+     "amount": 2
+    },
+    "knowledge_structure"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Taxonomy step(s)\" distance 7.3 margin 14.2"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | growth\" distance 4.2 margin 8.8"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Any track\" distance 0.8 margin 99.0"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | structure\" distance 4.2 margin 8.1"
+    }
+   ],
+   "cost": 3
+  },
+  {
+   "typeArg": 22,
+   "corners": [
+    null,
+    "knowledge_soil",
+    "knowledge_structure",
+    {
+     "type": "turn_order",
+     "amount": 1
+    }
+   ],
+   "confidence": "low",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | soil\" distance 4.3 margin 8.4"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | structure\" distance 4.2 margin 8.1"
+    },
+    {
+     "confidence": "low",
+     "source": "raster \"Turn order token\" distance 31.7 margin 0.9"
+    }
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 23,
+   "corners": [
+    null,
+    "knowledge_structure",
+    {
+     "type": "coin",
+     "amount": 2
+    },
+    "knowledge_soil"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | structure\" distance 4.2 margin 8.1"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"coin (same art as the turn order coin)\" distance 0.0 margin 99.0"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | soil\" distance 4.3 margin 8.4"
+    }
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 24,
+   "corners": [
+    null,
+    "knowledge_structure",
+    {
+     "type": "lecture_any",
+     "amount": 2
+    },
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | structure\" distance 4.2 margin 8.1"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Any track\" distance 0.8 margin 99.0"
+    },
+    null
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 25,
+   "corners": [
+    null,
+    null,
+    "knowledge_growth",
+    "knowledge_soil"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | growth\" distance 4.2 margin 8.8"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | soil\" distance 4.3 margin 8.4"
+    }
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 26,
+   "corners": [
+    {
+     "type": "coin",
+     "amount": 2
+    },
+    "knowledge_growth",
+    {
+     "type": "container",
+     "amount": 1
+    },
+    "knowledge_soil"
+   ],
+   "confidence": "low",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"coin (same art as the turn order coin)\" distance 0.0 margin 99.0"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | growth\" distance 4.2 margin 8.8"
+    },
+    {
+     "confidence": "low",
+     "source": "raster \"Container\" distance 23.3 margin 1.6"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | soil\" distance 4.3 margin 8.4"
+    }
+   ],
+   "cost": 3
+  },
+  {
+   "typeArg": 27,
+   "corners": [
+    null,
+    "knowledge_structure",
+    "knowledge_growth",
+    "knowledge_soil"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | structure\" distance 4.2 margin 8.1"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | growth\" distance 4.2 margin 8.8"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | soil\" distance 4.3 margin 8.4"
+    }
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 28,
+   "corners": [
+    null,
+    "knowledge_structure",
+    {
+     "type": "location_reward",
+     "amount": 1
+    },
+    "knowledge_soil"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | structure\" distance 4.2 margin 8.1"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Location reward | (not one-time reward)\" distance 7.1 margin 22.3"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | soil\" distance 4.3 margin 8.4"
+    }
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 29,
+   "corners": [
+    "knowledge_growth",
+    null,
+    {
+     "type": "coin",
+     "amount": 2
+    },
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | growth\" distance 4.2 margin 8.8"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"coin (same art as the turn order coin)\" distance 0.0 margin 99.0"
+    },
+    null
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 30,
+   "corners": [
+    null,
+    "knowledge_growth",
+    null,
+    "knowledge_soil"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | growth\" distance 4.2 margin 8.8"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | soil\" distance 4.3 margin 8.4"
+    }
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 31,
+   "corners": [
+    "knowledge_development",
+    {
+     "type": "sketch_trigger",
+     "amount": 1
+    },
+    "knowledge_morphology",
+    {
+     "type": "location_reward",
+     "amount": 1
+    }
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | development\" distance 6.0 margin 6.4"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Trigger an | unpublished sketch\" distance 3.0 margin 12.2"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | morphology\" distance 5.8 margin 5.7"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Location reward | (not one-time reward)\" distance 7.1 margin 22.3"
+    }
+   ],
+   "cost": 3
+  },
+  {
+   "typeArg": 32,
+   "corners": [
+    "knowledge_development",
+    "knowledge_nutrition",
+    {
+     "type": "lecture_purple",
+     "amount": 2
+    },
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | development\" distance 6.0 margin 6.4"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | nutrition\" distance 5.8 margin 5.6"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Purple track lecture | (Fixity of species)\" distance 1.1 margin 22.3"
+    },
+    null
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 33,
+   "corners": [
+    "knowledge_development",
+    null,
+    "knowledge_nutrition",
+    {
+     "type": "lecture_green",
+     "amount": 2
+    }
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | development\" distance 6.0 margin 6.4"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | nutrition\" distance 5.8 margin 5.6"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Green track lecture | (Binomial nomenclature\" distance 1.0 margin 17.5"
+    }
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 34,
+   "corners": [
+    null,
+    "knowledge_nutrition",
+    null,
+    "knowledge_morphology"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | nutrition\" distance 5.8 margin 5.6"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | morphology\" distance 5.8 margin 5.7"
+    }
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 35,
+   "corners": [
+    null,
+    null,
+    "knowledge_development",
+    "knowledge_morphology"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | development\" distance 6.0 margin 6.4"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | morphology\" distance 5.8 margin 5.7"
+    }
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 36,
+   "corners": [
+    {
+     "type": "container",
+     "amount": 1
+    },
+    "knowledge_nutrition",
+    {
+     "type": "lecture_orange",
+     "amount": 2
+    },
+    "knowledge_morphology"
+   ],
+   "confidence": "low",
+   "cornerSources": [
+    {
+     "confidence": "low",
+     "source": "raster \"Container\" distance 23.3 margin 1.6"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | nutrition\" distance 5.8 margin 5.6"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Orange track lecture | (Comparison)\" distance 1.0 margin 14.3"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | morphology\" distance 5.8 margin 5.7"
+    }
+   ],
+   "cost": 3
+  },
+  {
+   "typeArg": 37,
+   "corners": [
+    "knowledge_morphology",
+    null,
+    {
+     "type": "location_reward",
+     "amount": 1
+    },
+    "knowledge_development"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | morphology\" distance 5.8 margin 5.7"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Location reward | (not one-time reward)\" distance 7.1 margin 22.3"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | development\" distance 6.0 margin 6.4"
+    }
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 38,
+   "corners": [
+    null,
+    "knowledge_nutrition",
+    {
+     "type": "turn_order",
+     "amount": 1
+    },
+    "knowledge_development"
+   ],
+   "confidence": "low",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | nutrition\" distance 5.8 margin 5.6"
+    },
+    {
+     "confidence": "low",
+     "source": "raster \"Turn order token\" distance 31.7 margin 0.9"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | development\" distance 6.0 margin 6.4"
+    }
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 39,
+   "corners": [
+    "knowledge_nutrition",
+    "knowledge_development",
+    null,
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | nutrition\" distance 5.8 margin 5.6"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | development\" distance 6.0 margin 6.4"
+    },
+    null,
+    null
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 40,
+   "corners": [
+    null,
+    "knowledge_morphology",
+    null,
+    "knowledge_nutrition"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | morphology\" distance 5.8 margin 5.7"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | nutrition\" distance 5.8 margin 5.6"
+    }
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 41,
+   "corners": [
+    {
+     "type": "lecture_any",
+     "amount": 2
+    },
+    "knowledge_development",
+    "knowledge_nutrition",
+    "knowledge_morphology"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Any track\" distance 0.8 margin 99.0"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | development\" distance 6.0 margin 6.4"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | nutrition\" distance 5.8 margin 5.6"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | morphology\" distance 5.8 margin 5.7"
+    }
+   ],
+   "cost": 3
+  },
+  {
+   "typeArg": 42,
+   "corners": [
+    "knowledge_morphology",
+    {
+     "type": "lecture_purple",
+     "amount": 2
+    },
+    null,
+    "knowledge_nutrition"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | morphology\" distance 5.8 margin 5.7"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Purple track lecture | (Fixity of species)\" distance 1.1 margin 22.3"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | nutrition\" distance 5.8 margin 5.6"
+    }
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 43,
+   "corners": [
+    {
+     "type": "sketch_trigger",
+     "amount": 1
+    },
+    "knowledge_morphology",
+    "knowledge_development",
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Trigger an | unpublished sketch\" distance 3.0 margin 12.2"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | morphology\" distance 5.8 margin 5.7"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | development\" distance 6.0 margin 6.4"
+    },
+    null
+   ],
+   "cost": 2
+  },
+  {
+   "typeArg": 44,
+   "corners": [
+    null,
+    "knowledge_nutrition",
+    null,
+    "knowledge_morphology"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | nutrition\" distance 5.8 margin 5.6"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | morphology\" distance 5.8 margin 5.7"
+    }
+   ],
+   "cost": 1
+  },
+  {
+   "typeArg": 45,
+   "corners": [
+    "knowledge_nutrition",
+    {
+     "type": "coin",
+     "amount": 2
+    },
+    null,
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | nutrition\" distance 5.8 margin 5.6"
+    },
+    {
+     "confidence": "high",
+     "source": "raster \"coin (same art as the turn order coin)\" distance 0.0 margin 99.0"
+    },
+    null,
+    null
+   ],
+   "cost": 1
+  }
+ ],
+ "startingSamples": [
+  {
+   "typeArg": 1,
+   "corners": [
+    "knowledge_anatomy",
+    null,
+    "knowledge_environment",
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | anatomy\" distance 3.8 margin 10.8"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | environment\" distance 3.8 margin 11.5"
+    },
+    null
+   ]
+  },
+  {
+   "typeArg": 2,
+   "corners": [
+    null,
+    "knowledge_behavior",
+    null,
+    {
+     "type": "lecture_purple",
+     "amount": 2
+    }
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Red knowledge: | behavior\" distance 3.6 margin 11.0"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Purple track lecture | (Fixity of species)\" distance 1.1 margin 22.3"
+    }
+   ]
+  },
+  {
+   "typeArg": 3,
+   "corners": [
+    null,
+    "knowledge_structure",
+    null,
+    "knowledge_growth"
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | structure\" distance 4.2 margin 8.1"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | growth\" distance 4.2 margin 8.8"
+    }
+   ]
+  },
+  {
+   "typeArg": 4,
+   "corners": [
+    "knowledge_structure",
+    null,
+    {
+     "type": "lecture_orange",
+     "amount": 2
+    },
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Green knowledge: | structure\" distance 4.2 margin 8.1"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Orange track lecture | (Comparison)\" distance 1.0 margin 14.3"
+    },
+    null
+   ]
+  },
+  {
+   "typeArg": 5,
+   "corners": [
+    "knowledge_development",
+    null,
+    "knowledge_morphology",
+    null
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | development\" distance 6.0 margin 6.4"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | morphology\" distance 5.8 margin 5.7"
+    },
+    null
+   ]
+  },
+  {
+   "typeArg": 6,
+   "corners": [
+    null,
+    "knowledge_development",
+    null,
+    {
+     "type": "lecture_green",
+     "amount": 2
+    }
+   ],
+   "confidence": "high",
+   "cornerSources": [
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Blue knowledge: | development\" distance 6.0 margin 6.4"
+    },
+    null,
+    {
+     "confidence": "high",
+     "source": "raster \"Green track lecture | (Binomial nomenclature\" distance 1.0 margin 17.5"
+    }
+   ]
+  }
+ ],
+ "sketches": [
+  {
+   "typeArg": 1,
+   "reward": {
+    "type": "lecture_green",
+    "amount": 2
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Green track lecture | (Binomial nomenclature\" distance 0.9 margin 17.5"
+   ]
+  },
+  {
+   "typeArg": 2,
+   "reward": {
+    "type": "container",
+    "amount": 1
+   },
+   "cost": null,
+   "confidence": "low",
+   "sources": [
+    "raster \"Container\" distance 18.9 margin 5.8"
+   ]
+  },
+  {
+   "typeArg": 3,
+   "reward": {
+    "type": "sail",
+    "amount": 1
+   },
+   "cost": [
+    {
+     "type": "pay_coin",
+     "amount": 1
+    }
+   ],
+   "confidence": "low",
+   "sources": [
+    "raster \"One sail action\" distance 4.8 margin 28.4",
+    "raster \"Pay coin(s)\" distance 18.4 margin 3.4"
+   ]
+  },
+  {
+   "typeArg": 4,
+   "reward": {
+    "type": "lecture_green",
+    "amount": 2
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Green track lecture | (Binomial nomenclature\" distance 0.9 margin 17.5"
+   ]
+  },
+  {
+   "typeArg": 5,
+   "reward": {
+    "type": "coin",
+    "amount": 2
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"coin (same art as the turn order coin)\" distance 0.0 margin 99.0"
+   ]
+  },
+  {
+   "typeArg": 6,
+   "reward": {
+    "type": "taxonomy",
+    "amount": 2
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Taxonomy step(s)\" distance 7.1 margin 14.3"
+   ]
+  },
+  {
+   "typeArg": 7,
+   "reward": {
+    "type": "container",
+    "amount": 1
+   },
+   "cost": null,
+   "confidence": "low",
+   "sources": [
+    "raster \"Container\" distance 18.9 margin 5.8"
+   ]
+  },
+  {
+   "typeArg": 8,
+   "reward": {
+    "type": "tool",
+    "amount": 1
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Tools\" distance 4.6 margin 9.0"
+   ]
+  },
+  {
+   "typeArg": 9,
+   "reward": {
+    "type": "location_reward",
+    "amount": 1
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Location reward | (not one-time reward)\" distance 0.9 margin 27.4"
+   ]
+  },
+  {
+   "typeArg": 10,
+   "reward": {
+    "type": "lecture_orange",
+    "amount": 2
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Orange track lecture | (Comparison)\" distance 0.8 margin 14.4"
+   ]
+  },
+  {
+   "typeArg": 11,
+   "reward": [
+    {
+     "type": "tool",
+     "amount": 1
+    },
+    {
+     "type": "letter_send",
+     "amount": 1
+    }
+   ],
+   "cost": null,
+   "confidence": "low",
+   "sources": [
+    "raster \"Tools\" distance 27.7 margin 0.4",
+    "raster \"written letters\" distance 7.7 margin 0.2"
+   ]
+  },
+  {
+   "typeArg": 12,
+   "reward": {
+    "type": "location_reward",
+    "amount": 1
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Location reward | (not one-time reward)\" distance 0.9 margin 27.4"
+   ]
+  },
+  {
+   "typeArg": 13,
+   "reward": {
+    "type": "taxonomy",
+    "amount": 2
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Taxonomy step(s)\" distance 7.1 margin 14.3"
+   ]
+  },
+  {
+   "typeArg": 14,
+   "reward": {
+    "type": "letter_send",
+    "amount": 1
+   },
+   "cost": null,
+   "confidence": "medium",
+   "sources": [
+    "raster \"Send one of your | written letters\" distance 14.7 margin 8.1"
+   ]
+  },
+  {
+   "typeArg": 15,
+   "reward": {
+    "type": "research_corner",
+    "amount": 1
+   },
+   "cost": [
+    {
+     "type": "pay_coin",
+     "amount": 1
+    }
+   ],
+   "confidence": "low",
+   "sources": [
+    "raster \"tile's corner (without | your researcher token)\" distance 14.7 margin 15.4",
+    "raster \"Pay coin(s)\" distance 18.2 margin 3.4"
+   ]
+  },
+  {
+   "typeArg": 16,
+   "reward": {
+    "type": "lecture_purple",
+    "amount": 2
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Purple track lecture | (Fixity of species)\" distance 0.9 margin 22.4"
+   ]
+  },
+  {
+   "typeArg": 17,
+   "reward": {
+    "type": "letter_send",
+    "amount": 1
+   },
+   "cost": null,
+   "confidence": "medium",
+   "sources": [
+    "raster \"Send one of your | written letters\" distance 14.7 margin 8.1"
+   ]
+  },
+  {
+   "typeArg": 18,
+   "reward": {
+    "type": "lecture_any",
+    "amount": 1
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Any track\" distance 0.6 margin 99.0"
+   ]
+  },
+  {
+   "typeArg": 19,
+   "reward": {
+    "type": "lecture_purple",
+    "amount": 2
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Purple track lecture | (Fixity of species)\" distance 0.9 margin 22.4"
+   ]
+  },
+  {
+   "typeArg": 20,
+   "reward": {
+    "type": "research_corner",
+    "amount": 1
+   },
+   "cost": [
+    {
+     "type": "pay_coin",
+     "amount": 1
+    }
+   ],
+   "confidence": "low",
+   "sources": [
+    "raster \"tile's corner (without | your researcher token)\" distance 14.7 margin 15.4",
+    "raster \"Pay coin(s)\" distance 18.2 margin 3.4"
+   ]
+  },
+  {
+   "typeArg": 21,
+   "reward": {
+    "type": "coin",
+    "amount": 2
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"coin (same art as the turn order coin)\" distance 0.0 margin 99.0"
+   ]
+  },
+  {
+   "typeArg": 22,
+   "reward": {
+    "type": "tool",
+    "amount": 1
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Tools\" distance 4.6 margin 9.0"
+   ]
+  },
+  {
+   "typeArg": 23,
+   "reward": {
+    "type": "sail",
+    "amount": 1
+   },
+   "cost": [
+    {
+     "type": "pay_coin",
+     "amount": 1
+    }
+   ],
+   "confidence": "low",
+   "sources": [
+    "raster \"One sail action\" distance 4.8 margin 28.4",
+    "raster \"Pay coin(s)\" distance 18.4 margin 3.4"
+   ]
+  },
+  {
+   "typeArg": 24,
+   "reward": {
+    "type": "location_reward",
+    "amount": 1
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Location reward | (not one-time reward)\" distance 0.9 margin 27.4"
+   ]
+  },
+  {
+   "typeArg": 25,
+   "reward": {
+    "type": "tool",
+    "amount": 1
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Tools\" distance 4.6 margin 9.0"
+   ]
+  },
+  {
+   "typeArg": 26,
+   "reward": {
+    "type": "taxonomy",
+    "amount": 2
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Taxonomy step(s)\" distance 7.1 margin 14.3"
+   ]
+  },
+  {
+   "typeArg": 27,
+   "reward": {
+    "type": "lecture_orange",
+    "amount": 2
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Orange track lecture | (Comparison)\" distance 0.8 margin 14.4"
+   ]
+  },
+  {
+   "typeArg": 28,
+   "reward": {
+    "type": "coin",
+    "amount": 2
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"coin (same art as the turn order coin)\" distance 0.0 margin 99.0"
+   ]
+  },
+  {
+   "typeArg": 29,
+   "reward": {
+    "type": "location_reward",
+    "amount": 1
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Location reward | (not one-time reward)\" distance 0.9 margin 27.4"
+   ]
+  },
+  {
+   "typeArg": 30,
+   "reward": {
+    "type": "letter_send",
+    "amount": 1
+   },
+   "cost": null,
+   "confidence": "medium",
+   "sources": [
+    "raster \"Send one of your | written letters\" distance 14.7 margin 8.1"
+   ]
+  },
+  {
+   "typeArg": 31,
+   "reward": {
+    "type": "taxonomy",
+    "amount": 2
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Taxonomy step(s)\" distance 7.1 margin 14.3"
+   ]
+  },
+  {
+   "typeArg": 32,
+   "reward": [
+    {
+     "type": "tool",
+     "amount": 1
+    },
+    {
+     "type": "letter_send",
+     "amount": 1
+    }
+   ],
+   "cost": null,
+   "confidence": "low",
+   "sources": [
+    "raster \"Tools\" distance 27.7 margin 0.4",
+    "raster \"written letters\" distance 7.7 margin 0.2"
+   ]
+  },
+  {
+   "typeArg": 33,
+   "reward": {
+    "type": "container",
+    "amount": 1
+   },
+   "cost": null,
+   "confidence": "low",
+   "sources": [
+    "raster \"Container\" distance 18.9 margin 5.8"
+   ]
+  },
+  {
+   "typeArg": 34,
+   "reward": {
+    "type": "research_corner",
+    "amount": 1
+   },
+   "cost": [
+    {
+     "type": "pay_coin",
+     "amount": 1
+    }
+   ],
+   "confidence": "low",
+   "sources": [
+    "raster \"tile's corner (without | your researcher token)\" distance 14.7 margin 15.4",
+    "raster \"Pay coin(s)\" distance 18.2 margin 3.4"
+   ]
+  },
+  {
+   "typeArg": 35,
+   "reward": {
+    "type": "lecture_any",
+    "amount": 1
+   },
+   "cost": null,
+   "confidence": "high",
+   "sources": [
+    "raster \"Any track\" distance 0.6 margin 99.0"
+   ]
+  },
+  {
+   "typeArg": 36,
+   "reward": [
+    {
+     "type": "tool",
+     "amount": 1
+    },
+    {
+     "type": "letter_send",
+     "amount": 1
+    }
+   ],
+   "cost": null,
+   "confidence": "low",
+   "sources": [
+    "raster \"Tools\" distance 27.7 margin 0.4",
+    "raster \"written letters\" distance 7.7 margin 0.2"
+   ]
   }
  ],
  "setupCards": [

@@ -12,51 +12,165 @@ class ComponentData
     public static function samples(): array
     {
         return [
-            1 => ['name' => clienttranslate('Harbour Seal'), 'latin' => 'Phoca vitulina', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            2 => ['name' => clienttranslate('Wolverine'), 'latin' => 'Gulo gulo', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            3 => ['name' => clienttranslate('Eurasian Lynx'), 'latin' => 'Lynx lynx', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            4 => ['name' => clienttranslate('Bluethroat'), 'latin' => 'Motacilla svecica', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            5 => ['name' => clienttranslate('Eurasian Golden Oriole'), 'latin' => 'Coracias oriolus', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            6 => ['name' => clienttranslate('Reindeer'), 'latin' => 'Rangifer tarandus', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            7 => ['name' => clienttranslate('European Eel'), 'latin' => 'Anguilla anguilla', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            8 => ['name' => clienttranslate('Common Crane'), 'latin' => 'Ardea grus', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            9 => ['name' => clienttranslate('European Tree Frog'), 'latin' => 'Hyla arborea', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            10 => ['name' => clienttranslate('Eurasian Bullfinch'), 'latin' => 'Loxia pyrrhula', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            11 => ['name' => clienttranslate('European Sturgeon'), 'latin' => 'Acipenser sturio', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            12 => ['name' => clienttranslate('Norway Lemming'), 'latin' => 'Lemmus lemmus', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            13 => ['name' => clienttranslate('Northern Hawk Owl'), 'latin' => 'Strix ulula', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            14 => ['name' => clienttranslate('Short Snouted Seahorse'), 'latin' => 'Hippocampus hippocampus', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            15 => ['name' => clienttranslate('Alpine Newt'), 'latin' => 'Triton alpestris', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            16 => ['name' => clienttranslate('Dwarf Birch'), 'latin' => 'Betula nana', 'realm' => 'plant', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            17 => ['name' => clienttranslate('Lapland Lousewort'), 'latin' => 'Pedicularis lapponica', 'realm' => 'plant', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            18 => ['name' => clienttranslate('Cloudberry'), 'latin' => 'Rubus chamaemorus', 'realm' => 'plant', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            19 => ['name' => clienttranslate('Mountain Avens'), 'latin' => 'Dryas octopetala', 'realm' => 'plant', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            20 => ['name' => clienttranslate('Snow Saxifrage'), 'latin' => 'Saxifraga nivalis', 'realm' => 'plant', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            21 => ['name' => clienttranslate('Scots Pine'), 'latin' => 'Pinus sylvestris', 'realm' => 'plant', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            22 => ['name' => clienttranslate('Lake Quillwort'), 'latin' => 'Isoëtes lacustris', 'realm' => 'plant', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            23 => ['name' => clienttranslate('Madame‘s Cup Lichen'), 'latin' => 'Lichen cocciferus', 'realm' => 'plant', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            24 => ['name' => clienttranslate('Holly'), 'latin' => 'Ilex aquifolium', 'realm' => 'plant', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            25 => ['name' => clienttranslate('Mountain Everlasting'), 'latin' => 'Gnaphalium dioicum', 'realm' => 'plant', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            26 => ['name' => clienttranslate('Rowan'), 'latin' => 'Sorbus aucuparia', 'realm' => 'plant', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            27 => ['name' => clienttranslate('Common Moonwort'), 'latin' => 'Osmunda lunaria', 'realm' => 'plant', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            28 => ['name' => clienttranslate('Flaming Scalycap'), 'latin' => 'Agaricus flammans', 'realm' => 'plant', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            29 => ['name' => clienttranslate('Round-leaved Sundew'), 'latin' => 'Drosera rotundifolia', 'realm' => 'plant', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            30 => ['name' => clienttranslate('Alpine Azalea'), 'latin' => 'Azalea procumbens', 'realm' => 'plant', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            31 => ['name' => clienttranslate('Common Sea Urchin'), 'latin' => 'Echinus esculentus', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            32 => ['name' => clienttranslate('European Rhinoceros Beetle'), 'latin' => 'Oryctes nasicornis', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            33 => ['name' => clienttranslate('Stag Beetle'), 'latin' => 'Scarabeus cervus', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            34 => ['name' => clienttranslate('Old World Swallowtail'), 'latin' => 'Papilio machaon', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            35 => ['name' => clienttranslate('Red Wood Ant'), 'latin' => 'Formica rufa', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            36 => ['name' => clienttranslate('European Crayfish'), 'latin' => 'Astacus astacus', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            37 => ['name' => clienttranslate('Virginea Longhorn Beetle'), 'latin' => 'Gaurotes virginea', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            38 => ['name' => clienttranslate('Elephant Hawk-moth'), 'latin' => 'Deilephila elpenor', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            39 => ['name' => clienttranslate('Banded Darter Dragonfly'), 'latin' => 'Libellula pedemontanum', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            40 => ['name' => clienttranslate('Purple Emperor'), 'latin' => 'Papilio iris', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            41 => ['name' => clienttranslate('Common Sunstar'), 'latin' => 'Asterias papposus', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            42 => ['name' => clienttranslate('Hairy Helicellid'), 'latin' => 'Helix hispida', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            43 => ['name' => clienttranslate('Marbled Orb Weaver'), 'latin' => 'Araneus marmoreus', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            44 => ['name' => clienttranslate('Seven-spotted Lady Beetle'), 'latin' => 'Coccinella septempunctata', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
-            45 => ['name' => clienttranslate('European Honey Bee'), 'latin' => 'Apis mellifera', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => null, 'corners' => null],
+            1 => ['name' => clienttranslate('Harbour Seal'), 'latin' => 'Phoca vitulina', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 3, 'corners' => ['knowledge_anatomy', [
+                'type' => 'taxonomy',
+                'amount' => 2,
+            ], 'knowledge_environment', 'knowledge_behavior']],
+            2 => ['name' => clienttranslate('Wolverine'), 'latin' => 'Gulo gulo', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 2, 'corners' => [null, 'knowledge_behavior', [
+                'type' => 'turn_order',
+                'amount' => 1,
+            ], 'knowledge_anatomy']],
+            3 => ['name' => clienttranslate('Eurasian Lynx'), 'latin' => 'Lynx lynx', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 2, 'corners' => ['knowledge_anatomy', null, [
+                'type' => 'lecture_purple',
+                'amount' => 2,
+            ], 'knowledge_environment']],
+            4 => ['name' => clienttranslate('Bluethroat'), 'latin' => 'Motacilla svecica', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 1, 'corners' => [null, 'knowledge_behavior', 'knowledge_environment', null]],
+            5 => ['name' => clienttranslate('Eurasian Golden Oriole'), 'latin' => 'Coracias oriolus', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 1, 'corners' => ['knowledge_environment', null, [
+                'type' => 'taxonomy',
+                'amount' => 2,
+            ], null]],
+            6 => ['name' => clienttranslate('Reindeer'), 'latin' => 'Rangifer tarandus', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 3, 'corners' => [[
+                'type' => 'coin',
+                'amount' => 2,
+            ], 'knowledge_behavior', 'knowledge_environment', 'knowledge_anatomy']],
+            7 => ['name' => clienttranslate('European Eel'), 'latin' => 'Anguilla anguilla', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 2, 'corners' => ['knowledge_behavior', [
+                'type' => 'location_reward',
+                'amount' => 1,
+            ], 'knowledge_behavior', null]],
+            8 => ['name' => clienttranslate('Common Crane'), 'latin' => 'Ardea grus', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 2, 'corners' => ['knowledge_behavior', null, 'knowledge_environment', [
+                'type' => 'lecture_orange',
+                'amount' => 2,
+            ]]],
+            9 => ['name' => clienttranslate('European Tree Frog'), 'latin' => 'Hyla arborea', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 1, 'corners' => [null, 'knowledge_environment', 'knowledge_anatomy', null]],
+            10 => ['name' => clienttranslate('Eurasian Bullfinch'), 'latin' => 'Loxia pyrrhula', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 1, 'corners' => [[
+                'type' => 'lecture_any',
+                'amount' => 2,
+            ], null, 'knowledge_environment', null]],
+            11 => ['name' => clienttranslate('European Sturgeon'), 'latin' => 'Acipenser sturio', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 3, 'corners' => ['knowledge_behavior', 'knowledge_anatomy', 'knowledge_environment', [
+                'type' => 'coin',
+                'amount' => 2,
+            ]]],
+            12 => ['name' => clienttranslate('Norway Lemming'), 'latin' => 'Lemmus lemmus', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 2, 'corners' => [null, [
+                'type' => 'sketch_trigger',
+                'amount' => 1,
+            ], 'knowledge_anatomy', 'knowledge_environment']],
+            13 => ['name' => clienttranslate('Northern Hawk Owl'), 'latin' => 'Strix ulula', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 2, 'corners' => ['knowledge_behavior', [
+                'type' => 'lecture_green',
+                'amount' => 2,
+            ], null, 'knowledge_anatomy']],
+            14 => ['name' => clienttranslate('Short Snouted Seahorse'), 'latin' => 'Hippocampus hippocampus', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 1, 'corners' => [null, [
+                'type' => 'lecture_green',
+                'amount' => 1,
+            ], [
+                'type' => 'lecture_orange',
+                'amount' => 1,
+            ], 'knowledge_anatomy']],
+            15 => ['name' => clienttranslate('Alpine Newt'), 'latin' => 'Triton alpestris', 'realm' => 'vertebrate', 'mapLocation' => null, 'cost' => 1, 'corners' => ['knowledge_anatomy', 'knowledge_behavior', null, null]],
+            16 => ['name' => clienttranslate('Dwarf Birch'), 'latin' => 'Betula nana', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 3, 'corners' => ['knowledge_growth', 'knowledge_structure', 'knowledge_soil', [
+                'type' => 'taxonomy',
+                'amount' => 2,
+            ]]],
+            17 => ['name' => clienttranslate('Lapland Lousewort'), 'latin' => 'Pedicularis lapponica', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 2, 'corners' => ['knowledge_soil', 'knowledge_growth', 'knowledge_structure', null]],
+            18 => ['name' => clienttranslate('Cloudberry'), 'latin' => 'Rubus chamaemorus', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 2, 'corners' => [[
+                'type' => 'container',
+                'amount' => 1,
+            ], 'knowledge_growth', 'knowledge_structure', null]],
+            19 => ['name' => clienttranslate('Mountain Avens'), 'latin' => 'Dryas octopetala', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 1, 'corners' => [null, [
+                'type' => 'lecture_any',
+                'amount' => 1,
+            ], [
+                'type' => 'taxonomy',
+                'amount' => 1,
+            ], 'knowledge_soil']],
+            20 => ['name' => clienttranslate('Snow Saxifrage'), 'latin' => 'Saxifraga nivalis', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 1, 'corners' => ['knowledge_growth', null, 'knowledge_soil', null]],
+            21 => ['name' => clienttranslate('Scots Pine'), 'latin' => 'Pinus sylvestris', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 3, 'corners' => [[
+                'type' => 'taxonomy',
+                'amount' => 2,
+            ], 'knowledge_growth', [
+                'type' => 'lecture_any',
+                'amount' => 2,
+            ], 'knowledge_structure']],
+            22 => ['name' => clienttranslate('Lake Quillwort'), 'latin' => 'Isoëtes lacustris', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 2, 'corners' => [null, 'knowledge_soil', 'knowledge_structure', [
+                'type' => 'turn_order',
+                'amount' => 1,
+            ]]],
+            23 => ['name' => clienttranslate('Madame‘s Cup Lichen'), 'latin' => 'Lichen cocciferus', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 2, 'corners' => [null, 'knowledge_structure', [
+                'type' => 'coin',
+                'amount' => 2,
+            ], 'knowledge_soil']],
+            24 => ['name' => clienttranslate('Holly'), 'latin' => 'Ilex aquifolium', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 1, 'corners' => [null, 'knowledge_structure', [
+                'type' => 'lecture_any',
+                'amount' => 2,
+            ], null]],
+            25 => ['name' => clienttranslate('Mountain Everlasting'), 'latin' => 'Gnaphalium dioicum', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 1, 'corners' => [null, null, 'knowledge_growth', 'knowledge_soil']],
+            26 => ['name' => clienttranslate('Rowan'), 'latin' => 'Sorbus aucuparia', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 3, 'corners' => [[
+                'type' => 'coin',
+                'amount' => 2,
+            ], 'knowledge_growth', [
+                'type' => 'container',
+                'amount' => 1,
+            ], 'knowledge_soil']],
+            27 => ['name' => clienttranslate('Common Moonwort'), 'latin' => 'Osmunda lunaria', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 2, 'corners' => [null, 'knowledge_structure', 'knowledge_growth', 'knowledge_soil']],
+            28 => ['name' => clienttranslate('Flaming Scalycap'), 'latin' => 'Agaricus flammans', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 2, 'corners' => [null, 'knowledge_structure', [
+                'type' => 'location_reward',
+                'amount' => 1,
+            ], 'knowledge_soil']],
+            29 => ['name' => clienttranslate('Round-leaved Sundew'), 'latin' => 'Drosera rotundifolia', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 1, 'corners' => ['knowledge_growth', null, [
+                'type' => 'coin',
+                'amount' => 2,
+            ], null]],
+            30 => ['name' => clienttranslate('Alpine Azalea'), 'latin' => 'Azalea procumbens', 'realm' => 'plant', 'mapLocation' => null, 'cost' => 1, 'corners' => [null, 'knowledge_growth', null, 'knowledge_soil']],
+            31 => ['name' => clienttranslate('Common Sea Urchin'), 'latin' => 'Echinus esculentus', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 3, 'corners' => ['knowledge_development', [
+                'type' => 'sketch_trigger',
+                'amount' => 1,
+            ], 'knowledge_morphology', [
+                'type' => 'location_reward',
+                'amount' => 1,
+            ]]],
+            32 => ['name' => clienttranslate('European Rhinoceros Beetle'), 'latin' => 'Oryctes nasicornis', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 2, 'corners' => ['knowledge_development', 'knowledge_nutrition', [
+                'type' => 'lecture_purple',
+                'amount' => 2,
+            ], null]],
+            33 => ['name' => clienttranslate('Stag Beetle'), 'latin' => 'Scarabeus cervus', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 2, 'corners' => ['knowledge_development', null, 'knowledge_nutrition', [
+                'type' => 'lecture_green',
+                'amount' => 2,
+            ]]],
+            34 => ['name' => clienttranslate('Old World Swallowtail'), 'latin' => 'Papilio machaon', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 1, 'corners' => [null, 'knowledge_nutrition', null, 'knowledge_morphology']],
+            35 => ['name' => clienttranslate('Red Wood Ant'), 'latin' => 'Formica rufa', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 1, 'corners' => [null, null, 'knowledge_development', 'knowledge_morphology']],
+            36 => ['name' => clienttranslate('European Crayfish'), 'latin' => 'Astacus astacus', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 3, 'corners' => [[
+                'type' => 'container',
+                'amount' => 1,
+            ], 'knowledge_nutrition', [
+                'type' => 'lecture_orange',
+                'amount' => 2,
+            ], 'knowledge_morphology']],
+            37 => ['name' => clienttranslate('Virginea Longhorn Beetle'), 'latin' => 'Gaurotes virginea', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 2, 'corners' => ['knowledge_morphology', null, [
+                'type' => 'location_reward',
+                'amount' => 1,
+            ], 'knowledge_development']],
+            38 => ['name' => clienttranslate('Elephant Hawk-moth'), 'latin' => 'Deilephila elpenor', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 2, 'corners' => [null, 'knowledge_nutrition', [
+                'type' => 'turn_order',
+                'amount' => 1,
+            ], 'knowledge_development']],
+            39 => ['name' => clienttranslate('Banded Darter Dragonfly'), 'latin' => 'Libellula pedemontanum', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 1, 'corners' => ['knowledge_nutrition', 'knowledge_development', null, null]],
+            40 => ['name' => clienttranslate('Purple Emperor'), 'latin' => 'Papilio iris', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 1, 'corners' => [null, 'knowledge_morphology', null, 'knowledge_nutrition']],
+            41 => ['name' => clienttranslate('Common Sunstar'), 'latin' => 'Asterias papposus', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 3, 'corners' => [[
+                'type' => 'lecture_any',
+                'amount' => 2,
+            ], 'knowledge_development', 'knowledge_nutrition', 'knowledge_morphology']],
+            42 => ['name' => clienttranslate('Hairy Helicellid'), 'latin' => 'Helix hispida', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 2, 'corners' => ['knowledge_morphology', [
+                'type' => 'lecture_purple',
+                'amount' => 2,
+            ], null, 'knowledge_nutrition']],
+            43 => ['name' => clienttranslate('Marbled Orb Weaver'), 'latin' => 'Araneus marmoreus', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 2, 'corners' => [[
+                'type' => 'sketch_trigger',
+                'amount' => 1,
+            ], 'knowledge_morphology', 'knowledge_development', null]],
+            44 => ['name' => clienttranslate('Seven-spotted Lady Beetle'), 'latin' => 'Coccinella septempunctata', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 1, 'corners' => [null, 'knowledge_nutrition', null, 'knowledge_morphology']],
+            45 => ['name' => clienttranslate('European Honey Bee'), 'latin' => 'Apis mellifera', 'realm' => 'invertebrate', 'mapLocation' => null, 'cost' => 1, 'corners' => ['knowledge_nutrition', [
+                'type' => 'coin',
+                'amount' => 2,
+            ], null, null]],
         ];
     }
 
@@ -101,12 +215,21 @@ class ComponentData
     public static function startingSamples(): array
     {
         return [
-            1 => ['name' => clienttranslate('Gray Wolf'), 'latin' => 'Canis lupus', 'realm' => 'vertebrate', 'number' => 1, 'corners' => null],
-            2 => ['name' => clienttranslate('Red Squirrel'), 'latin' => 'Sciurus vulgaris', 'realm' => 'vertebrate', 'number' => 2, 'corners' => null],
-            3 => ['name' => clienttranslate('Twinflower'), 'latin' => 'Linnaea borealis', 'realm' => 'plant', 'number' => 3, 'corners' => null],
-            4 => ['name' => clienttranslate('Fairy Slipper'), 'latin' => 'Cypripedium bulbosum', 'realm' => 'plant', 'number' => 4, 'corners' => null],
-            5 => ['name' => clienttranslate('Common Purple & Gold'), 'latin' => 'Phalaena purpuralis', 'realm' => 'invertebrate', 'number' => 5, 'corners' => null],
-            6 => ['name' => clienttranslate('Great green Bush-cricket'), 'latin' => 'Tettigonia viridissima', 'realm' => 'invertebrate', 'number' => 6, 'corners' => null],
+            1 => ['name' => clienttranslate('Gray Wolf'), 'latin' => 'Canis lupus', 'realm' => 'vertebrate', 'number' => 1, 'corners' => ['knowledge_anatomy', null, 'knowledge_environment', null]],
+            2 => ['name' => clienttranslate('Red Squirrel'), 'latin' => 'Sciurus vulgaris', 'realm' => 'vertebrate', 'number' => 2, 'corners' => [null, 'knowledge_behavior', null, [
+                'type' => 'lecture_purple',
+                'amount' => 2,
+            ]]],
+            3 => ['name' => clienttranslate('Twinflower'), 'latin' => 'Linnaea borealis', 'realm' => 'plant', 'number' => 3, 'corners' => [null, 'knowledge_structure', null, 'knowledge_growth']],
+            4 => ['name' => clienttranslate('Fairy Slipper'), 'latin' => 'Cypripedium bulbosum', 'realm' => 'plant', 'number' => 4, 'corners' => ['knowledge_structure', null, [
+                'type' => 'lecture_orange',
+                'amount' => 2,
+            ], null]],
+            5 => ['name' => clienttranslate('Common Purple & Gold'), 'latin' => 'Phalaena purpuralis', 'realm' => 'invertebrate', 'number' => 5, 'corners' => ['knowledge_development', null, 'knowledge_morphology', null]],
+            6 => ['name' => clienttranslate('Great green Bush-cricket'), 'latin' => 'Tettigonia viridissima', 'realm' => 'invertebrate', 'number' => 6, 'corners' => [null, 'knowledge_development', null, [
+                'type' => 'lecture_green',
+                'amount' => 2,
+            ]]],
         ];
     }
 
@@ -228,6 +351,181 @@ class ComponentData
             38 => ['colour' => 'blue', 'reward' => null],
             39 => ['colour' => 'blue', 'reward' => null],
             40 => ['colour' => 'blue', 'reward' => null],
+        ];
+    }
+
+    /** typeArg => sketch reward (and the cost of a paid sketch). [VERIFY] estimates (misc/previews/icons-sketches.jpg). */
+    public static function sketches(): array
+    {
+        return [
+            1 => ['reward' => [
+            'type' => 'lecture_green',
+            'amount' => 2,
+        ], 'cost' => null],
+            2 => ['reward' => [
+            'type' => 'container',
+            'amount' => 1,
+        ], 'cost' => null],
+            3 => ['reward' => [
+            'type' => 'sail',
+            'amount' => 1,
+        ], 'cost' => [[
+                'type' => 'pay_coin',
+                'amount' => 1,
+            ]]],
+            4 => ['reward' => [
+            'type' => 'lecture_green',
+            'amount' => 2,
+        ], 'cost' => null],
+            5 => ['reward' => [
+            'type' => 'coin',
+            'amount' => 2,
+        ], 'cost' => null],
+            6 => ['reward' => [
+            'type' => 'taxonomy',
+            'amount' => 2,
+        ], 'cost' => null],
+            7 => ['reward' => [
+            'type' => 'container',
+            'amount' => 1,
+        ], 'cost' => null],
+            8 => ['reward' => [
+            'type' => 'tool',
+            'amount' => 1,
+        ], 'cost' => null],
+            9 => ['reward' => [
+            'type' => 'location_reward',
+            'amount' => 1,
+        ], 'cost' => null],
+            10 => ['reward' => [
+            'type' => 'lecture_orange',
+            'amount' => 2,
+        ], 'cost' => null],
+            11 => ['reward' => [[
+                'type' => 'tool',
+                'amount' => 1,
+            ], [
+                'type' => 'letter_send',
+                'amount' => 1,
+            ]], 'cost' => null],
+            12 => ['reward' => [
+            'type' => 'location_reward',
+            'amount' => 1,
+        ], 'cost' => null],
+            13 => ['reward' => [
+            'type' => 'taxonomy',
+            'amount' => 2,
+        ], 'cost' => null],
+            14 => ['reward' => [
+            'type' => 'letter_send',
+            'amount' => 1,
+        ], 'cost' => null],
+            15 => ['reward' => [
+            'type' => 'research_corner',
+            'amount' => 1,
+        ], 'cost' => [[
+                'type' => 'pay_coin',
+                'amount' => 1,
+            ]]],
+            16 => ['reward' => [
+            'type' => 'lecture_purple',
+            'amount' => 2,
+        ], 'cost' => null],
+            17 => ['reward' => [
+            'type' => 'letter_send',
+            'amount' => 1,
+        ], 'cost' => null],
+            18 => ['reward' => [
+            'type' => 'lecture_any',
+            'amount' => 1,
+        ], 'cost' => null],
+            19 => ['reward' => [
+            'type' => 'lecture_purple',
+            'amount' => 2,
+        ], 'cost' => null],
+            20 => ['reward' => [
+            'type' => 'research_corner',
+            'amount' => 1,
+        ], 'cost' => [[
+                'type' => 'pay_coin',
+                'amount' => 1,
+            ]]],
+            21 => ['reward' => [
+            'type' => 'coin',
+            'amount' => 2,
+        ], 'cost' => null],
+            22 => ['reward' => [
+            'type' => 'tool',
+            'amount' => 1,
+        ], 'cost' => null],
+            23 => ['reward' => [
+            'type' => 'sail',
+            'amount' => 1,
+        ], 'cost' => [[
+                'type' => 'pay_coin',
+                'amount' => 1,
+            ]]],
+            24 => ['reward' => [
+            'type' => 'location_reward',
+            'amount' => 1,
+        ], 'cost' => null],
+            25 => ['reward' => [
+            'type' => 'tool',
+            'amount' => 1,
+        ], 'cost' => null],
+            26 => ['reward' => [
+            'type' => 'taxonomy',
+            'amount' => 2,
+        ], 'cost' => null],
+            27 => ['reward' => [
+            'type' => 'lecture_orange',
+            'amount' => 2,
+        ], 'cost' => null],
+            28 => ['reward' => [
+            'type' => 'coin',
+            'amount' => 2,
+        ], 'cost' => null],
+            29 => ['reward' => [
+            'type' => 'location_reward',
+            'amount' => 1,
+        ], 'cost' => null],
+            30 => ['reward' => [
+            'type' => 'letter_send',
+            'amount' => 1,
+        ], 'cost' => null],
+            31 => ['reward' => [
+            'type' => 'taxonomy',
+            'amount' => 2,
+        ], 'cost' => null],
+            32 => ['reward' => [[
+                'type' => 'tool',
+                'amount' => 1,
+            ], [
+                'type' => 'letter_send',
+                'amount' => 1,
+            ]], 'cost' => null],
+            33 => ['reward' => [
+            'type' => 'container',
+            'amount' => 1,
+        ], 'cost' => null],
+            34 => ['reward' => [
+            'type' => 'research_corner',
+            'amount' => 1,
+        ], 'cost' => [[
+                'type' => 'pay_coin',
+                'amount' => 1,
+            ]]],
+            35 => ['reward' => [
+            'type' => 'lecture_any',
+            'amount' => 1,
+        ], 'cost' => null],
+            36 => ['reward' => [[
+                'type' => 'tool',
+                'amount' => 1,
+            ], [
+                'type' => 'letter_send',
+                'amount' => 1,
+            ]], 'cost' => null],
         ];
     }
 

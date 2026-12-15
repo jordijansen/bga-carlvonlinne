@@ -87,6 +87,102 @@ def university_tracks(raster):
     return out
 
 
+AMOUNT_FONTS = ('MADEMountain', 'Salsa')
+_COIN = []
+
+
+def COIN_ART():
+    """Pixels of the coin icon on the turn order tiles (punchboard xref 1049, verified by the user in P2)."""
+    if not _COIN:
+        from icons import RasterLegend
+        _COIN.append(RasterLegend.pixels(pymupdf.open(A / 'Carl Linne - Punchboard - v5 front.pdf'), 1049))
+    return _COIN[0]
+
+
+def icon_reward(raster, doc, page, im, sp, tile):
+    """One icon on a tile -> {reward, confidence, source}; the amount is a printed number on / next to the icon."""
+    b = pymupdf.Rect(im['bbox'])
+    rtype, label, dist, margin = raster.match_margin(doc, im['xref'])
+    near = pymupdf.Rect(b.x0 - b.width * 0.3, b.y0 - b.height * 0.3, b.x1 + b.width * 0.5, b.y1 + b.height * 0.3)
+    texts = [s['text'].strip() for s in sp if near.contains(pymupdf.Rect(s['bbox']).irect.tl) and tile.contains(pymupdf.Rect(s['bbox']).irect.tl)]
+    nums = [s['text'].strip().replace('×', '').replace('≠', '') for s in sp if s['font'].startswith(AMOUNT_FONTS)
+            and near.contains(pymupdf.Rect(s['bbox']).irect.tl) and tile.contains(pymupdf.Rect(s['bbox']).irect.tl)]
+    amount = int(nums[0]) if nums and nums[0].isdigit() else 1
+    # the punchboard coin is the legend's "Gain point(s)" look-alike: compare with the turn order tiles' coin art
+    if rtype == 'points' and float(np.abs(raster.pixels(doc, im['xref']) - COIN_ART()).mean()) < 8:
+        rtype, label, dist, margin = 'coin', 'coin (same art as the turn order coin)', 0.0, 99.0
+    # "any track" and "two different tracks" share the icon: the printed "2≠" marks the second
+    if rtype in ('lecture_two', 'lecture_any'):
+        two = any('≠' in t for t in texts)
+        rtype, label, margin = ('lecture_two', 'Any two different tracks (2≠)', 99.0) if two else ('lecture_any', 'Any track', 99.0)
+        if two:
+            amount = 1
+    confidence = 'high' if rtype and dist < 10 and margin >= 4 else 'medium' if rtype and dist < 18 else 'low'
+    reward = None if rtype is None else (rtype if rtype.startswith('knowledge_') and amount == 1 else {'type': rtype, 'amount': amount})
+    return {'reward': reward, 'confidence': confidence, 'source': f'raster "{label}" distance {dist} margin {margin}'}
+
+
+def tile_icons(raster, doc, page, tile, max_share=0.4):
+    for im in page.get_image_info(xrefs=True):
+        b = pymupdf.Rect(im['bbox'])
+        if im['xref'] and tile.contains(b.irect.tl) and b.width <= tile.width * max_share:
+            yield im, ((b.x0 + b.x1) / 2 - tile.x0) / tile.width, ((b.y0 + b.y1) / 2 - tile.y0) / tile.height
+
+
+def samples(raster):
+    """Basic (45) and starting (6) samples, same tile order as extract-data.py (pages 1-3, 145 pt die cuts).
+    corners: [top-left, top-right, bottom-right, bottom-left]; a knowledge corner is the knowledge type, a reward
+    corner {type, amount}, an empty corner null. cost: the container icons in the left column."""
+    doc = pymupdf.open(A / 'Carl Linne - Punchboard - v5 front.pdf')
+    tiles = [(pn, r) for pn in (1, 2, 3) for r, _ in diecut_paths(doc[pn - 1]) if round(r.width) == 145]
+    sps = {pn: spans(doc[pn - 1]) for pn in (1, 2, 3)}
+    out = {'samples': [], 'startingSamples': []}
+    for i, (pn, r) in list(enumerate(tiles))[:45] + list(enumerate(tiles))[63:69]:
+        page = doc[pn - 1]
+        corners = [None] * 4
+        corner_info = [None] * 4
+        cost = 0
+        for im, cx, cy in tile_icons(raster, doc, page, r):
+            est = icon_reward(raster, doc, page, im, sps[pn], r)
+            rtype = est['reward'] if isinstance(est['reward'], str) else (est['reward'] or {}).get('type')
+            if cx < 0.2 and 0.25 < cy < 0.7 and rtype == 'pay_container':
+                cost += 1
+                continue
+            if 0.25 < cy < 0.7 or 0.3 < cx < 0.7:
+                continue  # placement diagram (starting samples) and other art
+            corner = (0 if cx < 0.5 else 1) if cy < 0.5 else (3 if cx < 0.5 else 2)
+            corners[corner] = est['reward']
+            corner_info[corner] = {'confidence': est['confidence'], 'source': est['source']}
+        starting = i >= 63
+        entry = {'typeArg': (i - 63 if starting else i) + 1, 'corners': corners,
+                 'confidence': min((c['confidence'] for c in corner_info if c), key=['low', 'medium', 'high'].index, default='high'),
+                 'cornerSources': corner_info}
+        if not starting:
+            entry['cost'] = cost
+        out['startingSamples' if starting else 'samples'].append(entry)
+    return out
+
+
+def sketches(raster):
+    """36 sketches (page 4, 61 pt die cuts, sprite order): one reward each (a paid sketch: also its cost)."""
+    doc = pymupdf.open(A / 'Carl Linne - Punchboard - v5 front.pdf')
+    page = doc[3]
+    sp = spans(page)
+    out = []
+    for i, r in enumerate([r for r, _ in diecut_paths(page) if round(r.width) == 61]):
+        rewards, costs, info = [], [], []
+        for im, cx, cy in tile_icons(raster, doc, page, r, 0.8):
+            est = icon_reward(raster, doc, page, im, sp, r)
+            reward = est['reward'] if isinstance(est['reward'], dict) else {'type': est['reward'], 'amount': 1}
+            (costs if str(reward['type']).startswith('pay_') else rewards).append(reward)
+            info.append(est)
+        out.append({'typeArg': i + 1, 'reward': rewards[0] if len(rewards) == 1 else rewards or None,
+                    'cost': costs or None,
+                    'confidence': min((e['confidence'] for e in info), key=['low', 'medium', 'high'].index, default='low'),
+                    'sources': [e['source'] for e in info]})
+    return out
+
+
 def setup_cards():
     """Front = 2-player side (printed 2), back = 3-player side (printed 3), one PDF page per card."""
     out = []
@@ -128,7 +224,47 @@ def setup_cards():
     return out
 
 
+def label(r):
+    if r is None:
+        return '-'
+    if isinstance(r, str):
+        return r.replace('knowledge_', 'K:')
+    if isinstance(r, list):
+        return '+'.join(label(x) for x in r)
+    return f"{r['type']}x{r['amount']}"
+
+
+def preview_tiles(data):
+    """misc/previews/icons-samples.jpg / icons-sketches.jpg: each tile with its estimate (red = low confidence)."""
+    from PIL import ImageDraw, ImageFont
+    font = ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc', 12)
+    doc = pymupdf.open(A / 'Carl Linne - Punchboard - v5 front.pdf')
+    out = ROOT / 'misc/previews'
+    tiles = [(pn, r) for pn in (1, 2, 3) for r, _ in diecut_paths(doc[pn - 1]) if round(r.width) == 145]
+    groups = [('samples', [(tiles[i], s) for i, s in enumerate(data['samples'])] +
+               [(tiles[63 + i], {**s, 'typeArg': f"S{s['typeArg']}"}) for i, s in enumerate(data['startingSamples'])], 160)]
+    page4 = doc[3]
+    groups.append(('sketches', [((4, r), s) for r, s in zip([r for r, _ in diecut_paths(page4) if round(r.width) == 61], data['sketches'])], 120))
+    for name, items, cell in groups:
+        cols = 8
+        sheet = Image.new('RGB', (cols * cell, -(-len(items) // cols) * (cell + 60)), 'white')
+        d = ImageDraw.Draw(sheet)
+        for i, ((pn, r), est) in enumerate(items):
+            pix = doc[pn - 1].get_pixmap(matrix=pymupdf.Matrix(cell / r.width, cell / r.width), clip=r)
+            x, y = (i % cols) * cell, (i // cols) * (cell + 60)
+            sheet.paste(Image.frombytes('RGB', (pix.width, pix.height), pix.samples), (x, y))
+            colour = 'red' if est['confidence'] == 'low' else 'black'
+            if name == 'samples':
+                text = f"#{est['typeArg']} cost {est.get('cost', '-')}\nTL {label(est['corners'][0])}  TR {label(est['corners'][1])}\n" \
+                       f"BL {label(est['corners'][3])}  BR {label(est['corners'][2])}"
+            else:
+                text = f"#{est['typeArg']} {label(est['reward'])}\ncost {label(est['cost'])}"
+            d.text((x + 2, y + cell + 2), text, fill=colour, font=font)
+        sheet.save(out / f'icons-{name}.jpg', quality=85)
+
+
 def preview(data):
+    preview_tiles(data)
     """misc/previews/icons-turn-order.jpg and icons-setup-cards.jpg: the art with the estimated values written on it."""
     from PIL import ImageDraw, ImageFont
     font = ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc', 14)
@@ -200,6 +336,8 @@ def main():
         '_doc': 'Generated by misc/tools/estimate-icons.py. Estimates to verify; copy corrected values to misc/component-data-manual.json.',
         'turnOrderTiles': turn_order(raster),
         'universityTracks': university_tracks(raster),
+        **samples(raster),
+        'sketches': sketches(raster),
         'setupCards': setup_cards(),
         'startingPlacement': {
             'spaces': ['0,0', '0,1'], 'confidence': 'low',
