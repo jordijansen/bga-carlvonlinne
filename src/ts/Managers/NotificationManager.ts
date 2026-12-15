@@ -19,13 +19,13 @@ export class NotificationManager {
         const ids = args.tiles.map(t => Number(t.id));
         data.tiles = [...data.tiles.filter(t => !ids.includes(Number(t.id))), ...args.tiles.filter(t => t.location !== 'box')];
         data.decks = args.decks ?? data.decks;
-        this.game.table.refresh();
+        await this.game.table.refresh();
     }
 
     /** SetTableDataCommand: a public global (turn order, next turn order, ...) as gamedatas[key]. */
     public async notif_tableData(args: { key: string, value: any }) {
         (this.game.gamedatas as any)[args.key] = args.value;
-        this.game.table.refresh();
+        await this.game.table.refresh();
     }
 
     /** PlayerCounter changes (resources, taxonomy, lectures, knowledge): gamedatas.players[id][name]. */
@@ -38,14 +38,14 @@ export class NotificationManager {
         }
         if (player && args.name !== 'score') {
             (player as any)[args.name] = args.value;
-            this.game.table.refresh();
+            await this.game.table.refresh();
         }
     }
 
     /** TableCounter changes (round, rudder). */
     public async notif_setTableCounter(args: SetTableCounterArgs) {
         (this.game.gamedatas as any)[args.name] = args.value;
-        this.game.table.refresh();
+        await this.game.table.refresh();
     }
 
     public async notif_finalScoring(args: { scores: Record<number, ScoreBreakdown> }) {

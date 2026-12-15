@@ -113,7 +113,8 @@ export class Table {
     }
 
     /** Redraws the table from gamedatas (after a notification changed it); the selection is kept. */
-    public refresh() {
+    public async refresh() {
+        const before = this.positions();
         // deck elements are detached here (with their cards) and re-attached by render()
         for (const section of BOARD_SECTIONS) {
             document.getElementById(section)!.innerHTML = '';
@@ -122,6 +123,55 @@ export class Table {
             document.getElementById(id)!.innerHTML = '';
         }
         this.render();
+        await this.animateMoves(before);
+    }
+
+    /**
+     * Movable things and their screen position: wooden pieces with an animKey, and tiles (id cvl-tile-<id>) outside
+     * bga-cards stocks (those animate themselves).
+     */
+    private positions(): Map<string, DOMRect> {
+        const result = new Map<string, DOMRect>();
+        document.querySelectorAll<HTMLElement>('#cvl-table [data-anim-key], #cvl-table .cvl-tile[id^="cvl-tile-"]').forEach(element => {
+            if (!element.closest('.card-stock')) {
+                result.set(element.dataset.animKey ?? element.id, element.getBoundingClientRect());
+            }
+        });
+        return result;
+    }
+
+    /**
+     * FLIP: everything that is somewhere else after a redraw slides from its old place to its new one (the explorer
+     * along the map, the researcher to its globe, speech tokens along a track, lenses to an instrument, a sample into
+     * the library, ...). New and removed things just appear / disappear.
+     */
+    private async animateMoves(before: Map<string, DOMRect>) {
+        if (!this.game.bga.gameui.bgaAnimationsActive()) {
+            return;
+        }
+        const duration = this.game.getAnimationDuration();
+        const animations: Promise<unknown>[] = [];
+        for (const [key, after] of this.positions()) {
+            const old = before.get(key);
+            const element = (document.querySelector(`#cvl-table [data-anim-key="${key}"]`) ?? document.getElementById(key)) as HTMLElement | null;
+            if (!old || !element || element.offsetWidth === 0) {
+                continue;
+            }
+            // screen px -> the element's own px (zoom scales both)
+            const scale = after.width / element.offsetWidth || 1;
+            const dx = (old.left - after.left) / scale;
+            const dy = (old.top - after.top) / scale;
+            if (Math.abs(dx) < 1 && Math.abs(dy) < 1) {
+                continue;
+            }
+            // on top of everything while it travels
+            const slot = (element.closest('.cvl-slot') ?? element) as HTMLElement;
+            const zIndex = slot.style.zIndex;
+            slot.style.zIndex = '1000';
+            const animation = element.animate([{translate: `${dx}px ${dy}px`}, {translate: '0px 0px'}], {duration, easing: 'ease-in-out'});
+            animations.push(animation.finished.catch(() => null).then(() => slot.style.zIndex = zIndex));
+        }
+        await Promise.all(animations);
     }
 
     /**
@@ -338,7 +388,7 @@ export class Table {
                 const sh = sw * sectionW / sectionH;
                 [0.16, 0.39, 0.62, 0.85].forEach((centre, space) => {
                     const playerId = this.data.nextTurnOrder?.[`${space}`];
-                    const token = playerId ? this.piece(Number(playerId), 'turn-order') : null;
+                    const token = playerId ? this.piece(Number(playerId), 'turn-order', `turn-order-${playerId}`) : null;
                     const slot = this.onBoard(toTile, [x + w * centre - sw / 2, y + h * 0.45 - sh / 2, sw, sh], token, 'cvl-slot-turn-order-space');
                     slot.id = `cvl-turn-order-space-${space}`;
                 });
@@ -385,7 +435,7 @@ export class Table {
             if (slot) {
                 const explorers = document.createElement('div');
                 explorers.classList.add('cvl-explorers');
-                explorers.append(...players.map(p => this.piece(p, 'explorer')));
+                explorers.append(...players.map(p => this.piece(p, 'explorer', `explorer-${p}`)));
                 this.onBoard(slot, slot.box, explorers, 'cvl-slot-explorers');
             }
         }
@@ -402,7 +452,7 @@ export class Table {
             }
             for (const [pos, players] of Object.entries(bySpace)) {
                 const box = track.spaces?.[Number(pos)];
-                box && this.stack(this.sectionOf(track), box, players.map(p => this.piece(p, 'speech')), 'cvl-slot-speech');
+                box && this.stack(this.sectionOf(track), box, players.map(p => this.piece(p, 'speech', `speech-${p}-${trackNames[i]}`)), 'cvl-slot-speech');
             }
         });
 
@@ -525,12 +575,17 @@ export class Table {
     }
 
     /** Player marker (wooden disc); player id 0 = setup card dummy. */
-    private marker(playerId: number) {
-        return this.piece(playerId, 'marker');
+    private marker(playerId: number, animKey?: string) {
+        return this.piece(playerId, 'marker', animKey);
     }
 
-    private piece(playerId: number, kind: PieceKind) {
-        return pieceSprite(kind, this.pieceColour(playerId));
+    /** A wooden piece; `animKey` (stable across redraws) lets refresh() slide it to its new place (animateMoves). */
+    private piece(playerId: number, kind: PieceKind, animKey?: string) {
+        const div = pieceSprite(kind, this.pieceColour(playerId));
+        if (animKey) {
+            div.dataset.animKey = animKey;
+        }
+        return div;
     }
 
     /**
@@ -594,7 +649,7 @@ export class Table {
         const taxonomy = SLOTS['cvl-character-boards']?.['taxonomyTrack'] ?? [];
         if (taxonomy.length) {
             const space = taxonomy[((Number(player.taxonomy) || 0) % taxonomy.length + taxonomy.length) % taxonomy.length];
-            this.place(character, space.box, this.marker(playerId), 'cvl-slot-marker cvl-slot-taxonomy').id = `cvl-taxonomy-${playerId}`;
+            this.place(character, space.box, this.marker(playerId, `taxonomy-${playerId}`), 'cvl-slot-marker cvl-slot-taxonomy').id = `cvl-taxonomy-${playerId}`;
         }
 
         const board = area.querySelector('.cvl-player-board') as HTMLElement;
@@ -644,7 +699,7 @@ export class Table {
         const researcher = slots('researcherNodes').find(s => s.id === this.data.pieces[pid]?.researcher);
         if (researcher) {
             const [x, y, w, h] = researcher.box;
-            this.place(board, this.pieceBox('cvl-piece-researcher', x + w / 2, y + h * 0.7, w * 1.1, 1), this.piece(playerId, 'researcher'), 'cvl-slot-researcher');
+            this.place(board, this.pieceBox('cvl-piece-researcher', x + w / 2, y + h * 0.7, w * 1.1, 1), this.piece(playerId, 'researcher', `researcher-${playerId}`), 'cvl-slot-researcher');
         }
         // notebook: knowledge markers
         for (const k of slots('notebook')) {
@@ -655,7 +710,7 @@ export class Table {
         // turn order token on the microscope (p.5 step 6) while no lens covers it: centred in the lens hole (measured
         // on img/cvl-player-board.jpg: centre 35.5 / 37.3 %), below the printed 3× (y 27.8-30.7 %)
         if (!this.tilesIn('workTable', pid).some(t => t.position === 'microscope')) {
-            this.place(board, this.pieceBox('cvl-piece-turn-order', 35.5, 37.3, 4.6, 0.5), this.piece(playerId, 'turn-order'), 'cvl-slot-turn-order-token');
+            this.place(board, this.pieceBox('cvl-piece-turn-order', 35.5, 37.3, 4.6, 0.5), this.piece(playerId, 'turn-order', `turn-order-${playerId}`), 'cvl-slot-turn-order-token');
         }
 
         const side = area.querySelector('.cvl-player-side') as HTMLElement;
@@ -682,7 +737,7 @@ export class Table {
         this.row(side, `cvl-voyages-${playerId}`, _('Voyage cards'), this.cardsIn('voyages', pid).map(card => {
             const div = cardSprite(card);
             if (this.data.pieces[pid]?.ships?.[`${card.id}`] !== undefined) {
-                const ship = this.piece(playerId, 'ship');
+                const ship = this.piece(playerId, 'ship', `ship-${playerId}-${card.id}`);
                 ship.classList.add('cvl-ship-on-card');
                 div.appendChild(ship);
             }
