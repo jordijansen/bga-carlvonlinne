@@ -34,6 +34,12 @@ class ResolveRewardsAction extends Action
         Game::$instance->commandManager->addCommand($playerId, new GainActionsCommand($playerId, null, [$action]));
     }
 
+    /** The rewards as arrays: rebuilt from the action log they are stdClass objects (ReflectionUtils). */
+    private function rewardList(): array
+    {
+        return array_values(array_map(fn($r) => Rewards::normalise($r), $this->rewards));
+    }
+
     public function getActionDescription(): string
     {
         return clienttranslate('choose which reward to take first');
@@ -41,13 +47,13 @@ class ResolveRewardsAction extends Action
 
     public function getActionArgs()
     {
-        return ['rewards' => array_values($this->rewards)];
+        return ['rewards' => $this->rewardList()];
     }
 
     public function do(?object $input)
     {
         $index = (int)($input->index ?? -1);
-        $rewards = array_values($this->rewards);
+        $rewards = $this->rewardList();
         if (!isset($rewards[$index])) {
             throw new VisibleSystemException('Invalid reward');
         }
