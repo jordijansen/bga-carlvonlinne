@@ -3260,150 +3260,134 @@
   "mapLocationRings": {
    "confidence": "medium",
    "verified": false,
-   "note": "Explorer rings (where explorers stand): ring detection on img/cvl-board-map.webp (template = the Lund ring, r 56 px); sample locations matched to the ring nearest their printed name, sketch locations to the ring nearest their sketch space (greedy, one ring each). Preview misc/previews/slots-map-rings.jpg (green = near, red = far: check).",
+   "note": "Explorer rings (where explorers stand). Sample locations: the coloured rings (flat coloured disc in a dark gold rim, an arrow pointing to the location), detected on img/cvl-board-map.webp and paired with their location by the user. Sketch locations: ring nearest the sketch space (detection, unverified). Preview misc/previews/slots-map-rings.jpg.",
    "slots": [
     {
-     "id": "Borlänge",
+     "id": "Uppsala",
      "box": [
-      29.555,
-      58.94,
-      3.001,
-      10.063
+      28.51,
+      41.06,
+      2.144,
+      7.188
      ],
-     "confidence": "medium",
+     "confidence": "high",
      "detected": {
       "centre": [
-       1067,
-       620
-      ],
-      "score": 205,
-      "anchorDistance": 86
-     }
-    },
-    {
-     "id": "Jokkmokk",
-     "box": [
-      7.717,
-      43.576,
-      3.001,
-      10.063
-     ],
-     "confidence": "medium",
-     "detected": {
-      "centre": [
-       252,
-       449
-      ],
-      "score": 169,
-      "anchorDistance": 59
-     }
-    },
-    {
-     "id": "Umeå",
-     "box": [
-      25.241,
-      39.623,
-      3.001,
-      10.063
-     ],
-     "confidence": "medium",
-     "detected": {
-      "centre": [
-       906,
+       1012,
        405
-      ],
-      "score": 200,
-      "anchorDistance": 78
-     }
-    },
-    {
-     "id": "Tärnaby",
-     "box": [
-      13.612,
-      55.436,
-      3.001,
-      10.063
-     ],
-     "confidence": "medium",
-     "detected": {
-      "centre": [
-       472,
-       581
-      ],
-      "score": 199,
-      "anchorDistance": 26
-     }
-    },
-    {
-     "id": "Boden",
-     "box": [
-      18.703,
-      28.841,
-      3.001,
-      10.063
-     ],
-     "confidence": "medium",
-     "detected": {
-      "centre": [
-       662,
-       285
-      ],
-      "score": 189,
-      "anchorDistance": 59
+      ]
      }
     },
     {
      "id": "Gällivare",
      "box": [
-      6.243,
-      28.302,
-      3.001,
-      10.063
+      9.727,
+      26.056,
+      2.144,
+      7.188
      ],
-     "confidence": "medium",
+     "confidence": "high",
      "detected": {
       "centre": [
-       197,
-       279
-      ],
-      "score": 211,
-      "anchorDistance": 54
+       311,
+       238
+      ]
      }
     },
     {
-     "id": "Uppsala",
+     "id": "Borlänge",
      "box": [
-      32.235,
-      35.669,
-      3.001,
-      10.063
+      27.197,
+      59.748,
+      2.144,
+      7.188
      ],
-     "confidence": "medium",
+     "confidence": "high",
      "detected": {
       "centre": [
-       1167,
+       963,
+       613
+      ]
+     }
+    },
+    {
+     "id": "Tärnaby",
+     "box": [
+      12.406,
+      50.674,
+      2.144,
+      7.188
+     ],
+     "confidence": "high",
+     "detected": {
+      "centre": [
+       411,
+       512
+      ]
+     }
+    },
+    {
+     "id": "Boden",
+     "box": [
+      15.059,
+      29.47,
+      2.144,
+      7.188
+     ],
+     "confidence": "high",
+     "detected": {
+      "centre": [
+       510,
+       276
+      ]
+     }
+    },
+    {
+     "id": "Jokkmokk",
+     "box": [
+      7.824,
+      37.107,
+      2.144,
+      7.188
+     ],
+     "confidence": "high",
+     "detected": {
+      "centre": [
+       240,
        361
-      ],
-      "score": 171,
-      "anchorDistance": 57
+      ]
      }
     },
     {
      "id": "Åre",
      "box": [
-      19.802,
-      61.815,
-      3.001,
-      10.063
+      18.221,
+      59.479,
+      2.144,
+      7.188
      ],
-     "confidence": "medium",
+     "confidence": "high",
      "detected": {
       "centre": [
-       703,
-       652
-      ],
-      "score": 207,
-      "anchorDistance": 57
+       628,
+       610
+      ]
+     }
+    },
+    {
+     "id": "Umeå",
+     "box": [
+      20.9,
+      35.759,
+      2.144,
+      7.188
+     ],
+     "confidence": "high",
+     "detected": {
+      "centre": [
+       728,
+       346
+      ]
      }
     },
     {
