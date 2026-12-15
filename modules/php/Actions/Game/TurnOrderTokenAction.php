@@ -56,10 +56,9 @@ class TurnOrderTokenAction extends Action
         $game = Game::$instance;
         $taken = $this->taken();
         $taken[$space] = $this->playerId;
-        $game->commandManager->addCommand($this->playerId, new SetTableDataCommand(Constants::NEXT_TURN_ORDER, 'nextTurnOrder', $taken));
-        $game->notify->all('gameLog', clienttranslate('${player_name} places their turn order token on space ${space_number}'), [
-            'playerId' => $this->playerId, 'space_number' => $space + 1,
-        ]);
+        $game->commandManager->addCommand($this->playerId, new SetTableDataCommand(Constants::NEXT_TURN_ORDER, 'nextTurnOrder', $taken,
+            clienttranslate('${player_name} places their turn order token on space ${space_number}'),
+            ['playerId' => $this->playerId, 'space_number' => $space + 1]));
         $reward = $this->rewards()[$space] ?? null;
         if ($reward) {
             $game->commandManager->addCommand($this->playerId, new GainActionsCommand($this->playerId, null, [new GainRewardAction($this->playerId, (array)$reward)]));

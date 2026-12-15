@@ -113,9 +113,10 @@ class GainRewardAction extends Action
         } elseif (Rewards::counterFor($type) !== null) {
             $game->commandManager->addCommand($this->playerId, new GainResourceCommand($this->playerId, (string)Rewards::counterFor($type), $amount));
         } else {
-            // a reward type of a later phase (sample, sketch, voyage, ...): logged, not resolved yet
+            // TODO P3: a reward type of a later phase (sample, sketch, voyage, ...): logged, not resolved yet. Add each
+            // new type to Rewards::typeName (translated) and resolve it above.
             $game->notify->all('gameLog', clienttranslate('${player_name}: reward ${reward_name} is not implemented yet'), [
-                'playerId' => $this->playerId, 'reward_name' => $type,
+                'playerId' => $this->playerId, 'reward_name' => Rewards::typeName($type), 'i18n' => ['reward_name'],
             ]);
         }
 

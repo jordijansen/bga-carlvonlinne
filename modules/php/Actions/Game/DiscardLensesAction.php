@@ -72,10 +72,14 @@ class DiscardLensesAction extends Action
 
     public function zombie()
     {
+        // a random choice of the excess lenses, with BGA's seeded random (bga_rand)
         $ids = $this->getActionArgs()['tileIds'];
-        shuffle($ids);
+        $chosen = [];
+        for ($i = 0; $i < $this->count(); $i++) {
+            $chosen[] = array_splice($ids, bga_rand(0, count($ids) - 1), 1)[0];
+        }
         $input = new stdClass();
-        $input->tileIds = array_slice($ids, 0, $this->count());
+        $input->tileIds = $chosen;
         $this->do($input);
     }
 }
