@@ -1995,13 +1995,13 @@
   "turnOrderSpaces": {
    "confidence": "medium",
    "verified": false,
-   "note": "Marker spaces above the turn order tile (printed 1-4).",
+   "note": "Marker spaces: the dark boxes below the printed numbers 1-4, measured on img/cvl-board-garden.webp (centres x 188/245/301/358 px, y 810 px); corrected after user feedback (P2).",
    "slots": [
     {
      "id": 0,
      "box": [
-      42.83,
-      75.0,
+      42.739,
+      79.657,
       0.83,
       2.77
      ]
@@ -2009,8 +2009,8 @@
     {
      "id": 1,
      "box": [
-      44.23,
-      75.0,
+      44.266,
+      79.657,
       0.83,
       2.77
      ]
@@ -2018,8 +2018,8 @@
     {
      "id": 2,
      "box": [
-      45.73,
-      75.0,
+      45.767,
+      79.657,
       0.83,
       2.77
      ]
@@ -2027,8 +2027,8 @@
     {
      "id": 3,
      "box": [
-      47.24,
-      75.0,
+      47.281,
+      79.657,
       0.83,
       2.77
      ]
