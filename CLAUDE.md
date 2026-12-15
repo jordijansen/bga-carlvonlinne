@@ -236,13 +236,15 @@ Run `bga-code-reviewer` at the end of every feature (step 6 below). Record the u
 **Without a subagent tool** (an agent session that can't start Claude Code subagents): run the reviewers headless with the `claude` CLI (`~/.local/bin/claude`, verified with 2.1.121), read-only, from the project root. Each takes about 5-10 minutes; run them in the background, in parallel, and read the report file when done:
 
 ```bash
-claude -p --agent bga-code-reviewer --permission-mode default \
+echo "Review the commits <from>..HEAD, excluding generated files." | claude -p --agent bga-code-reviewer --permission-mode default \
   --allowedTools "Read" "Grep" "Glob" "Bash(git *)" "Bash(npm run check*)" "Bash(sh tests/run.sh*)" "Bash(npx tsc *)" \
-  --disallowedTools "Edit" "Write" "Review the commits <from>..HEAD, excluding generated files." > /tmp/cvl-code-review.md 2>&1
-claude -p --agent bga-rules-reviewer --permission-mode default \
+  --disallowedTools "Edit" "Write" > /tmp/cvl-code-review.md 2>&1
+echo "Review plan step <Pn> (see CLAUDE.md)." | claude -p --agent bga-rules-reviewer --permission-mode default \
   --allowedTools "Read" "Grep" "Glob" "Bash(git *)" \
-  --disallowedTools "Edit" "Write" "Review plan step <Pn> (see CLAUDE.md)." > /tmp/cvl-rules-review.md 2>&1
+  --disallowedTools "Edit" "Write" > /tmp/cvl-rules-review.md 2>&1
 ```
+
+Pass the prompt on **stdin**: `--allowedTools` / `--disallowedTools` take a variable number of values, so a prompt argument after them is read as a tool name ("Input must be provided either through stdin or as a prompt argument").
 
 The report is the command's output (agent definitions in `.claude/agents/`); the main session fixes the findings. Self-reviewing against the checklists is only a fallback when the CLI isn't available: say so in the summary.
 
