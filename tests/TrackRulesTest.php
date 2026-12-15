@@ -33,3 +33,11 @@ check('last space: 4x', TrackRules::multiplier($green['multipliers'], 16), 4);
 check('first knowledge', TrackRules::gainKnowledge(0), [1, 0]);
 check('second knowledge', TrackRules::gainKnowledge(1), [1, 0]);
 check('third knowledge: 2 points', TrackRules::gainKnowledge(2), [0, 2]);
+
+// review suggestions (P2)
+check('two track bonuses in one move: 2 coins and a tool', TrackRules::bonusesReached($green['bonuses'], 0, 10),
+    [['type' => 'coin', 'amount' => 2], ['type' => 'tool', 'amount' => 1]]);
+check('all three bonuses from start to the end', count(TrackRules::bonusesReached($green['bonuses'], 0, 16)), 3);
+check('taxonomy: two full laps from the top: 2 lenses', TrackRules::lensesGained(0, 12), 2);
+check('taxonomy: landing exactly on the top after a lap: 2 lenses', TrackRules::lensesGained(1, 11), 2);
+check('taxonomy: 15 steps from the top: 2 lenses', TrackRules::lensesGained(0, 15), 2);

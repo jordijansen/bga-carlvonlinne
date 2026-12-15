@@ -178,13 +178,17 @@ trait SetupTrait
             return;
         }
         $rewards = ComponentData::turnOrderTiles()[$top->typeArg] ?? [];
+        $gained = [];
         foreach ($this->globals->get(Constants::TURN_ORDER_SPACES, []) as $playerId => $space) {
             $reward = $rewards[$space] ?? null;
             $counter = $reward ? Rewards::counterFor((string)$reward['type']) : null;
             if ($counter !== null) {
                 $this->playerCounters[$counter]->inc((int)$playerId, (int)$reward['amount'], null);
+                $gained[] = ['playerId' => (int)$playerId, 'space' => (int)$space, 'counter' => $counter, 'amount' => (int)$reward['amount']];
             }
         }
+        // logged at the start of the first turn (PlayerTurnStart): notifications sent during setup aren't shown
+        $this->globals->set(Constants::SETUP_REWARDS, $gained);
         $this->tiles->moveItem($top, Constants::LOCATION_BOX);
     }
 

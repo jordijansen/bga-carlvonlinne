@@ -40,3 +40,26 @@ check('6 basic lenses, 1 in the crate: no discard', RoundRules::excessLenses(5),
 check('6 lenses in the slots: no discard', RoundRules::excessLenses(6), 0);
 check('p.22 example: discard 1', RoundRules::excessLenses(7), 1);
 check('discard reward: 2 points + 1 coin each', RoundRules::discardReward(2), ['points' => 4, 'coins' => 2]);
+
+// review suggestions (P2)
+use Bga\Games\carlvonlinne\Actions\Game\Rewards;
+use Bga\Games\carlvonlinne\Objects\ComponentData;
+
+$basic = fn($lens) => ['type' => Constants::TILE_BASIC_LENS, 'typeArg' => $lens];
+$pool = [1 => $basic(Constants::LENS_EXPLORE), 2 => $basic(Constants::LENS_WILD), 3 => $basic(Constants::LENS_GROW),
+    4 => ['type' => Constants::TILE_UPGRADED_LENS, 'typeArg' => 6]];
+check('the wild lens is never discardable (p.18)', RoundRules::discardableLenses($pool), [1, 3, 4]);
+check('only the wild lens: nothing to discard', RoundRules::discardableLenses([9 => $basic(Constants::LENS_WILD)]), []);
+
+// setup applies the turn order rewards directly (SetupTrait): every reward must be a plain counter, 1 step at most for
+// taxonomy / lectures (no lens or track bonus can be reached from the start)
+$plain = true;
+foreach (ComponentData::turnOrderTiles() as $spaces) {
+    foreach ($spaces as $reward) {
+        if ($reward !== null && (Rewards::counterFor($reward['type']) === null
+                || (in_array($reward['type'], ['taxonomy', 'lecture_green', 'lecture_orange', 'lecture_purple'], true) && $reward['amount'] > 1))) {
+            $plain = false;
+        }
+    }
+}
+check('turn order rewards are plain counters (setup applies them directly)', $plain, true);

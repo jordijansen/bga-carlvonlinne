@@ -100,6 +100,15 @@ class RoundRules
         return $spaces;
     }
 
+    /**
+     * Lenses in the slots that may be discarded (p.22, p.18): every lens except the wild lens.
+     * @param array<int, array{type: string, typeArg: int}> $lenses lens id => type / typeArg @return int[] lens ids
+     */
+    public static function discardableLenses(array $lenses): array
+    {
+        return array_keys(array_filter($lenses, fn($l) => !($l['type'] === Constants::TILE_BASIC_LENS && (int)$l['typeArg'] === Constants::LENS_WILD)));
+    }
+
     /** Points and coins for discarded lenses (p.22: 2 points + 1 coin each). */
     public static function discardReward(int $lenses): array
     {

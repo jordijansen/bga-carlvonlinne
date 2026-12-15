@@ -37,6 +37,15 @@ class PlayerTurnStart extends GameState
     }
 
     function onEnteringState(int $activePlayerId) {
+        // setup step 22: the turn order rewards, logged once (setup can't send log lines)
+        foreach ($this->globals->get(Constants::SETUP_REWARDS, []) as $gain) {
+            $this->notify->all('gameLog', clienttranslate('${player_name} gains ${amount} ${resource} (turn order space ${space_number})'), [
+                'playerId' => (int)$gain['playerId'], 'amount' => (int)$gain['amount'], 'resource' => $gain['counter'],
+                'space_number' => (int)$gain['space'] + 1,
+            ]);
+        }
+        $this->globals->set(Constants::SETUP_REWARDS, []);
+
         $this->notify->all('gameLog', clienttranslate('<b>${player_name} takes their turn</b>'), [
             'playerId' => $activePlayerId,
         ]);

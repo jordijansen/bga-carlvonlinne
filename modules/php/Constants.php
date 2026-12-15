@@ -126,6 +126,8 @@ class Constants
     const string TURN_PLAYER_ID = 'TURN_PLAYER_ID';
     /** Turns taken in the current round's action phase (0 .. 3 x players); the player = TURN_ORDER[index % players]. */
     const string TURN_INDEX = 'TURN_INDEX';
+    /** Turn order rewards gained at setup [{playerId, space, counter, amount}], logged once at the first turn start. */
+    const string SETUP_REWARDS = 'SETUP_REWARDS';
     /** Income phase: player ids still to resolve the current step (lens discards), in turn order. */
     const string INCOME_PENDING = 'INCOME_PENDING';
 

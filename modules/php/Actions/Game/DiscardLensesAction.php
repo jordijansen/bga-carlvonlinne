@@ -23,9 +23,13 @@ class DiscardLensesAction extends Action
 {
     private function candidates(): array
     {
-        return array_values(array_filter(
-            Game::$instance->tiles->getItemsInLocation([Constants::LOCATION_LENS_POOL, (string)$this->playerId])->getArrayCopy(),
-            fn($t) => !($t->type === Constants::TILE_BASIC_LENS && $t->typeArg === Constants::LENS_WILD)));
+        $tiles = Game::$instance->tiles->getItemsInLocation([Constants::LOCATION_LENS_POOL, (string)$this->playerId])->getArrayCopy();
+        $lenses = [];
+        foreach ($tiles as $tile) {
+            $lenses[$tile->id] = ['type' => $tile->type, 'typeArg' => $tile->typeArg];
+        }
+        $ids = RoundRules::discardableLenses($lenses);
+        return array_values(array_filter($tiles, fn($t) => in_array($t->id, $ids, true)));
     }
 
     private function count(): int
