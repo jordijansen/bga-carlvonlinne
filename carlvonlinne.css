@@ -2493,6 +2493,27 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   top: calc(var(--bga-cards_card-counter_top) - var(--bga-cards_card-counter_size));
 }
 
+.cvl-slot-node, .cvl-slot-library-space, .cvl-slot-globe, .cvl-slot-one-time {
+  z-index: 3;
+}
+
+.cvl-slot-globe, .cvl-slot-one-time {
+  border-radius: 50%;
+}
+
+.cvl-slot-covered-corner {
+  z-index: 4;
+}
+.cvl-slot-covered-corner > .cvl-piece-marker {
+  width: 100% !important;
+}
+
+.cvl-rotation-preview {
+  display: inline-block;
+  width: 48px;
+  vertical-align: middle;
+}
+
 :root {
   --icon-scale: 1;
   --display-scale: 1;

@@ -74,6 +74,9 @@ class Constants
     const string LOCATION_VOYAGES = 'voyages';
     const string LOCATION_HAND = 'hand';                 // written letters (private)
     const string LOCATION_DISCARDED_LENSES = 'discardedLenses'; // centre of the taxonomy track (income phase, p.22)
+    const string LOCATION_NEW_SAMPLE = 'newSample';      // a sample to place in the library (starting sample, bought sample)
+    const string LOCATION_RESEARCHED = 'researched';     // fully researched samples above the player board (p.13)
+    const string LOCATION_SKETCHES = 'sketches';         // sketches above the player board (p.11)
 
     // WORK TABLE (position of a lens in LOCATION_WORK_TABLE)
     const string INSTRUMENT_GLASSES = 'glasses';         // 1x, +3 taxonomy
@@ -126,6 +129,8 @@ class Constants
     const string TURN_PLAYER_ID = 'TURN_PLAYER_ID';
     /** Turns taken in the current round's action phase (0 .. 3 x players); the player = TURN_ORDER[index % players]. */
     const string TURN_INDEX = 'TURN_INDEX';
+    /** Researched sample corners: tile id => printed corner indexes covered by a player marker (p.12). */
+    const string COVERED_CORNERS = 'COVERED_CORNERS';
     /** Turn order rewards gained at setup [{playerId, space, counter, amount}], logged once at the first turn start. */
     const string SETUP_REWARDS = 'SETUP_REWARDS';
     /** Income phase: player ids still to resolve the current step (lens discards), in turn order. */

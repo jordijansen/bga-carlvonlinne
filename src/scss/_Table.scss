@@ -434,3 +434,22 @@
 #cvl-turn-order-deck .bga-cards_card-counter {
   top: calc(var(--bga-cards_card-counter_top) - var(--bga-cards_card-counter_size));
 }
+
+// P3: click targets on the map and in the library (Table.ts), invisible until selectable
+.cvl-slot-node, .cvl-slot-library-space, .cvl-slot-globe, .cvl-slot-one-time {
+  z-index: 3;
+}
+.cvl-slot-globe, .cvl-slot-one-time {
+  border-radius: 50%;
+}
+// markers on researched sample corners
+.cvl-slot-covered-corner {
+  z-index: 4;
+  > .cvl-piece-marker { width: 100% !important; }
+}
+// rotation choice buttons: the sample turned as it would be placed
+.cvl-rotation-preview {
+  display: inline-block;
+  width: 48px;
+  vertical-align: middle;
+}

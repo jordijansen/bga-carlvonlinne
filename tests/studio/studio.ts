@@ -259,6 +259,16 @@ export async function takeOneStep(game: Frame) {
             return performInput(game, {space: action.actionArgs.spaces[0].space});
         case 'DiscardLensesAction':
             return performInput(game, {tileIds: action.actionArgs.tileIds.slice(0, action.actionArgs.count)});
+        case 'PlaceSampleAction':
+            return performInput(game, {space: action.actionArgs.spaces[0], rotation: 0});
+        case 'ExploreAction': // the first affordable move, else stay
+            return performInput(game, {node: Object.keys(action.actionArgs.moves)[0] ?? ''});
+        case 'OneTimeRewardAction':
+            return performInput(game, {space: action.actionArgs.spaces[0].space});
+        case 'InvestigateAction':
+            return performInput(game, {choice: 'reward'});
+        case 'ResearchAction':
+            return performInput(game, {globe: action.actionArgs.globes[0].globe});
         case 'Choose1Action':
         case 'Choose2Action':
             return performInput(game, {actionId: action.actionArgs.actions.find((a: any) => !a.disabled).id});

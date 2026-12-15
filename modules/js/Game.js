@@ -204,402 +204,10 @@ function iconHtml(key) {
     return `<span class="cvl-sprite cvl-icon" data-sheet="cvl-icons" data-index="${ICONS.indexOf(name)}" title="${iconTitle(name)}"></span>${knowledge}`;
 }
 
-/**
- * The UI of the pending action: one branch per PHP action that needs input (`args.action.type` is the PHP short class
- * name). Input goes back with `this.bga.actions.performAction('actPerformAction', {input: JSON.stringify({...})})`.
- * Register cleanup (selection modes, click handlers) with `addExit`; it runs when the state is left.
- */
-class PlayerPerformAction extends UndoGameState {
-    constructor(game, bga) {
-        super(game, bga);
-        this.onExit = null;
-        this.restart = () => { };
-    }
-    onEnteringState(args, isCurrentPlayerActive) {
-        console.log('entering action', args);
-        if (isCurrentPlayerActive) {
-            document.getElementById('jj-perform-action-additional-description')?.remove();
-            $('generalactions').insertAdjacentHTML('afterbegin', `<i id="jj-perform-action-additional-description">${args.action.additionalActionDescription ? ` [${_(args.action.additionalActionDescription)}]` : ''}</i>`);
-            switch (args.action?.type) {
-                case 'Choose1Action':
-                case 'Choose2Action':
-                case 'DummyAction':
-                    this.initChoose1Action(args);
-                    break;
-                case 'ChooseLensAction':
-                    this.initChooseLens(args.action.actionArgs);
-                    break;
-                case 'GainRewardAction':
-                    this.initGainReward(args.action.actionArgs);
-                    break;
-                case 'GainLensAction':
-                    this.initPickTile(args.action.actionArgs.tileIds);
-                    break;
-                case 'TurnOrderTokenAction':
-                    this.initTurnOrderToken(args.action.actionArgs);
-                    break;
-                case 'DiscardLensesAction':
-                    this.initDiscardLenses(args.action.actionArgs);
-                    break;
-            }
-            if (args.action.canSkip) {
-                this.addActionButton(_('Skip'), () => this.bga.actions.performAction('actSkipAction', { actionId: args.action.id }), { color: 'secondary', classes: 'jj-skip-button' });
-            }
-            super.onEnteringState(args, isCurrentPlayerActive);
-        }
-    }
-    addExit(fn) {
-        const previous = this.onExit;
-        this.onExit = () => {
-            fn();
-            previous?.();
-        };
-    }
-    perform(input) {
-        this.bga.actions.performAction('actPerformAction', { input: JSON.stringify(input) });
-    }
-    /** Selection on the table: `onSelect` receives the clicked element id; the selection is cleared on exit. */
-    select(ids, onSelect, selected = []) {
-        const table = this.game.table;
-        table.setSelection(ids, selected);
-        table.onSelect = onSelect;
-        this.addExit(() => table.clearSelection());
-    }
-    /**
-     * Place a lens: click an available lens, then a free instrument (the wild lens also asks for the action to copy,
-     * 1 coin). The lens is picked where it is, on the player board.
-     */
-    initChooseLens(args) {
-        const playerId = this.bga.players.getCurrentPlayerId();
-        const lensIds = args.tileIds.map(id => `cvl-tile-${id}`);
-        const instrumentIds = args.instruments.map(i => `cvl-instrument-${playerId}-${i}`);
-        let tileId = null;
-        const instrumentButtons = (wildAction) => {
-            this.bga.statusBar.removeActionButtons();
-            const labels = { glasses: _('Glasses (1×)'), magnifier: _('Magnifier (2×)'), microscope: _('Microscope (3×)') };
-            for (const instrument of args.instruments) {
-                this.addActionButton(labels[instrument], () => place(instrument, wildAction), { id: `cvl-instrument-button-${instrument}` });
-            }
-            this.addActionButton(_('Cancel'), () => this.restart(), { color: 'secondary' });
-        };
-        const place = (instrument, wildAction) => this.perform({ tileId, instrument, wildAction });
-        const isWild = (id) => this.game.gamedatas.tiles.find(t => Number(t.id) === id)?.typeArg === 6
-            && this.game.gamedatas.tiles.find(t => Number(t.id) === id)?.type === 'BasicLens';
-        const chooseLens = (id) => {
-            tileId = id;
-            if (isWild(id)) {
-                this.bga.statusBar.setTitle(_('Wild lens (1 coin): choose the action to copy'));
-                this.bga.statusBar.removeActionButtons();
-                for (const action of args.wildActions) {
-                    this.addActionButton(`${iconHtml(action.lens)} ${_(action.name)}`, () => chooseInstrument(action.lens), { id: `cvl-wild-${action.lens}` });
-                }
-                this.addActionButton(_('Cancel'), () => this.restart(), { color: 'secondary' });
-                this.select([], () => { }, [`cvl-tile-${id}`]);
-            }
-            else {
-                chooseInstrument();
-            }
-        };
-        const chooseInstrument = (wildAction) => {
-            this.bga.statusBar.setTitle(_('Choose an instrument'));
-            instrumentButtons(wildAction);
-            this.select(instrumentIds, (id) => place(id.split('-').pop(), wildAction), [`cvl-tile-${tileId}`]);
-        };
-        this.restart = () => {
-            tileId = null;
-            this.bga.statusBar.removeActionButtons();
-            this.bga.statusBar.setTitle(_('Choose a lens'));
-            this.select(lensIds, (id) => chooseLens(Number(id.replace('cvl-tile-', ''))));
-            this.addUndoButtons();
-        };
-        this.select(lensIds, (id) => chooseLens(Number(id.replace('cvl-tile-', ''))));
-    }
-    /** Re-adds the undo buttons after the status bar was cleared (sub-steps of a choice). */
-    addUndoButtons() {
-        const args = this.bga.gameui.gamedatas.gamestate.args;
-        if (args?.canUndoMoves) {
-            this.addActionButton(`<i class="fa6 fa6-arrow-rotate-left"></i> ${_("Undo")}`, () => this.bga.actions.performAction('actUndoLast'), { color: 'alert', classes: 'jj-undo-button' });
-        }
-    }
-    /** A reward with a choice: one button per option (tool or container, track, knowledge type). */
-    initGainReward(args) {
-        for (const option of args.options) {
-            const label = iconName(option.type) ? iconHtml(option.type) : _(option.name);
-            this.addActionButton(label, () => this.perform({ option: option.type }), { id: `cvl-reward-${option.type}` });
-        }
-    }
-    /** Pick a tile where it is on the table (e.g. an upgraded lens in the display). */
-    initPickTile(tileIds) {
-        this.select(tileIds.map(id => `cvl-tile-${id}`), (id) => this.perform({ tileId: Number(id.replace('cvl-tile-', '')) }));
-    }
-    /** Microscope: an open space on the turn order tile (its reward in the button). */
-    initTurnOrderToken(args) {
-        this.select(args.spaces.map(s => `cvl-turn-order-space-${s.space}`), (id) => this.perform({ space: Number(id.split('-').pop()) }));
-        const ordinals = [_('1st'), _('2nd'), _('3rd'), _('4th')];
-        for (const { space, reward } of args.spaces) {
-            const label = reward ? `${ordinals[space]}: ${reward.amount} ${iconHtml(reward.type)}` : ordinals[space];
-            this.addActionButton(label, () => this.perform({ space }), { id: `cvl-turn-order-button-${space}` });
-        }
-    }
-    /** Income phase: select exactly `count` lenses from the slots to discard (2 points + 1 coin each). */
-    initDiscardLenses(args) {
-        const chosen = [];
-        const ids = args.tileIds.map(id => `cvl-tile-${id}`);
-        const confirm = this.addActionButton(_('Discard'), () => this.perform({ tileIds: chosen }), { id: 'cvl-discard-lenses', disabled: true });
-        const toggle = (id) => {
-            const tileId = Number(id.replace('cvl-tile-', ''));
-            const i = chosen.indexOf(tileId);
-            i >= 0 ? chosen.splice(i, 1) : chosen.length < args.count && chosen.push(tileId);
-            this.game.table.setSelection(ids, chosen.map(c => `cvl-tile-${c}`));
-            confirm.disabled = chosen.length !== args.count;
-            confirm.classList.toggle('disabled', confirm.disabled);
-        };
-        this.select(ids, toggle);
-    }
-    initChoose1Action(args) {
-        let lastButton = null;
-        (args.action.actionArgs.actions ?? []).forEach(action => {
-            if (lastButton != null) {
-                lastButton.insertAdjacentHTML('afterend', `<span style="margin-left: 10px;">${_('or')}</span>`);
-            }
-            lastButton = this.addActionButton(this.bga.gameui.format_string_recursive(_(action.description), action.descriptionArgs), () => this.bga.actions.performAction('actPerformAction', { input: JSON.stringify({ actionId: action.id }) }), {
-                disabled: action.disabled,
-                id: `jj-action-button-${action.id}`
-            });
-            if (action.disabled && action.disabledReason) {
-                lastButton.insertAdjacentHTML('afterbegin', `<i class="fa6 fa6-ban"></i> `);
-                this.game.tooltipManager.addCustomTooltip(lastButton.id, `<i class="fa6 fa6-ban"></i> ${_(action.disabledReason)}`, {});
-            }
-        });
-    }
-    onLeavingState(args, isCurrentPlayerActive) {
-        if (this.onExit) {
-            this.onExit();
-            this.onExit = null;
-        }
-        super.onLeavingState(args, isCurrentPlayerActive);
-    }
-}
-
-// The lib typings (root *.d.ts) declare global namespaces, see the BGA docs for ESM libs.
-const BgaAnimations = await globalThis.importEsmLib('bga-animations', '1.x');
-const BgaCards = await globalThis.importEsmLib('bga-cards', '1.x');
-const BgaDice = await globalThis.importEsmLib('bga-dice', '1.x');
-const BgaAutofit = await globalThis.importEsmLib('bga-autofit', '1.x');
-const BgaJumpTo = await globalThis.importEsmLib('bga-jump-to', '1.x');
-const BgaZoom = await globalThis.importEsmLib('bga-zoom', '1.x');
-const BgaScoreSheet = await globalThis.importEsmLib('bga-score-sheet', '1.x');
-
-/**
- * One `notif_<name>` async method per backend notification; the method name must match the name PHP sends.
- * State changes update gamedatas, then the table is redrawn from it (Table.refresh; animations follow later).
- */
-class NotificationManager {
-    constructor(game) {
-        this.game = game;
-    }
-    async notif_gameLog() {
-        // JUST HERE SO IT IS ANIMATED
-    }
-    /** MoveTilesCommand / refills: tiles with their new location, and the deck counts. */
-    async notif_tilesMoved(args) {
-        const data = this.game.gamedatas;
-        const ids = args.tiles.map(t => Number(t.id));
-        data.tiles = [...data.tiles.filter(t => !ids.includes(Number(t.id))), ...args.tiles.filter(t => t.location !== 'box')];
-        data.decks = args.decks ?? data.decks;
-        this.game.table.refresh();
-    }
-    /** SetTableDataCommand: a public global (turn order, next turn order, ...) as gamedatas[key]. */
-    async notif_tableData(args) {
-        this.game.gamedatas[args.key] = args.value;
-        this.game.table.refresh();
-    }
-    /** PlayerCounter changes (resources, taxonomy, lectures, knowledge): gamedatas.players[id][name]. */
-    async notif_setPlayerCounter(args) {
-        const player = this.game.gamedatas.players[args.playerId];
-        if (player && args.name === 'taxonomy' && args.value > args.oldValue && this.game.bga.gameui.bgaAnimationsActive()) {
-            // the marker walks space by space (an undo, a negative change, just jumps back)
-            const stepMs = Math.max(150, Math.min(400, this.game.getAnimationDuration()));
-            await this.game.table.animateTaxonomy(Number(args.playerId), Number(args.oldValue), Number(args.value), stepMs);
-        }
-        if (player && args.name !== 'score') {
-            player[args.name] = args.value;
-            this.game.table.refresh();
-        }
-    }
-    /** TableCounter changes (round, rudder). */
-    async notif_setTableCounter(args) {
-        this.game.gamedatas[args.name] = args.value;
-        this.game.table.refresh();
-    }
-    async notif_finalScoring(args) {
-        this.game.gamedatas.scores = args.scores;
-        this.game.bga.gameArea.removeLastTurnBanner();
-        await this.game.scoreSheet.setScores(args.scores);
-    }
-}
-
-class TooltipManager {
-    constructor() {
-        this.tooltips = {};
-        this._displayedTooltip = null;
-    }
-    addCustomTooltip(id, html, config) {
-        config = Object.assign({
-            delay: 400,
-            midSize: false,
-            forceRecreate: true,
-        }, config);
-        // Handle dynamic content out of the box
-        let getContent = () => {
-            let content = typeof html === 'function' ? html() : html;
-            return content;
-        };
-        if (this.tooltips[id] && !config.forceRecreate) {
-            this.tooltips[id].getContent = getContent;
-            return;
-        }
-        // @ts-ignore
-        let tooltip = new dijit.Tooltip({
-            //        connectId: [id],
-            getContent,
-            showDelay: config.delay,
-        });
-        this.tooltips[id] = tooltip;
-        // tooltip.clickCallback = (evt) => {
-        //     if (tooltip.showTimeout != null) clearTimeout(tooltip.showTimeout);
-        //     tooltip.close();
-        // };
-        // dojo.connect($(id), 'click', tooltip.clickCallback.bind(this));
-        tooltip.showTimeout = null;
-        tooltip.hoverCallback = (evt) => {
-            evt.stopPropagation();
-            if (tooltip.showTimeout != null)
-                clearTimeout(tooltip.showTimeout);
-            tooltip.showTimeout = setTimeout(() => {
-                if ($(id)) {
-                    tooltip.open($(id));
-                    this._displayedTooltip = tooltip;
-                }
-            }, config.delay);
-        };
-        dojo.connect($(id), 'mouseenter', tooltip.hoverCallback.bind(this));
-        dojo.connect($(id), 'mouseleave', (evt) => {
-            evt.stopPropagation();
-            tooltip.close();
-            this._displayedTooltip = null;
-            if (tooltip.showTimeout != null)
-                clearTimeout(tooltip.showTimeout);
-        });
-    }
-    closeCurrentTooltip() {
-        if (this._displayedTooltip == null)
-            return;
-        else {
-            this._displayedTooltip.close();
-            this._displayedTooltip = null;
-        }
-    }
-}
-
 // GENERATED by misc/tools/gen-sprite-code.py from misc/sprites.json. Do not edit.
 const SHEETS = { "cvl-baret-destinations": { "fronts": 8, "backOf": [0, 1, 0, 0, 2, 3, 4, 5], "size": [72, 72] }, "cvl-basic-lenses": { "fronts": 6, "backOf": [null, null, null, null, null, null], "size": [107, 108] }, "cvl-board-garden": { "fronts": 1, "backOf": [], "size": [940, 929] }, "cvl-board-map": { "fronts": 1, "backOf": [], "size": [1330, 929] }, "cvl-board-rest": { "fronts": 1, "backOf": [], "size": [1278, 929] }, "cvl-books": { "fronts": 36, "backOf": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "size": [298, 298] }, "cvl-canvas": { "fronts": 12, "backOf": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "size": [72, 72] }, "cvl-character-boards": { "fronts": 4, "backOf": [0, 1, 2, 3], "size": [320, 852] }, "cvl-coins": { "fronts": 1, "backOf": [null], "size": [86, 86] }, "cvl-exotic-samples": { "fronts": 18, "backOf": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "size": [218, 218] }, "cvl-flowers": { "fronts": 24, "backOf": [], "size": [232, 232] }, "cvl-garden-reward-tiles": { "fronts": 6, "backOf": [0, 0, 1, 1, 2, 2], "size": [123, 195] }, "cvl-histoire-naturelle": { "fronts": 12, "backOf": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "size": [256, 57] }, "cvl-icons": { "fronts": 18, "backOf": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "size": [126, 135] }, "cvl-letters": { "fronts": 40, "backOf": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "size": [269, 175] }, "cvl-metamorphosis": { "fronts": 6, "backOf": [0, 0, 0, 0, 0, 0], "size": [86, 86] }, "cvl-piece-baret-ship": { "fronts": 1, "backOf": [], "size": [171, 188] }, "cvl-piece-explorer": { "fronts": 4, "backOf": [], "size": [237, 295] }, "cvl-piece-linne-marker": { "fronts": 1, "backOf": [], "size": [101, 100] }, "cvl-piece-marker": { "fronts": 4, "backOf": [], "size": [100, 100] }, "cvl-piece-researcher": { "fronts": 4, "backOf": [], "size": [160, 307] }, "cvl-piece-rudder": { "fronts": 1, "backOf": [], "size": [545, 545] }, "cvl-piece-ship": { "fronts": 4, "backOf": [], "size": [171, 188] }, "cvl-piece-speech": { "fronts": 4, "backOf": [], "size": [136, 126] }, "cvl-piece-turn-order": { "fronts": 4, "backOf": [], "size": [148, 148] }, "cvl-player-board": { "fronts": 1, "backOf": [], "size": [1089, 681] }, "cvl-player-board-c": { "fronts": 1, "backOf": [], "size": [1089, 681] }, "cvl-pond-tiles": { "fronts": 9, "backOf": [null, null, null, null, null, null, null, null, null], "size": [85, 85] }, "cvl-resources": { "fronts": 2, "backOf": [null, null], "size": [84, 85] }, "cvl-samples": { "fronts": 45, "backOf": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "size": [218, 218] }, "cvl-scoring-tiles": { "fronts": 7, "backOf": [0, 1, 2, 3, 4, 5, 6], "size": [108, 108] }, "cvl-setup-cards": { "fronts": 4, "backOf": [0, 1, 2, 3], "size": [409, 239] }, "cvl-sketches": { "fronts": 36, "backOf": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "size": [94, 93] }, "cvl-solo-cards": { "fronts": 20, "backOf": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "size": [245, 381] }, "cvl-solo-lenses": { "fronts": 9, "backOf": [0, 0, 0, 0, 0, 0, 0, 0, 0], "size": [108, 108] }, "cvl-solo-supply": { "fronts": 1, "backOf": [null], "size": [152, 153] }, "cvl-start-tiles": { "fronts": 15, "backOf": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "size": [108, 108] }, "cvl-starting-samples": { "fronts": 6, "backOf": [0, 0, 0, 0, 0, 0], "size": [218, 218] }, "cvl-starting-voyages": { "fronts": 4, "backOf": [0, 0, 0, 0], "size": [298, 511], "firstPage": 21 }, "cvl-turn-order-tiles": { "fronts": 5, "backOf": [0, 0, 0, 0, 0], "size": [247, 78] }, "cvl-upgraded-lenses": { "fronts": 25, "backOf": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "size": [108, 108] }, "cvl-voyages": { "fronts": 20, "backOf": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "size": [298, 511], "firstPage": 1 } };
 /** Sample name box per front sprite: [left, top, width, height, font size] in % of the tile (the printed name: Alegreya Bold, cream). */
 const NAME_BOXES = { "cvl-exotic-samples": [[39.5, 5.6, 40.9, 8.2, 6.16], [33.5, 5.6, 52.9, 8.2, 6.16], [40.3, 5.6, 39.2, 8.2, 6.16], [40.1, 5.6, 39.7, 8.2, 6.16], [36.5, 5.6, 46.7, 8.2, 6.16], [29.9, 5.5, 60.3, 8.2, 6.16], [34.6, 5.5, 47.6, 8.2, 6.16], [34.6, 5.5, 47.4, 8.2, 6.16], [27.5, 5.5, 61.7, 8.2, 6.16], [33.9, 5.5, 48.8, 8.2, 6.16], [39.0, 5.6, 38.8, 8.2, 6.16], [42.9, 5.6, 30.9, 8.2, 6.16], [38.3, 5.6, 40.2, 8.2, 6.16], [26.3, 5.6, 65.5, 6.4, 4.55], [26.3, 5.6, 64.1, 7.3, 5.48], [27.2, 5.7, 62.4, 8.2, 6.16], [44.5, 5.7, 27.7, 8.2, 6.16], [28.9, 5.7, 59.0, 8.2, 6.16]], "cvl-samples": [[33.0, 5.5, 34.0, 8.2, 6.16], [36.7, 5.5, 26.6, 8.2, 6.16], [31.7, 5.5, 36.8, 8.2, 6.16], [36.2, 5.5, 27.8, 8.2, 6.16], [22.3, 5.5, 55.3, 7.8, 5.76], [38.3, 5.5, 23.4, 8.2, 6.16], [32.9, 5.5, 34.3, 8.2, 6.16], [29.9, 5.5, 40.4, 8.2, 6.16], [24.7, 5.5, 50.9, 8.2, 6.16], [25.9, 5.5, 47.9, 8.2, 6.16], [24.9, 5.6, 50.1, 8.2, 6.16], [26.9, 5.6, 46.3, 8.2, 6.16], [25.5, 5.6, 49.1, 7.8, 5.82], [23.1, 5.6, 54.0, 7.8, 5.61], [34.9, 5.6, 30.0, 7.8, 5.82], [34.2, 5.6, 31.6, 8.2, 6.16], [25.3, 5.6, 49.4, 8.2, 6.16], [35.3, 5.6, 29.3, 8.2, 6.16], [30.3, 5.6, 39.3, 8.2, 5.98], [29.9, 5.6, 40.0, 8.2, 6.16], [36.9, 5.6, 26.3, 8.2, 6.16], [30.9, 5.6, 38.1, 8.2, 6.16], [22.8, 5.6, 54.3, 8.2, 6.07], [43.3, 5.6, 13.3, 8.0, 5.96], [22.1, 5.6, 55.7, 8.2, 6.16], [41.6, 5.5, 16.9, 8.2, 6.01], [24.0, 5.5, 52.0, 8.2, 6.16], [27.6, 5.4, 44.7, 8.2, 6.16], [23.0, 5.5, 53.9, 8.0, 5.87], [32.4, 5.5, 35.0, 8.2, 6.16], [24.2, 5.6, 51.7, 8.2, 6.1], [22.0, 5.6, 56.0, 6.4, 4.77], [35.7, 5.6, 28.6, 8.2, 6.16], [23.0, 5.6, 54.1, 7.8, 5.82], [31.8, 5.6, 36.5, 8.2, 6.16], [26.1, 5.7, 47.9, 8.2, 6.16], [22.1, 5.7, 55.8, 7.1, 5.25], [23.3, 5.7, 53.4, 8.0, 5.96], [21.9, 5.7, 56.2, 7.3, 5.4], [29.6, 5.7, 40.9, 8.2, 6.13], [27.4, 5.5, 45.2, 8.2, 6.16], [29.9, 5.5, 40.3, 8.2, 6.16], [23.6, 5.5, 52.8, 8.2, 6.16], [21.9, 5.5, 56.2, 7.3, 5.31], [23.2, 5.5, 53.7, 8.2, 6.16]], "cvl-starting-samples": [[37.1, 5.5, 25.6, 8.2, 6.16], [33.9, 5.5, 32.0, 8.2, 6.16], [35.2, 5.5, 29.9, 8.2, 6.16], [33.5, 5.5, 33.0, 8.2, 6.16], [22.0, 5.5, 55.8, 7.8, 5.73], [22.6, 5.5, 55.6, 7.3, 5.37]] };
-
-/** Deck counter diameter in px (smaller on small piles). */
-const COUNTER_PX = 22;
-/**
- * Face-down decks (sketches, letters, turn order tiles, ...) as bga-cards `Deck` stocks, so they get the built-in
- * deck counter, thickness and shuffle animation.
- * bga-cards sizes a Deck and its cards from the manager's `cardWidth` / `cardHeight` (px), so there is one bga-cards
- * manager per pile size: the deck is drawn at exactly that size (never stretched by CSS). A pile's top card is a fake
- * card whose back is the back sprite of its sheet.
- */
-class PileManager {
-    constructor(game) {
-        this.game = game;
-        this.managers = {};
-        this.sheets = {};
-    }
-    manager(width, height) {
-        var _a;
-        const key = `${width}x${height}`;
-        return (_a = this.managers)[key] ?? (_a[key] = new BgaCards.Manager({
-            type: 'cvl-pile',
-            animationManager: this.game.animationManager,
-            cardWidth: width,
-            cardHeight: height,
-            getId: (card) => card.id,
-            isCardVisible: () => false,
-            setupBackDiv: (card, div) => {
-                const data = SHEETS[card.sheet];
-                div.classList.add('cvl-sprite');
-                div.dataset.sheet = card.sheet;
-                div.dataset.index = `${(data?.fronts ?? 0) + (data?.backOf?.[0] ?? 0)}`;
-            },
-            fakeCardGenerator: (deckId) => ({ id: `${deckId}-top`, sheet: this.sheets[deckId] }),
-        }));
-    }
-    /**
-     * Turn `element` (empty, with an id, in the DOM) into a face-down deck of `count` cards of `sheet`, drawn at
-     * `width` px (height from the sheet's proportions, or `height`), with the bga-cards counter (hidden when empty).
-     */
-    createDeck(element, sheet, count, width, height, counterPosition = 'center') {
-        const size = SHEETS[sheet]?.size ?? [1, 1];
-        const w = Math.round(width);
-        const h = Math.round(height ?? width * size[1] / size[0]);
-        this.sheets[element.id] = sheet;
-        element.classList.add('cvl-pile-deck'); // not `cvl-pile`: that is the class bga-cards puts on the card elements
-        element.dataset.sheet = sheet;
-        // counter diameter: bga-cards makes it `size` % of (width + height); aim for ~22 px, at most 45 % of the short side
-        const counterPx = Math.min(COUNTER_PX, Math.min(w, h) * 0.45);
-        return new BgaCards.Deck(this.manager(w, h), element, {
-            cardNumber: count,
-            autoUpdateCardNumber: true,
-            counter: { show: true, position: counterPosition, extraClasses: 'round', hideWhenEmpty: true, size: counterPx / (w + h) * 100 },
-        });
-    }
-}
-
-/**
- * End-game score sheet (bga-score-sheet). One entry per scoring category of UtilsTrait::getScoreObject (same
- * property names). Hidden until the game ends.
- */
-class ScoreSheet {
-    constructor(game) {
-        this.game = game;
-        // hidden until the game has ended (gamedatas.scores on reload, or the finalScoring notification)
-        const ended = !!game.gamedatas.scores;
-        document.getElementById('cvl-game').insertAdjacentHTML('afterbegin', `
-            <div id="cvl-score-sheet-wrapper" class="${ended ? '' : 'cvl-hidden'}">
-                <div id="cvl-score-sheet"></div>
-            </div>
-        `);
-        const players = {};
-        Object.values(game.gamedatas.players).forEach(player => players[player.id] = { name: player.name, color: player.color });
-        this.sheet = new BgaScoreSheet.ScoreSheet(document.getElementById('cvl-score-sheet'), {
-            players,
-            entries: [
-                // add one line per scoring category here, e.g. {property: 'cards', label: _('Cards')},
-                { property: 'Total', label: _('Total'), scoresClasses: 'cvl-score-total' },
-            ],
-            scores: ended ? game.gamedatas.scores : undefined,
-            animationsActive: () => game.bga.gameui.bgaAnimationsActive(),
-            onScoreDisplayed: (property, playerId, score) => {
-                if (property === 'Total') {
-                    game.bga.playerPanels.getScoreCounter(playerId)?.toValue(Number(score));
-                }
-            },
-        });
-    }
-    async setScores(scores) {
-        const wrapper = document.getElementById('cvl-score-sheet-wrapper');
-        wrapper?.classList.remove('cvl-hidden');
-        wrapper?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        await this.sheet.setScores(scores, { startBy: this.game.bga.players.getCurrentPlayerId() });
-    }
-}
 
 /** Tile type => sprite sheet (misc/sprites.json). */
 const TILE_SHEETS = {
@@ -710,6 +318,15 @@ function cardSprite(card, width) {
     div.title = card.title ?? card.follower ?? '';
     return div;
 }
+
+// The lib typings (root *.d.ts) declare global namespaces, see the BGA docs for ESM libs.
+const BgaAnimations = await globalThis.importEsmLib('bga-animations', '1.x');
+const BgaCards = await globalThis.importEsmLib('bga-cards', '1.x');
+const BgaDice = await globalThis.importEsmLib('bga-dice', '1.x');
+const BgaAutofit = await globalThis.importEsmLib('bga-autofit', '1.x');
+const BgaJumpTo = await globalThis.importEsmLib('bga-jump-to', '1.x');
+const BgaZoom = await globalThis.importEsmLib('bga-zoom', '1.x');
+const BgaScoreSheet = await globalThis.importEsmLib('bga-score-sheet', '1.x');
 
 // GENERATED by misc/tools/gen-sprite-code.py from misc/slots.json. Do not edit.
 /** Slot boxes: [left, top, width, height] in % of the board / player board sprite. */
@@ -978,12 +595,18 @@ class Table {
             const slot = garden?.[arg(tile)];
             slot && this.onBoard(slot, slot.box, div, 'cvl-slot-garden');
         }
-        // one-time reward spaces taken (setup card markers)
+        // one-time reward spaces: a click target each (OneTimeRewardAction), with the marker of whoever took it
         const rewardSlots = this.slots('cvl-board', 'mapOneTimeRewards') ?? [];
-        for (const [location, spaces] of Object.entries(this.data.oneTimeRewards ?? {})) {
-            for (const [space, playerId] of Object.entries(spaces)) {
-                const slot = rewardSlots.find(s => s.location === location && `${s.space}` === space);
-                slot && this.onBoard(slot, slot.box, this.marker(playerId), 'cvl-slot-marker');
+        for (const slot of rewardSlots) {
+            const playerId = this.data.oneTimeRewards?.[slot.location]?.[`${slot.space}`];
+            const element = this.onBoard(slot, slot.box, playerId !== undefined ? this.marker(Number(playerId)) : null, 'cvl-slot-marker cvl-slot-one-time');
+            element.id = Table.oneTimeId(slot.location, slot.space);
+        }
+        // map nodes (sample / sketch locations, Lund): click targets for explorer moves (ExploreAction)
+        for (const node of this.mapNodes()) {
+            const slot = this.explorerSlot(node);
+            if (slot) {
+                this.onBoard(slot, slot.box, null, 'cvl-slot-node').id = Table.nodeId(node);
             }
         }
         // turn order: markers on the spaces above the top tile
@@ -1116,6 +739,25 @@ class Table {
         }
         return this.slots('cvl-board', 'mapSamples')?.find(s => s.name === location) ?? null;
     }
+    /** Map nodes: the 8 sample locations, the 4 sketch locations ("sketch<n>") and Lund. */
+    mapNodes() {
+        const samples = (this.slots('cvl-board', 'mapSamples') ?? []).map(s => s.name);
+        const sketches = (this.slots('cvl-board', 'mapSketchSpaces') ?? []).map((_, i) => `sketch${i}`);
+        return [...samples, ...sketches, 'Lund'];
+    }
+    /** Element id of a map node's click target (location names may contain non-ASCII letters: encoded). */
+    static nodeId(node) {
+        return `cvl-node-${encodeURIComponent(node).replace(/%/g, '_')}`;
+    }
+    static oneTimeId(location, space) {
+        return `cvl-one-time-${encodeURIComponent(location).replace(/%/g, '_')}-${space}`;
+    }
+    static librarySpaceId(playerId, space) {
+        return `cvl-library-${playerId}-${space.replace(',', '-')}`;
+    }
+    static globeId(playerId, globe) {
+        return `cvl-globe-${playerId}-${globe.replace(',', '-')}`;
+    }
     /** Size in px (before zoom) of a board slot box: sections are drawn at BOARD_SCALE x their sprite size. */
     slotPx(slot, box) {
         const size = SHEETS[slot.section ?? BOARD_SECTIONS[0]]?.size ?? [1, 1];
@@ -1238,10 +880,31 @@ class Table {
             const slot = slots('lensSlots')[i];
             slot && this.place(board, slot.box, t(tile), 'cvl-slot-lens');
         });
-        // library: samples on their space, researcher on its globe
+        // library: a click target per space (PlaceSampleAction), samples on their space turned `side` quarter turns
+        // clockwise, a player marker on every covered corner (corner position = printed corner + rotation)
+        for (const slot of slots('librarySpaces')) {
+            this.place(board, slot.box, null, 'cvl-slot-library-space').id = Table.librarySpaceId(playerId, slot.id);
+        }
         for (const tile of this.tilesIn('library', pid)) {
             const slot = slots('librarySpaces').find(s => s.id === tile.position);
-            slot && this.place(board, slot.box, t(tile), 'cvl-slot-sample');
+            if (!slot) {
+                continue;
+            }
+            const div = t(tile);
+            div.style.rotate = `${(tile.side ?? 0) * 90}deg`;
+            this.place(board, slot.box, div, 'cvl-slot-sample');
+            const [x, y, w, h] = slot.box;
+            const size = 0.2;
+            for (const corner of this.data.coveredCorners?.[`${tile.id}`] ?? []) {
+                const position = (Number(corner) + (tile.side ?? 0)) % 4;
+                const cx = position === 1 || position === 2 ? x + w * (1 - size) : x;
+                const cy = position >= 2 ? y + h * (1 - size) : y;
+                this.place(board, [cx, cy, w * size, h * size], this.marker(playerId), 'cvl-slot-marker cvl-slot-covered-corner');
+            }
+        }
+        // researcher globes: click targets (ResearchAction)
+        for (const globe of slots('researcherNodes')) {
+            this.place(board, globe.box, null, 'cvl-slot-globe').id = Table.globeId(playerId, globe.id);
         }
         // researcher: twice the old size (1.1 x the globe width), standing on its globe (feet just below the centre)
         const researcher = slots('researcherNodes').find(s => s.id === this.data.pieces[pid]?.researcher);
@@ -1260,6 +923,20 @@ class Table {
             this.place(board, this.pieceBox('cvl-piece-turn-order', 35.5, 37.3, 4.6, 0.5), this.piece(playerId, 'turn-order'), 'cvl-slot-turn-order-token');
         }
         const side = area.querySelector('.cvl-player-side');
+        // a sample waiting to be placed in the library (starting sample, a taken sample)
+        const newSamples = this.tilesIn('newSample', pid);
+        if (newSamples.length) {
+            this.row(side, `cvl-new-sample-${playerId}`, _('Sample to place'), newSamples.map(t));
+        }
+        // above the player board: sketches (p.11) and fully researched samples (p.13)
+        const sketches = this.tilesIn('sketches', pid);
+        if (sketches.length) {
+            this.row(side, `cvl-sketches-${playerId}`, _('Sketches'), sketches.map(t));
+        }
+        const researched = this.tilesIn('researched', pid);
+        if (researched.length) {
+            this.row(side, `cvl-researched-${playerId}`, _('Fully researched samples'), researched.map(t));
+        }
         const discarded = this.tilesIn('discardedLenses', pid);
         if (discarded.length) {
             this.row(side, `cvl-discarded-lenses-${playerId}`, _('Discarded lenses'), discarded.map(t));
@@ -1303,6 +980,499 @@ class Table {
             deck.addCards(tiles);
             this.decks[id] = { element, stock: deck };
         }
+    }
+}
+
+/**
+ * The UI of the pending action: one branch per PHP action that needs input (`args.action.type` is the PHP short class
+ * name). Input goes back with `this.bga.actions.performAction('actPerformAction', {input: JSON.stringify({...})})`.
+ * Register cleanup (selection modes, click handlers) with `addExit`; it runs when the state is left.
+ */
+class PlayerPerformAction extends UndoGameState {
+    constructor(game, bga) {
+        super(game, bga);
+        this.onExit = null;
+        this.restart = () => { };
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        console.log('entering action', args);
+        if (isCurrentPlayerActive) {
+            document.getElementById('jj-perform-action-additional-description')?.remove();
+            $('generalactions').insertAdjacentHTML('afterbegin', `<i id="jj-perform-action-additional-description">${args.action.additionalActionDescription ? ` [${_(args.action.additionalActionDescription)}]` : ''}</i>`);
+            switch (args.action?.type) {
+                case 'Choose1Action':
+                case 'Choose2Action':
+                case 'DummyAction':
+                    this.initChoose1Action(args);
+                    break;
+                case 'ChooseLensAction':
+                    this.initChooseLens(args.action.actionArgs);
+                    break;
+                case 'GainRewardAction':
+                    this.initGainReward(args.action.actionArgs);
+                    break;
+                case 'GainLensAction':
+                    this.initPickTile(args.action.actionArgs.tileIds);
+                    break;
+                case 'TurnOrderTokenAction':
+                    this.initTurnOrderToken(args.action.actionArgs);
+                    break;
+                case 'DiscardLensesAction':
+                    this.initDiscardLenses(args.action.actionArgs);
+                    break;
+                case 'PlaceSampleAction':
+                    this.initPlaceSample(args.action.actionArgs);
+                    break;
+                case 'ExploreAction':
+                    this.initExplore(args.action.actionArgs);
+                    break;
+                case 'OneTimeRewardAction':
+                    this.initOneTimeReward(args.action.actionArgs);
+                    break;
+                case 'InvestigateAction':
+                    this.initInvestigate(args.action.actionArgs);
+                    break;
+                case 'ResearchAction':
+                    this.initResearch(args.action.actionArgs);
+                    break;
+            }
+            if (args.action.canSkip) {
+                this.addActionButton(_('Skip'), () => this.bga.actions.performAction('actSkipAction', { actionId: args.action.id }), { color: 'secondary', classes: 'jj-skip-button' });
+            }
+            super.onEnteringState(args, isCurrentPlayerActive);
+        }
+    }
+    addExit(fn) {
+        const previous = this.onExit;
+        this.onExit = () => {
+            fn();
+            previous?.();
+        };
+    }
+    perform(input) {
+        this.bga.actions.performAction('actPerformAction', { input: JSON.stringify(input) });
+    }
+    /** Selection on the table: `onSelect` receives the clicked element id; the selection is cleared on exit. */
+    select(ids, onSelect, selected = []) {
+        const table = this.game.table;
+        table.setSelection(ids, selected);
+        table.onSelect = onSelect;
+        this.addExit(() => table.clearSelection());
+    }
+    /**
+     * Place a lens: click an available lens, then a free instrument (the wild lens also asks for the action to copy,
+     * 1 coin). The lens is picked where it is, on the player board.
+     */
+    initChooseLens(args) {
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const lensIds = args.tileIds.map(id => `cvl-tile-${id}`);
+        const instrumentIds = args.instruments.map(i => `cvl-instrument-${playerId}-${i}`);
+        let tileId = null;
+        const instrumentButtons = (wildAction) => {
+            this.bga.statusBar.removeActionButtons();
+            const labels = { glasses: _('Glasses (1×)'), magnifier: _('Magnifier (2×)'), microscope: _('Microscope (3×)') };
+            for (const instrument of args.instruments) {
+                this.addActionButton(labels[instrument], () => place(instrument, wildAction), { id: `cvl-instrument-button-${instrument}` });
+            }
+            this.addActionButton(_('Cancel'), () => this.restart(), { color: 'secondary' });
+        };
+        const place = (instrument, wildAction) => this.perform({ tileId, instrument, wildAction });
+        const isWild = (id) => this.game.gamedatas.tiles.find(t => Number(t.id) === id)?.typeArg === 6
+            && this.game.gamedatas.tiles.find(t => Number(t.id) === id)?.type === 'BasicLens';
+        const chooseLens = (id) => {
+            tileId = id;
+            if (isWild(id)) {
+                this.bga.statusBar.setTitle(_('Wild lens (1 coin): choose the action to copy'));
+                this.bga.statusBar.removeActionButtons();
+                for (const action of args.wildActions) {
+                    this.addActionButton(`${iconHtml(action.lens)} ${_(action.name)}`, () => chooseInstrument(action.lens), { id: `cvl-wild-${action.lens}` });
+                }
+                this.addActionButton(_('Cancel'), () => this.restart(), { color: 'secondary' });
+                this.select([], () => { }, [`cvl-tile-${id}`]);
+            }
+            else {
+                chooseInstrument();
+            }
+        };
+        const chooseInstrument = (wildAction) => {
+            this.bga.statusBar.setTitle(_('Choose an instrument'));
+            instrumentButtons(wildAction);
+            this.select(instrumentIds, (id) => place(id.split('-').pop(), wildAction), [`cvl-tile-${tileId}`]);
+        };
+        this.restart = () => {
+            tileId = null;
+            this.bga.statusBar.removeActionButtons();
+            this.bga.statusBar.setTitle(_('Choose a lens'));
+            this.select(lensIds, (id) => chooseLens(Number(id.replace('cvl-tile-', ''))));
+            this.addUndoButtons();
+        };
+        this.select(lensIds, (id) => chooseLens(Number(id.replace('cvl-tile-', ''))));
+    }
+    /** Re-adds the undo buttons after the status bar was cleared (sub-steps of a choice). */
+    addUndoButtons() {
+        const args = this.bga.gameui.gamedatas.gamestate.args;
+        if (args?.canUndoMoves) {
+            this.addActionButton(`<i class="fa6 fa6-arrow-rotate-left"></i> ${_("Undo")}`, () => this.bga.actions.performAction('actUndoLast'), { color: 'alert', classes: 'jj-undo-button' });
+        }
+    }
+    /**
+     * A reward with a choice: one button per option (tool or container, track, knowledge type, a pair of tracks, a
+     * visited location, a sample corner). Options pointing at something on the table are also picked there.
+     */
+    initGainReward(args) {
+        const onTable = {};
+        args.options.forEach((option, i) => {
+            let label;
+            if (option.type.includes('+')) {
+                label = option.type.split('+').map(t => iconHtml(t)).join(' ');
+            }
+            else if (option.type.startsWith('location:') || option.type.startsWith('buy:')) {
+                const location = option.type.substring(option.type.indexOf(':') + 1);
+                label = option.icon ? `${location} ${iconHtml(option.icon)}` : location;
+                onTable[Table.nodeId(location)] = option.type;
+            }
+            else if (option.type.startsWith('corner:')) {
+                label = option.icon ? iconHtml(option.icon) : _(option.name);
+            }
+            else {
+                label = iconName(option.type) ? iconHtml(option.type) : _(option.name);
+            }
+            this.addActionButton(label, () => this.perform({ option: option.type }), { id: `cvl-reward-${i}` });
+        });
+        if (Object.keys(onTable).length) {
+            this.select(Object.keys(onTable), (id) => this.perform({ option: onTable[id] }));
+        }
+    }
+    /**
+     * Place a sample in the library (SpecialRulings R10 / p.11): choose the orientation with buttons showing the turned
+     * sample, then click a free library space on the player board.
+     */
+    initPlaceSample(args) {
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const tile = this.game.gamedatas.tiles.find(t => Number(t.id) === Number(args.tileId));
+        let rotation = 0;
+        const spaceIds = args.spaces.map(s => Table.librarySpaceId(playerId, s));
+        const place = (id) => {
+            const space = args.spaces[spaceIds.indexOf(id)];
+            this.perform({ space, rotation });
+        };
+        const preview = (r) => {
+            if (!tile) {
+                return `${r * 90}°`;
+            }
+            const div = tileSprite(tile, () => 0);
+            div.removeAttribute('id');
+            div.classList.add('cvl-rotation-preview');
+            div.style.rotate = `${r * 90}deg`;
+            return div.outerHTML;
+        };
+        const buttons = [];
+        [0, 1, 2, 3].forEach(r => {
+            buttons.push(this.addActionButton(preview(r), () => {
+                rotation = r;
+                buttons.forEach((b, i) => b.classList.toggle('bgabutton_blue', i === r));
+                buttons.forEach((b, i) => b.classList.toggle('bgabutton_gray', i !== r));
+            }, { id: `cvl-rotation-${r}`, color: r === 0 ? 'primary' : 'secondary' }));
+        });
+        this.select(spaceIds, place, [`cvl-tile-${args.tileId}`]);
+    }
+    /** Explore: click an adjacent map node to move there (paying the path cost), or stay. */
+    initExplore(args) {
+        const ids = {};
+        for (const [node, cost] of Object.entries(args.moves)) {
+            ids[Table.nodeId(node)] = node;
+            const name = node.startsWith('sketch') ? _('Sketch location') : node;
+            this.addActionButton(cost ? `${name} (${cost} ${iconHtml('coin')})` : name, () => this.perform({ node }), { id: `cvl-move-${Table.nodeId(node)}` });
+        }
+        this.addActionButton(_('Stay'), () => this.perform({ node: '' }), { id: 'cvl-move-stay', color: 'secondary' });
+        this.select(Object.keys(ids), (id) => this.perform({ node: ids[id] }), [Table.nodeId(args.explorer)]);
+    }
+    /** First visit: click a free one-time reward space at the location (its reward in the button). */
+    initOneTimeReward(args) {
+        const ids = {};
+        for (const { space, reward } of args.spaces) {
+            ids[Table.oneTimeId(args.location, space)] = space;
+            const r = typeof reward === 'string' ? { type: reward, amount: 1 } : reward;
+            this.addActionButton(r ? `${r.amount} ${iconHtml(r.type)}` : `${space + 1}`, () => this.perform({ space }), { id: `cvl-one-time-button-${space}` });
+        }
+        this.select(Object.keys(ids), (id) => this.perform({ space: ids[id] }));
+    }
+    /** Investigate a sample location: the location reward, or pay containers for the sample (picked on the map). */
+    initInvestigate(args) {
+        const r = typeof args.reward === 'string' ? { type: args.reward, amount: 1 } : args.reward;
+        this.addActionButton(r ? `${_('Location reward')}: ${r.amount} ${iconHtml(r.type)}` : _('Location reward'), () => this.perform({ choice: 'reward' }), { id: 'cvl-investigate-reward' });
+        if (args.canTakeSample && args.sampleTileId) {
+            this.addActionButton(`${_('Take the sample')} (${args.cost} ${iconHtml('container')})`, () => this.perform({ choice: 'sample' }), { id: 'cvl-investigate-sample' });
+            this.select([`cvl-tile-${args.sampleTileId}`], () => this.perform({ choice: 'sample' }));
+        }
+    }
+    /** Research: click an adjacent globe for the researcher (its reward in the button). */
+    initResearch(args) {
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const ids = {};
+        for (const { globe, reward } of args.globes) {
+            ids[Table.globeId(playerId, globe)] = globe;
+            const r = typeof reward === 'string' ? { type: reward, amount: 1 } : reward;
+            this.addActionButton(r ? `${r.amount} ${iconHtml(r.type)}` : globe, () => this.perform({ globe }), { id: `cvl-globe-button-${globe.replace(',', '-')}` });
+        }
+        this.select(Object.keys(ids), (id) => this.perform({ globe: ids[id] }));
+    }
+    /** Pick a tile where it is on the table (e.g. an upgraded lens in the display). */
+    initPickTile(tileIds) {
+        this.select(tileIds.map(id => `cvl-tile-${id}`), (id) => this.perform({ tileId: Number(id.replace('cvl-tile-', '')) }));
+    }
+    /** Microscope: an open space on the turn order tile (its reward in the button). */
+    initTurnOrderToken(args) {
+        this.select(args.spaces.map(s => `cvl-turn-order-space-${s.space}`), (id) => this.perform({ space: Number(id.split('-').pop()) }));
+        const ordinals = [_('1st'), _('2nd'), _('3rd'), _('4th')];
+        for (const { space, reward } of args.spaces) {
+            const label = reward ? `${ordinals[space]}: ${reward.amount} ${iconHtml(reward.type)}` : ordinals[space];
+            this.addActionButton(label, () => this.perform({ space }), { id: `cvl-turn-order-button-${space}` });
+        }
+    }
+    /** Income phase: select exactly `count` lenses from the slots to discard (2 points + 1 coin each). */
+    initDiscardLenses(args) {
+        const chosen = [];
+        const ids = args.tileIds.map(id => `cvl-tile-${id}`);
+        const confirm = this.addActionButton(_('Discard'), () => this.perform({ tileIds: chosen }), { id: 'cvl-discard-lenses', disabled: true });
+        const toggle = (id) => {
+            const tileId = Number(id.replace('cvl-tile-', ''));
+            const i = chosen.indexOf(tileId);
+            i >= 0 ? chosen.splice(i, 1) : chosen.length < args.count && chosen.push(tileId);
+            this.game.table.setSelection(ids, chosen.map(c => `cvl-tile-${c}`));
+            confirm.disabled = chosen.length !== args.count;
+            confirm.classList.toggle('disabled', confirm.disabled);
+        };
+        this.select(ids, toggle);
+    }
+    initChoose1Action(args) {
+        let lastButton = null;
+        (args.action.actionArgs.actions ?? []).forEach(action => {
+            if (lastButton != null) {
+                lastButton.insertAdjacentHTML('afterend', `<span style="margin-left: 10px;">${_('or')}</span>`);
+            }
+            lastButton = this.addActionButton(this.bga.gameui.format_string_recursive(_(action.description), action.descriptionArgs), () => this.bga.actions.performAction('actPerformAction', { input: JSON.stringify({ actionId: action.id }) }), {
+                disabled: action.disabled,
+                id: `jj-action-button-${action.id}`
+            });
+            if (action.disabled && action.disabledReason) {
+                lastButton.insertAdjacentHTML('afterbegin', `<i class="fa6 fa6-ban"></i> `);
+                this.game.tooltipManager.addCustomTooltip(lastButton.id, `<i class="fa6 fa6-ban"></i> ${_(action.disabledReason)}`, {});
+            }
+        });
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        if (this.onExit) {
+            this.onExit();
+            this.onExit = null;
+        }
+        super.onLeavingState(args, isCurrentPlayerActive);
+    }
+}
+
+/**
+ * One `notif_<name>` async method per backend notification; the method name must match the name PHP sends.
+ * State changes update gamedatas, then the table is redrawn from it (Table.refresh; animations follow later).
+ */
+class NotificationManager {
+    constructor(game) {
+        this.game = game;
+    }
+    async notif_gameLog() {
+        // JUST HERE SO IT IS ANIMATED
+    }
+    /** MoveTilesCommand / refills: tiles with their new location, and the deck counts. */
+    async notif_tilesMoved(args) {
+        const data = this.game.gamedatas;
+        const ids = args.tiles.map(t => Number(t.id));
+        data.tiles = [...data.tiles.filter(t => !ids.includes(Number(t.id))), ...args.tiles.filter(t => t.location !== 'box')];
+        data.decks = args.decks ?? data.decks;
+        this.game.table.refresh();
+    }
+    /** SetTableDataCommand: a public global (turn order, next turn order, ...) as gamedatas[key]. */
+    async notif_tableData(args) {
+        this.game.gamedatas[args.key] = args.value;
+        this.game.table.refresh();
+    }
+    /** PlayerCounter changes (resources, taxonomy, lectures, knowledge): gamedatas.players[id][name]. */
+    async notif_setPlayerCounter(args) {
+        const player = this.game.gamedatas.players[args.playerId];
+        if (player && args.name === 'taxonomy' && args.value > args.oldValue && this.game.bga.gameui.bgaAnimationsActive()) {
+            // the marker walks space by space (an undo, a negative change, just jumps back)
+            const stepMs = Math.max(150, Math.min(400, this.game.getAnimationDuration()));
+            await this.game.table.animateTaxonomy(Number(args.playerId), Number(args.oldValue), Number(args.value), stepMs);
+        }
+        if (player && args.name !== 'score') {
+            player[args.name] = args.value;
+            this.game.table.refresh();
+        }
+    }
+    /** TableCounter changes (round, rudder). */
+    async notif_setTableCounter(args) {
+        this.game.gamedatas[args.name] = args.value;
+        this.game.table.refresh();
+    }
+    async notif_finalScoring(args) {
+        this.game.gamedatas.scores = args.scores;
+        this.game.bga.gameArea.removeLastTurnBanner();
+        await this.game.scoreSheet.setScores(args.scores);
+    }
+}
+
+class TooltipManager {
+    constructor() {
+        this.tooltips = {};
+        this._displayedTooltip = null;
+    }
+    addCustomTooltip(id, html, config) {
+        config = Object.assign({
+            delay: 400,
+            midSize: false,
+            forceRecreate: true,
+        }, config);
+        // Handle dynamic content out of the box
+        let getContent = () => {
+            let content = typeof html === 'function' ? html() : html;
+            return content;
+        };
+        if (this.tooltips[id] && !config.forceRecreate) {
+            this.tooltips[id].getContent = getContent;
+            return;
+        }
+        // @ts-ignore
+        let tooltip = new dijit.Tooltip({
+            //        connectId: [id],
+            getContent,
+            showDelay: config.delay,
+        });
+        this.tooltips[id] = tooltip;
+        // tooltip.clickCallback = (evt) => {
+        //     if (tooltip.showTimeout != null) clearTimeout(tooltip.showTimeout);
+        //     tooltip.close();
+        // };
+        // dojo.connect($(id), 'click', tooltip.clickCallback.bind(this));
+        tooltip.showTimeout = null;
+        tooltip.hoverCallback = (evt) => {
+            evt.stopPropagation();
+            if (tooltip.showTimeout != null)
+                clearTimeout(tooltip.showTimeout);
+            tooltip.showTimeout = setTimeout(() => {
+                if ($(id)) {
+                    tooltip.open($(id));
+                    this._displayedTooltip = tooltip;
+                }
+            }, config.delay);
+        };
+        dojo.connect($(id), 'mouseenter', tooltip.hoverCallback.bind(this));
+        dojo.connect($(id), 'mouseleave', (evt) => {
+            evt.stopPropagation();
+            tooltip.close();
+            this._displayedTooltip = null;
+            if (tooltip.showTimeout != null)
+                clearTimeout(tooltip.showTimeout);
+        });
+    }
+    closeCurrentTooltip() {
+        if (this._displayedTooltip == null)
+            return;
+        else {
+            this._displayedTooltip.close();
+            this._displayedTooltip = null;
+        }
+    }
+}
+
+/** Deck counter diameter in px (smaller on small piles). */
+const COUNTER_PX = 22;
+/**
+ * Face-down decks (sketches, letters, turn order tiles, ...) as bga-cards `Deck` stocks, so they get the built-in
+ * deck counter, thickness and shuffle animation.
+ * bga-cards sizes a Deck and its cards from the manager's `cardWidth` / `cardHeight` (px), so there is one bga-cards
+ * manager per pile size: the deck is drawn at exactly that size (never stretched by CSS). A pile's top card is a fake
+ * card whose back is the back sprite of its sheet.
+ */
+class PileManager {
+    constructor(game) {
+        this.game = game;
+        this.managers = {};
+        this.sheets = {};
+    }
+    manager(width, height) {
+        var _a;
+        const key = `${width}x${height}`;
+        return (_a = this.managers)[key] ?? (_a[key] = new BgaCards.Manager({
+            type: 'cvl-pile',
+            animationManager: this.game.animationManager,
+            cardWidth: width,
+            cardHeight: height,
+            getId: (card) => card.id,
+            isCardVisible: () => false,
+            setupBackDiv: (card, div) => {
+                const data = SHEETS[card.sheet];
+                div.classList.add('cvl-sprite');
+                div.dataset.sheet = card.sheet;
+                div.dataset.index = `${(data?.fronts ?? 0) + (data?.backOf?.[0] ?? 0)}`;
+            },
+            fakeCardGenerator: (deckId) => ({ id: `${deckId}-top`, sheet: this.sheets[deckId] }),
+        }));
+    }
+    /**
+     * Turn `element` (empty, with an id, in the DOM) into a face-down deck of `count` cards of `sheet`, drawn at
+     * `width` px (height from the sheet's proportions, or `height`), with the bga-cards counter (hidden when empty).
+     */
+    createDeck(element, sheet, count, width, height, counterPosition = 'center') {
+        const size = SHEETS[sheet]?.size ?? [1, 1];
+        const w = Math.round(width);
+        const h = Math.round(height ?? width * size[1] / size[0]);
+        this.sheets[element.id] = sheet;
+        element.classList.add('cvl-pile-deck'); // not `cvl-pile`: that is the class bga-cards puts on the card elements
+        element.dataset.sheet = sheet;
+        // counter diameter: bga-cards makes it `size` % of (width + height); aim for ~22 px, at most 45 % of the short side
+        const counterPx = Math.min(COUNTER_PX, Math.min(w, h) * 0.45);
+        return new BgaCards.Deck(this.manager(w, h), element, {
+            cardNumber: count,
+            autoUpdateCardNumber: true,
+            counter: { show: true, position: counterPosition, extraClasses: 'round', hideWhenEmpty: true, size: counterPx / (w + h) * 100 },
+        });
+    }
+}
+
+/**
+ * End-game score sheet (bga-score-sheet). One entry per scoring category of UtilsTrait::getScoreObject (same
+ * property names). Hidden until the game ends.
+ */
+class ScoreSheet {
+    constructor(game) {
+        this.game = game;
+        // hidden until the game has ended (gamedatas.scores on reload, or the finalScoring notification)
+        const ended = !!game.gamedatas.scores;
+        document.getElementById('cvl-game').insertAdjacentHTML('afterbegin', `
+            <div id="cvl-score-sheet-wrapper" class="${ended ? '' : 'cvl-hidden'}">
+                <div id="cvl-score-sheet"></div>
+            </div>
+        `);
+        const players = {};
+        Object.values(game.gamedatas.players).forEach(player => players[player.id] = { name: player.name, color: player.color });
+        this.sheet = new BgaScoreSheet.ScoreSheet(document.getElementById('cvl-score-sheet'), {
+            players,
+            entries: [
+                // add one line per scoring category here, e.g. {property: 'cards', label: _('Cards')},
+                { property: 'Total', label: _('Total'), scoresClasses: 'cvl-score-total' },
+            ],
+            scores: ended ? game.gamedatas.scores : undefined,
+            animationsActive: () => game.bga.gameui.bgaAnimationsActive(),
+            onScoreDisplayed: (property, playerId, score) => {
+                if (property === 'Total') {
+                    game.bga.playerPanels.getScoreCounter(playerId)?.toValue(Number(score));
+                }
+            },
+        });
+    }
+    async setScores(scores) {
+        const wrapper = document.getElementById('cvl-score-sheet-wrapper');
+        wrapper?.classList.remove('cvl-hidden');
+        wrapper?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        await this.sheet.setScores(scores, { startBy: this.game.bga.players.getCurrentPlayerId() });
     }
 }
 

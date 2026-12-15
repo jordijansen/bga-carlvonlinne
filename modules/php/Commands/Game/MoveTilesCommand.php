@@ -8,19 +8,20 @@ use Bga\Games\carlvonlinne\Commands\BaseCommand;
 use Bga\Games\carlvonlinne\Game;
 
 /**
- * Moves tiles (lenses, samples, sketches, ...), with undo. A move is [tile id, location, locationArg, position].
+ * Moves tiles (lenses, samples, sketches, ...), with undo. A move is [tile id, location, locationArg, position, side?];
+ * side (optional) is the tile's side / orientation (sample rotation 0-3, flower side), unchanged when null.
  * Notifies `tilesMoved` with the moved tiles (their new location) and the deck counts; the client updates its table.
  */
 class MoveTilesCommand extends BaseCommand
 {
-    /** The moves that revert this command (the tiles' previous locations). */
+    /** The moves that revert this command (the tiles' previous locations and sides). */
     public array $previous = [];
 
     public function __construct(public int $playerId, public array $moves, public string $message = '', public array $args = [])
     {
         foreach ($moves as $move) {
             $tile = Game::$instance->tiles->getItemById((int)$move[0]);
-            $this->previous[] = [$tile->id, $tile->location, $tile->locationArg, $tile->position];
+            $this->previous[] = [$tile->id, $tile->location, $tile->locationArg, $tile->position, $tile->side];
         }
     }
 
@@ -40,8 +41,13 @@ class MoveTilesCommand extends BaseCommand
         $game = Game::$instance;
         $ids = [];
         foreach ($moves as $move) {
-            [$id, $location, $locationArg, $position] = array_pad(array_values((array)$move), 4, null);
+            [$id, $location, $locationArg, $position, $side] = array_pad(array_values((array)$move), 5, null);
             $game->tiles->moveItem((int)$id, self::location($location, $locationArg, $position));
+            if ($side !== null) {
+                $tile = $game->tiles->getItemById((int)$id);
+                $tile->side = (int)$side;
+                $game->tiles->updateItem($tile, ['side']);
+            }
             $ids[] = (int)$id;
         }
         $game->notify->all('tilesMoved', $message, [

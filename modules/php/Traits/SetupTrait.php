@@ -224,13 +224,13 @@ trait SetupTrait
             }
             // 10-11. random starting book + matching starting sample in the library.
             // The player may choose one of the marked library spaces (estimate: left column, misc/icon-estimates.json);
-            // TODO P3 (SpecialRulings R10): the player places it on any library space, in any orientation, as a first
-            // action (corner rewards touching the researcher are gained; needs the corner data). Until then the first space.
+            // SpecialRulings R10: the player places the starting sample (any space, any orientation) as the first step
+            // of their first turn (PlayerTurnStart queues PlaceSampleAction for a tile in LOCATION_NEW_SAMPLE)
             $book = $startingBooks[$i];
             $this->cards->moveItem($this->getComponent($this->cards, Constants::CARD_BOOK, $book), [Constants::LOCATION_UNWRITTEN_BOOKS, $pid]);
             $sample = SetupRules::startingSampleForBook($book);
             $this->tiles->moveItem($this->getComponent($this->tiles, Constants::TILE_STARTING_SAMPLE, $sample),
-                [Constants::LOCATION_LIBRARY, $pid, SetupRules::STARTING_SAMPLE_SPACES[0]]);
+                [Constants::LOCATION_NEW_SAMPLE, $pid]);
             // 12-14. random starting voyage card, a ship on its harbour
             $voyage = $this->getComponent($this->cards, Constants::CARD_VOYAGE, $startingVoyages[$i]);
             $this->cards->moveItem($voyage, [Constants::LOCATION_VOYAGES, $pid]);

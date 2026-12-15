@@ -7,6 +7,7 @@ namespace Bga\Games\carlvonlinne\States\Game;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\Games\carlvonlinne\Actions\Game\ChooseLensAction;
+use Bga\Games\carlvonlinne\Actions\Game\PlaceSampleAction;
 use Bga\Games\carlvonlinne\Actions\Game\TurnStepAction;
 use Bga\Games\carlvonlinne\Constants;
 use Bga\Games\carlvonlinne\Game;
@@ -57,6 +58,10 @@ class PlayerTurnStart extends GameState
         $actions->addActions($actions->startStack($activePlayerId), $activePlayerId, [new TurnStepAction($activePlayerId, TurnStepAction::ACHIEVEMENTS)]);
         $actions->addActions($actions->startStack($activePlayerId), $activePlayerId, [new TurnStepAction($activePlayerId, TurnStepAction::PUBLISH)]);
         $actions->addActions($actions->startStack($activePlayerId), $activePlayerId, [new ChooseLensAction($activePlayerId)]);
+        // first turn: place the starting sample first (SpecialRulings R10), on the newest stack
+        foreach ($this->game->tiles->getItemsInLocation([Constants::LOCATION_NEW_SAMPLE, (string)$activePlayerId]) as $sample) {
+            $actions->addActions($actions->startStack($activePlayerId), $activePlayerId, [new PlaceSampleAction($activePlayerId, $sample->id)]);
+        }
 
         $this->globals->set(Constants::STATE_AFTER_PLAYER_ACTIONS, Constants::ST_PLAYER_TURN_NEXT);
 

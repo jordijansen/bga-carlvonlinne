@@ -49,9 +49,6 @@ class SetupRules
     /** One-time reward spaces per map location (left of the sample tile), 0 = top. Estimated from the board (misc/slots.json). */
     const int ONE_TIME_REWARD_SPACES = 4;
 
-    /** Library spaces a starting sample may be placed on (p.5 step 11). [VERIFY] estimate: the left column. */
-    const array STARTING_SAMPLE_SPACES = ['0,0', '0,1'];
-
     /**
      * Setup card arrows => blocked one-time reward spaces (p.7 I): "up" arrows block the top spaces, "down" arrows the bottom ones,
      * one marker per arrow. @param array<string, array{top: int, bottom: int}> $arrows

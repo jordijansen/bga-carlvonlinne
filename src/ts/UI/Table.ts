@@ -299,12 +299,18 @@ export class Table {
             slot && this.onBoard(slot, slot.box, div, 'cvl-slot-garden');
         }
 
-        // one-time reward spaces taken (setup card markers)
+        // one-time reward spaces: a click target each (OneTimeRewardAction), with the marker of whoever took it
         const rewardSlots = this.slots('cvl-board', 'mapOneTimeRewards') ?? [];
-        for (const [location, spaces] of Object.entries(this.data.oneTimeRewards ?? {})) {
-            for (const [space, playerId] of Object.entries(spaces)) {
-                const slot = rewardSlots.find(s => s.location === location && `${s.space}` === space);
-                slot && this.onBoard(slot, slot.box, this.marker(playerId), 'cvl-slot-marker');
+        for (const slot of rewardSlots) {
+            const playerId = this.data.oneTimeRewards?.[slot.location]?.[`${slot.space}`];
+            const element = this.onBoard(slot, slot.box, playerId !== undefined ? this.marker(Number(playerId)) : null, 'cvl-slot-marker cvl-slot-one-time');
+            element.id = Table.oneTimeId(slot.location, slot.space);
+        }
+        // map nodes (sample / sketch locations, Lund): click targets for explorer moves (ExploreAction)
+        for (const node of this.mapNodes()) {
+            const slot = this.explorerSlot(node);
+            if (slot) {
+                this.onBoard(slot, slot.box, null, 'cvl-slot-node').id = Table.nodeId(node);
             }
         }
 
@@ -446,6 +452,30 @@ export class Table {
         return this.slots('cvl-board', 'mapSamples')?.find(s => s.name === location) ?? null;
     }
 
+    /** Map nodes: the 8 sample locations, the 4 sketch locations ("sketch<n>") and Lund. */
+    private mapNodes(): string[] {
+        const samples = (this.slots('cvl-board', 'mapSamples') ?? []).map(s => s.name as string);
+        const sketches = (this.slots('cvl-board', 'mapSketchSpaces') ?? []).map((_, i) => `sketch${i}`);
+        return [...samples, ...sketches, 'Lund'];
+    }
+
+    /** Element id of a map node's click target (location names may contain non-ASCII letters: encoded). */
+    public static nodeId(node: string) {
+        return `cvl-node-${encodeURIComponent(node).replace(/%/g, '_')}`;
+    }
+
+    public static oneTimeId(location: string, space: number) {
+        return `cvl-one-time-${encodeURIComponent(location).replace(/%/g, '_')}-${space}`;
+    }
+
+    public static librarySpaceId(playerId: number, space: string) {
+        return `cvl-library-${playerId}-${space.replace(',', '-')}`;
+    }
+
+    public static globeId(playerId: number, globe: string) {
+        return `cvl-globe-${playerId}-${globe.replace(',', '-')}`;
+    }
+
     /** Size in px (before zoom) of a board slot box: sections are drawn at BOARD_SCALE x their sprite size. */
     private slotPx(slot: any, box: Box): [number, number] {
         const size = SHEETS[slot.section ?? BOARD_SECTIONS[0]]?.size ?? [1, 1];
@@ -578,10 +608,31 @@ export class Table {
             const slot = slots('lensSlots')[i];
             slot && this.place(board, slot.box, t(tile), 'cvl-slot-lens');
         });
-        // library: samples on their space, researcher on its globe
+        // library: a click target per space (PlaceSampleAction), samples on their space turned `side` quarter turns
+        // clockwise, a player marker on every covered corner (corner position = printed corner + rotation)
+        for (const slot of slots('librarySpaces')) {
+            this.place(board, slot.box, null, 'cvl-slot-library-space').id = Table.librarySpaceId(playerId, slot.id);
+        }
         for (const tile of this.tilesIn('library', pid)) {
             const slot = slots('librarySpaces').find(s => s.id === tile.position);
-            slot && this.place(board, slot.box, t(tile), 'cvl-slot-sample');
+            if (!slot) {
+                continue;
+            }
+            const div = t(tile);
+            div.style.rotate = `${(tile.side ?? 0) * 90}deg`;
+            this.place(board, slot.box, div, 'cvl-slot-sample');
+            const [x, y, w, h] = slot.box as Box;
+            const size = 0.2;
+            for (const corner of this.data.coveredCorners?.[`${tile.id}`] ?? []) {
+                const position = (Number(corner) + (tile.side ?? 0)) % 4;
+                const cx = position === 1 || position === 2 ? x + w * (1 - size) : x;
+                const cy = position >= 2 ? y + h * (1 - size) : y;
+                this.place(board, [cx, cy, w * size, h * size], this.marker(playerId), 'cvl-slot-marker cvl-slot-covered-corner');
+            }
+        }
+        // researcher globes: click targets (ResearchAction)
+        for (const globe of slots('researcherNodes')) {
+            this.place(board, globe.box, null, 'cvl-slot-globe').id = Table.globeId(playerId, globe.id);
         }
         // researcher: twice the old size (1.1 x the globe width), standing on its globe (feet just below the centre)
         const researcher = slots('researcherNodes').find(s => s.id === this.data.pieces[pid]?.researcher);
@@ -602,6 +653,20 @@ export class Table {
         }
 
         const side = area.querySelector('.cvl-player-side') as HTMLElement;
+        // a sample waiting to be placed in the library (starting sample, a taken sample)
+        const newSamples = this.tilesIn('newSample', pid);
+        if (newSamples.length) {
+            this.row(side, `cvl-new-sample-${playerId}`, _('Sample to place'), newSamples.map(t));
+        }
+        // above the player board: sketches (p.11) and fully researched samples (p.13)
+        const sketches = this.tilesIn('sketches', pid);
+        if (sketches.length) {
+            this.row(side, `cvl-sketches-${playerId}`, _('Sketches'), sketches.map(t));
+        }
+        const researched = this.tilesIn('researched', pid);
+        if (researched.length) {
+            this.row(side, `cvl-researched-${playerId}`, _('Fully researched samples'), researched.map(t));
+        }
         const discarded = this.tilesIn('discardedLenses', pid);
         if (discarded.length) {
             this.row(side, `cvl-discarded-lenses-${playerId}`, _('Discarded lenses'), discarded.map(t));

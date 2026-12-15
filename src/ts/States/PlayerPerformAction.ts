@@ -1,6 +1,8 @@
 import {Game} from "../Game";
 import {UndoGameState} from "./UndoGameState";
 import {iconHtml, iconName} from "../UI/Icons";
+import {Table} from "../UI/Table";
+import {tileSprite} from "../UI/Sprite";
 
 /**
  * The UI of the pending action: one branch per PHP action that needs input (`args.action.type` is the PHP short class
@@ -40,6 +42,21 @@ export class PlayerPerformAction extends UndoGameState {
                     break;
                 case 'DiscardLensesAction':
                     this.initDiscardLenses(args.action.actionArgs);
+                    break;
+                case 'PlaceSampleAction':
+                    this.initPlaceSample(args.action.actionArgs);
+                    break;
+                case 'ExploreAction':
+                    this.initExplore(args.action.actionArgs);
+                    break;
+                case 'OneTimeRewardAction':
+                    this.initOneTimeReward(args.action.actionArgs);
+                    break;
+                case 'InvestigateAction':
+                    this.initInvestigate(args.action.actionArgs);
+                    break;
+                case 'ResearchAction':
+                    this.initResearch(args.action.actionArgs);
                     break;
             }
 
@@ -132,12 +149,110 @@ export class PlayerPerformAction extends UndoGameState {
         }
     }
 
-    /** A reward with a choice: one button per option (tool or container, track, knowledge type). */
-    private initGainReward(args: { options: { type: string, name: string }[] }) {
-        for (const option of args.options) {
-            const label = iconName(option.type) ? iconHtml(option.type) : _(option.name);
-            this.addActionButton(label, () => this.perform({option: option.type}), {id: `cvl-reward-${option.type}`});
+    /**
+     * A reward with a choice: one button per option (tool or container, track, knowledge type, a pair of tracks, a
+     * visited location, a sample corner). Options pointing at something on the table are also picked there.
+     */
+    private initGainReward(args: { options: { type: string, name: string, icon?: string | null }[] }) {
+        const onTable: Record<string, string> = {};
+        args.options.forEach((option, i) => {
+            let label: string;
+            if (option.type.includes('+')) {
+                label = option.type.split('+').map(t => iconHtml(t)).join(' ');
+            } else if (option.type.startsWith('location:') || option.type.startsWith('buy:')) {
+                const location = option.type.substring(option.type.indexOf(':') + 1);
+                label = option.icon ? `${location} ${iconHtml(option.icon)}` : location;
+                onTable[Table.nodeId(location)] = option.type;
+            } else if (option.type.startsWith('corner:')) {
+                label = option.icon ? iconHtml(option.icon) : _(option.name);
+            } else {
+                label = iconName(option.type) ? iconHtml(option.type) : _(option.name);
+            }
+            this.addActionButton(label, () => this.perform({option: option.type}), {id: `cvl-reward-${i}`});
+        });
+        if (Object.keys(onTable).length) {
+            this.select(Object.keys(onTable), (id) => this.perform({option: onTable[id]}));
         }
+    }
+
+    /**
+     * Place a sample in the library (SpecialRulings R10 / p.11): choose the orientation with buttons showing the turned
+     * sample, then click a free library space on the player board.
+     */
+    private initPlaceSample(args: { tileId: number, spaces: string[] }) {
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const tile = this.game.gamedatas.tiles.find(t => Number(t.id) === Number(args.tileId));
+        let rotation = 0;
+        const spaceIds = args.spaces.map(s => Table.librarySpaceId(playerId, s));
+        const place = (id: string) => {
+            const space = args.spaces[spaceIds.indexOf(id)];
+            this.perform({space, rotation});
+        };
+        const preview = (r: number) => {
+            if (!tile) {
+                return `${r * 90}°`;
+            }
+            const div = tileSprite(tile, () => 0);
+            div.removeAttribute('id');
+            div.classList.add('cvl-rotation-preview');
+            div.style.rotate = `${r * 90}deg`;
+            return div.outerHTML;
+        };
+        const buttons: HTMLButtonElement[] = [];
+        [0, 1, 2, 3].forEach(r => {
+            buttons.push(this.addActionButton(preview(r), () => {
+                rotation = r;
+                buttons.forEach((b, i) => b.classList.toggle('bgabutton_blue', i === r));
+                buttons.forEach((b, i) => b.classList.toggle('bgabutton_gray', i !== r));
+            }, {id: `cvl-rotation-${r}`, color: r === 0 ? 'primary' : 'secondary'}));
+        });
+        this.select(spaceIds, place, [`cvl-tile-${args.tileId}`]);
+    }
+
+    /** Explore: click an adjacent map node to move there (paying the path cost), or stay. */
+    private initExplore(args: { explorer: string, moves: Record<string, number> }) {
+        const ids: Record<string, string> = {};
+        for (const [node, cost] of Object.entries(args.moves)) {
+            ids[Table.nodeId(node)] = node;
+            const name = node.startsWith('sketch') ? _('Sketch location') : node;
+            this.addActionButton(cost ? `${name} (${cost} ${iconHtml('coin')})` : name, () => this.perform({node}), {id: `cvl-move-${Table.nodeId(node)}`});
+        }
+        this.addActionButton(_('Stay'), () => this.perform({node: ''}), {id: 'cvl-move-stay', color: 'secondary'});
+        this.select(Object.keys(ids), (id) => this.perform({node: ids[id]}), [Table.nodeId(args.explorer)]);
+    }
+
+    /** First visit: click a free one-time reward space at the location (its reward in the button). */
+    private initOneTimeReward(args: { location: string, spaces: { space: number, reward: any }[] }) {
+        const ids: Record<string, number> = {};
+        for (const {space, reward} of args.spaces) {
+            ids[Table.oneTimeId(args.location, space)] = space;
+            const r = typeof reward === 'string' ? {type: reward, amount: 1} : reward;
+            this.addActionButton(r ? `${r.amount} ${iconHtml(r.type)}` : `${space + 1}`, () => this.perform({space}), {id: `cvl-one-time-button-${space}`});
+        }
+        this.select(Object.keys(ids), (id) => this.perform({space: ids[id]}));
+    }
+
+    /** Investigate a sample location: the location reward, or pay containers for the sample (picked on the map). */
+    private initInvestigate(args: { reward: any, sampleTileId: number | null, cost: number, canTakeSample: boolean }) {
+        const r = typeof args.reward === 'string' ? {type: args.reward, amount: 1} : args.reward;
+        this.addActionButton(r ? `${_('Location reward')}: ${r.amount} ${iconHtml(r.type)}` : _('Location reward'),
+            () => this.perform({choice: 'reward'}), {id: 'cvl-investigate-reward'});
+        if (args.canTakeSample && args.sampleTileId) {
+            this.addActionButton(`${_('Take the sample')} (${args.cost} ${iconHtml('container')})`, () => this.perform({choice: 'sample'}), {id: 'cvl-investigate-sample'});
+            this.select([`cvl-tile-${args.sampleTileId}`], () => this.perform({choice: 'sample'}));
+        }
+    }
+
+    /** Research: click an adjacent globe for the researcher (its reward in the button). */
+    private initResearch(args: { globes: { globe: string, reward: any }[] }) {
+        const playerId = this.bga.players.getCurrentPlayerId();
+        const ids: Record<string, string> = {};
+        for (const {globe, reward} of args.globes) {
+            ids[Table.globeId(playerId, globe)] = globe;
+            const r = typeof reward === 'string' ? {type: reward, amount: 1} : reward;
+            this.addActionButton(r ? `${r.amount} ${iconHtml(r.type)}` : globe, () => this.perform({globe}), {id: `cvl-globe-button-${globe.replace(',', '-')}`});
+        }
+        this.select(Object.keys(ids), (id) => this.perform({globe: ids[id]}));
     }
 
     /** Pick a tile where it is on the table (e.g. an upgraded lens in the display). */

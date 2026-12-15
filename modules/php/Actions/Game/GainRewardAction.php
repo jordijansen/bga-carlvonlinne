@@ -12,6 +12,7 @@ use Bga\Games\carlvonlinne\Commands\Game\GainScoreCommand;
 use Bga\Games\carlvonlinne\Constants;
 use Bga\Games\carlvonlinne\Game;
 use Bga\Games\carlvonlinne\Objects\ComponentData;
+use Bga\Games\carlvonlinne\Objects\MapRules;
 use Bga\Games\carlvonlinne\Objects\TrackRules;
 use stdClass;
 
@@ -31,14 +32,57 @@ class GainRewardAction extends Action
         $this->reward = ['type' => (string)$reward['type'], 'amount' => (int)($reward['amount'] ?? 1)];
     }
 
+    /**
+     * The options of a reward with a choice (one unit at a time), null = no choice. Static options from
+     * Rewards::choices; P3 rewards depend on the player's state:
+     *  - lecture_two: a pair of different tracks ("lecture_green+lecture_orange")
+     *  - location_reward: "location:<name>" for each visited sample location
+     *  - buy_sample: "buy:<name>" for each visited location with a sample the player can pay and place
+     *  - research_corner: "corner:<tileId>:<printed corner>" for each uncovered corner in the library
+     * An empty list means nothing can be gained (the reward resolves without effect).
+     */
     private function choices(): ?array
     {
-        return Rewards::choices($this->reward['type']);
+        $type = $this->reward['type'];
+        $game = Game::$instance;
+        if ($type === 'lecture_two') {
+            $tracks = Constants::TRACKS;
+            return ["lecture_$tracks[0]+lecture_$tracks[1]", "lecture_$tracks[0]+lecture_$tracks[2]", "lecture_$tracks[1]+lecture_$tracks[2]"];
+        }
+        if ($type === 'location_reward' || $type === 'buy_sample') {
+            $result = [];
+            foreach ((array)$game->globals->get(Constants::ONE_TIME_REWARDS, []) as $location => $taken) {
+                if (!MapRules::isSampleLocation((string)$location) || !MapRules::hasVisited((array)$taken, $this->playerId)) {
+                    continue;
+                }
+                if ($type === 'location_reward') {
+                    $result[] = "location:$location";
+                } elseif ($this->buyableSample((string)$location) !== null) {
+                    $result[] = "buy:$location";
+                }
+            }
+            return $result;
+        }
+        if ($type === 'research_corner') {
+            return array_map(fn($c) => "corner:$c[0]:$c[1]", Library::uncoveredCorners($this->playerId));
+        }
+        return Rewards::choices($type);
+    }
+
+    /** The sample at a location, if the player can pay it and has a free library space. */
+    private function buyableSample(string $location): ?object
+    {
+        $index = array_search($location, Constants::MAP_LOCATIONS, true);
+        $sample = $index === false ? null : Game::$instance->tiles->getItemsInLocation([Constants::LOCATION_MAP, (string)$index])->first();
+        return $sample !== null && Library::freeSpaces($this->playerId)
+            && Game::$instance->playerCounters[Constants::COUNTER_CONTAINERS]->get($this->playerId) >= (int)($sample->getData()['cost'] ?? 0)
+            ? $sample : null;
     }
 
     public function isAutoResolve(): bool
     {
-        return $this->choices() === null;
+        $choices = $this->choices();
+        return $choices === null || $choices === [];
     }
 
     public function getActionDescription(): string
@@ -56,13 +100,32 @@ class GainRewardAction extends Action
     public function getActionArgs()
     {
         $choices = $this->choices() ?? [];
-        return ['reward' => $this->reward, 'options' => array_map(fn($o) => ['type' => $o, 'name' => Rewards::typeName($o)], $choices)];
+        return ['reward' => $this->reward, 'options' => array_map(fn($o) => ['type' => $o, 'name' => Rewards::typeName($o), 'icon' => $this->optionIcon($o)], $choices)];
+    }
+
+    /** The reward shown as the option's icon (client): a corner's reward, a location's reward. */
+    private function optionIcon(string $option): ?string
+    {
+        if (str_starts_with($option, 'corner:')) {
+            [, $tileId, $corner] = explode(':', $option);
+            $value = Library::samples($this->playerId)[(int)$tileId]['corners'][(int)$corner] ?? null;
+            return $value === null ? null : Rewards::normalise($value)['type'];
+        }
+        if (str_starts_with($option, 'location:')) {
+            $reward = ComponentData::mapLocations()[substr($option, 9)]['reward'] ?? null;
+            return $reward === null ? null : Rewards::normalise($reward)['type'];
+        }
+        return null;
     }
 
     public function do(?object $input)
     {
         $choices = $this->choices();
-        if ($choices !== null) {
+        if ($choices === []) {
+            Game::$instance->notify->all('gameLog', clienttranslate('${player_name} can\'t use ${reward_name}'), [
+                'playerId' => $this->playerId, 'reward_name' => Rewards::typeName($this->reward['type']), 'i18n' => ['reward_name'],
+            ]);
+        } elseif ($choices !== null) {
             $option = (string)($input->option ?? '');
             if (!in_array($option, $choices, true)) {
                 throw new VisibleSystemException('Invalid reward option');
@@ -86,7 +149,30 @@ class GainRewardAction extends Action
         $amount = (int)$reward['amount'];
         $follow = [];
 
-        if ($type === 'points') {
+        if (str_contains($type, '+')) {
+            // lecture_two: one lecture on each of the two chosen tracks
+            foreach (explode('+', $type) as $part) {
+                $follow[] = new GainRewardAction($this->playerId, ['type' => $part, 'amount' => $amount]);
+            }
+        } elseif (str_starts_with($type, 'location:')) {
+            $reward = ComponentData::mapLocations()[substr($type, 9)]['reward'] ?? null;
+            if ($reward !== null) {
+                $follow[] = new GainRewardAction($this->playerId, Rewards::normalise($reward));
+            }
+        } elseif (str_starts_with($type, 'buy:')) {
+            $sample = $this->buyableSample(substr($type, 4));
+            if ($sample !== null) {
+                Explore::takeSample($this->playerId, $sample, true);
+            }
+        } elseif (str_starts_with($type, 'corner:')) {
+            [, $tileId, $corner] = explode(':', $type);
+            $value = Library::samples($this->playerId)[(int)$tileId]['corners'][(int)$corner] ?? null;
+            if ($value !== null) {
+                Library::cover($this->playerId, [[(int)$tileId, (int)$corner, $value]]);
+            }
+        } elseif ($type === 'explore' || $type === 'research') {
+            $follow = LensAction::basicActions($this->playerId, $type === 'explore' ? Constants::LENS_EXPLORE : Constants::LENS_RESEARCH, $amount);
+        } elseif ($type === 'points') {
             $game->commandManager->addCommand($this->playerId, new GainScoreCommand($this->playerId, $amount));
         } elseif ($type === 'lens') {
             for ($i = 0; $i < $amount; $i++) {
@@ -113,8 +199,8 @@ class GainRewardAction extends Action
         } elseif (Rewards::counterFor($type) !== null) {
             $game->commandManager->addCommand($this->playerId, new GainResourceCommand($this->playerId, (string)Rewards::counterFor($type), $amount));
         } else {
-            // TODO P3: a reward type of a later phase (sample, sketch, voyage, ...): logged, not resolved yet. Add each
-            // new type to Rewards::typeName (translated) and resolve it above.
+            // TODO P4-P6: a reward type of a later phase (sketch trigger, letter, voyage, plant, ...): logged, not
+            // resolved yet. Add each new type to Rewards::typeName (translated) and resolve it above.
             $game->notify->all('gameLog', clienttranslate('${player_name}: reward ${reward_name} is not implemented yet'), [
                 'playerId' => $this->playerId, 'reward_name' => Rewards::typeName($type), 'i18n' => ['reward_name'],
             ]);

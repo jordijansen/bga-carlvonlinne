@@ -14,6 +14,10 @@ use Bga\Games\carlvonlinne\Constants;
  *  - lecture_<green|orange|purple>, lecture_any (tricolour: the player picks the track per lecture)
  *  - knowledge_<type> (Constants::KNOWLEDGE), knowledge_<realm> (any phylum of a realm), knowledge_any
  *  - tool_or_container (magnifier bonus)
+ *  - lecture_two (1 lecture on each of two different tracks), location_reward (the reward of a visited sample
+ *    location), buy_sample (pay to take a visited location's sample), research_corner (research any sample corner
+ *    without the researcher), explore / research (that basic action, amount times)
+ * Types of later phases (sketch, letter, voyage, plant, ...) are logged as not implemented yet.
  */
 class Rewards
 {
@@ -22,6 +26,16 @@ class Rewards
         'plant' => ['structure', 'growth', 'soil'],
         'invertebrate' => ['morphology', 'development', 'nutrition'],
     ];
+
+    /** A reward as stored in the data: a knowledge corner is its type string, others {type, amount} (array or object). */
+    public static function normalise(mixed $reward): array
+    {
+        if (is_string($reward)) {
+            return ['type' => $reward, 'amount' => 1];
+        }
+        $reward = (array)$reward;
+        return ['type' => (string)$reward['type'], 'amount' => (int)($reward['amount'] ?? 1)];
+    }
 
     /** Player counter changed directly by a reward type, or null. */
     public static function counterFor(string $type): ?string
@@ -73,7 +87,20 @@ class Rewards
     /** Translatable name of a reward type (descriptions, buttons). */
     public static function typeName(string $type): string
     {
+        // choice options of location rewards / bought samples / researched corners carry their target after a colon
+        if (str_starts_with($type, 'location:') || str_starts_with($type, 'buy:')) {
+            return substr($type, strpos($type, ':') + 1); // location names are language independent
+        }
+        if (str_starts_with($type, 'corner:')) {
+            return clienttranslate('sample corner');
+        }
         return match ($type) {
+            'lecture_two' => clienttranslate('lectures on two different tracks'),
+            'location_reward' => clienttranslate('a visited location\'s reward'),
+            'buy_sample' => clienttranslate('a visited location\'s sample'),
+            'research_corner' => clienttranslate('research a sample corner'),
+            'explore' => clienttranslate('Explore'),
+            'research' => clienttranslate('Research'),
             'points' => clienttranslate('point(s)'),
             'lens' => clienttranslate('upgraded lens'),
             'lecture_any' => clienttranslate('lecture(s) on any track'),

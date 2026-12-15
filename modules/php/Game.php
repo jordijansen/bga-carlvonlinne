@@ -77,6 +77,7 @@ class Game extends Table
                 Constants::LOCATION_UNIVERSITY, Constants::LOCATION_ACHIEVEMENT, Constants::LOCATION_GARDEN_REWARD,
                 Constants::LOCATION_GARDEN, Constants::LOCATION_LIBRARY, Constants::LOCATION_LENS_POOL,
                 Constants::LOCATION_WORK_TABLE, Constants::LOCATION_FLOWER_SUPPLY, Constants::LOCATION_DISCARDED_LENSES,
+                Constants::LOCATION_NEW_SAMPLE, Constants::LOCATION_RESEARCHED, Constants::LOCATION_SKETCHES,
             ]),
         ]);
         $this->cards = $this->bga->itemManagerFactory->createItemManager(Card::class, locations: [
@@ -139,7 +140,8 @@ class Game extends Table
             Constants::LOCATION_EXOTIC_DISPLAY, Constants::LOCATION_LENS_DISPLAY, Constants::LOCATION_UNIVERSITY,
             Constants::LOCATION_ACHIEVEMENT, Constants::LOCATION_GARDEN_REWARD, Constants::LOCATION_GARDEN,
             Constants::LOCATION_LIBRARY, Constants::LOCATION_LENS_POOL, Constants::LOCATION_WORK_TABLE, Constants::LOCATION_FLOWER_SUPPLY,
-            Constants::LOCATION_DISCARDED_LENSES,
+            Constants::LOCATION_DISCARDED_LENSES, Constants::LOCATION_NEW_SAMPLE, Constants::LOCATION_RESEARCHED,
+            Constants::LOCATION_SKETCHES,
         ];
         $result['tiles'] = [];
         foreach ($tileLocations as $location) {
@@ -179,6 +181,7 @@ class Game extends Table
         $result['turnOrderSpaces'] = $this->globals->get(Constants::TURN_ORDER_SPACES, []);
         $result['oneTimeRewards'] = $this->globals->get(Constants::ONE_TIME_REWARDS, []);
         $result['pieces'] = $this->globals->get(Constants::PIECES, []);
+        $result['coveredCorners'] = $this->globals->get(Constants::COVERED_CORNERS, []);
 
         return $result;
     }

@@ -76,6 +76,8 @@ interface CarlVonLinneGamedatas extends Gamedatas<CarlVonLinnePlayer> {
     /** Taken one-time reward spaces: location name => {space => player id}; 0 = setup card dummy marker. */
     oneTimeRewards: Record<string, Record<string, number>>;
     pieces: Record<string, PlayerPieces>;
+    /** Researched sample corners: tile id => printed corner indexes covered by a marker. */
+    coveredCorners: Record<string, number[]>;
     /** Face-up top turn order tile (microscope tokens go on it), null after round 4. */
     turnOrderTile: Tile | null;
     /** Reward per space of turnOrderTile (null = none). */
